@@ -1,5 +1,5 @@
 /* =====================================================================
-   OYUN MOTORU, MATEMATİKSEL FORMÜLLER, KAYIT & DÖNGÜ (V7.1 FIX)
+   OYUN MOTORU, MATEMATİKSEL FORMÜLLER, KAYIT & DÖNGÜ (V7.3)
    ===================================================================== */
 
 const SoundFX = {
@@ -47,40 +47,26 @@ function toggleSound() {
 
 const DEFAULT_STATE = {
     qi: 0, stones: 0, herbs: 0, cores: 0, scrolls: 0, contrib: 0, crystals: 0, daoPoints: 0,
-    rebirthCount: 0,
-    ascensionLevel: 0,
-    realmIndex: 0,
-    subStageIndex: 0,
-    heavenlySeals: 0,
-    karma: 0,
-    soulDevourActive: false,
-    hp: 100,
-    activeTitle: "",
+    rebirthCount: 0, ascensionLevel: 0, realmIndex: 0, subStageIndex: 0, heavenlySeals: 0,
+    karma: 0, soulDevourActive: false, hp: 100, activeTitle: "",
     stats: { totalClicks: 0, totalKills: 0 },
     achievements: {},
     techniques: { breathing: 0, focus: 0, meridian: 0, body_tempering: 0, void_scripture: 0, chaos_sutra: 0 },
-    meridians: {},
-    fusions: {},
+    meridians: {}, fusions: {},
     formations: { star_array: 0, sword_array: 0 },
     talismans: { lightning_talisman: 0, ward_talisman: 0 },
     wardActive: false,
     artifacts: { spirit_sword: 0, jade_pendant: 0, harvest_bag: 0 },
     artifactTiers: { spirit_sword: 0, jade_pendant: 0, harvest_bag: 0 },
     divineForge: { chaos_blade: 0, astral_armor: 0, spacetime_ring: 0 },
-    runes: {},
-    planets: {},
-    constellations: {},
-    pagodaFloor: 0,
+    runes: {}, planets: {}, constellations: {}, pagodaFloor: 0,
     innerWorld: { created: false, timeDilation: 1 },
     relics: {},
     laws: { law_sword: 0, law_time: 0, law_space: 0, law_life: 0 },
     abode: { veinLevel: 0, gardenPlots: 1, gardenTimer: 45, gardenReady: false },
     daoUpgrades: { dao_qi_root: 0, dao_comprehension: 0, dao_combat_soul: 0, dao_auto_bt: 0, dao_auto_pagoda: 0 },
     bloodlines: { chaos_dragon: 0, spacetime_physique: 0, eternal_star_body: 0 },
-    autoBreakthrough: false,
-    sect: null,
-    sectRankIndex: 0,
-    arenaRank: 0,
+    autoBreakthrough: false, sect: null, sectRankIndex: 0, arenaRank: 0,
     ownSect: { founded: false, disciples: 1, expeditionTimer: 0, expeditionType: null, guildRegions: 0, guildTimer: 60 },
     companion: { bonded: false, affection: 0, dualActive: false },
     dungeon: { active: false, step: 0, cooldown: 0 },
@@ -100,13 +86,8 @@ let currentBuyMult = 1;
 let tribulationState = { active: false, wave: 1, maxWaves: 3, waveDmg: 0 };
 let uiNeedsFullRender = true;
 
-function triggerFullRender() {
-    uiNeedsFullRender = true;
-}
+function triggerFullRender() { uiNeedsFullRender = true; }
 
-/* =====================================================================
-   MATEMATİKSEL FORMÜLLER & TÜM ÇARPANLAR
-   ===================================================================== */
 function formatNum(num) {
     if (isNaN(num) || num === null || num === undefined) return "0";
     if (num < 1000) return (Math.floor(num * 10) / 10).toString();
@@ -117,9 +98,7 @@ function formatNum(num) {
     return (num / scale).toFixed(2) + suffixes[tier];
 }
 
-function shiftKarma(amount) {
-    state.karma = Math.max(-100, Math.min(100, (state.karma || 0) + amount));
-}
+function shiftKarma(amount) { state.karma = Math.max(-100, Math.min(100, (state.karma || 0) + amount)); }
 
 function getRequiredQi() {
     const realm = REALMS[state.realmIndex] || REALMS[REALMS.length - 1];
@@ -182,7 +161,6 @@ function getGlobalQiMultiplier() {
     const ringMult = 1 + (state.divineForge.spacetime_ring || 0) * 0.75;
     const starOriginMult = state.constellations.star_origin ? 2.2 : 1.0;
     const starBodyMult = 1 + (state.bloodlines.eternal_star_body || 0) * 0.5;
-
     const dantianMult = state.meridians.dantian ? 1.25 : 1.0;
     const niwanMult = state.meridians.niwan ? 1.40 : 1.0;
     const dualMult = (state.companion.bonded && state.companion.dualActive) ? (1.5 + state.companion.affection * 0.05) : 1.0;
@@ -248,7 +226,6 @@ function getPlayerStats() {
 
     const swordTierMult = Math.pow(1.6, state.artifactTiers.spirit_sword || 0);
     const pendantTierMult = Math.pow(1.6, state.artifactTiers.jade_pendant || 0);
-
     const commonMult = ascendMult * daoCombatMult * sealMult * pagodaMult * primordialArtMult * starOriginMult * starBodyMult * achCombatMult * niwanMult;
 
     const maxHp = Math.floor((100 * realmMult + (state.techniques.body_tempering || 0) * 40) * commonMult * astralArmorMult * starPhoenixMult * mingmenMult * relicBloodMult);
@@ -284,9 +261,6 @@ function setBuyMult(mult, btnEl) {
     triggerFullRender();
 }
 
-/* =====================================================================
-   MEDİTASYON, ATILIM, GÖKSEL SINAV & YÜKSELİŞ
-   ===================================================================== */
 function meditate(e) {
     const gain = getClickQi();
     state.qi += gain;
@@ -334,7 +308,6 @@ function attemptBreakthrough() {
         SoundFX.deviation();
         addLog(`💥 QI SAPMASI! Enerji kontrolden çıktı (-${formatNum(lostQi)} Qi kaybedildi)`, "log-danger");
     }
-
     triggerFullRender();
     updateUI();
 }
@@ -342,26 +315,18 @@ function attemptBreakthrough() {
 function ascendToUpperRealm() {
     const req = getRequiredQi();
     if (state.realmIndex !== REALMS.length - 1 || state.subStageIndex !== SUB_STAGES.length - 1 || state.qi < req) return;
-
     state.qi -= req;
     state.ascensionLevel = (state.ascensionLevel || 0) + 1;
-    state.realmIndex = 0;
-    state.subStageIndex = 0;
+    state.realmIndex = 0; state.subStageIndex = 0;
     const gainedCrystals = state.ascensionLevel * 5;
     state.crystals = (state.crystals || 0) + gainedCrystals;
     state.hp = getPlayerStats().maxHp;
-
     SoundFX.breakthrough();
     addLog(`🌠 <strong>BOYUT KAPISI AÇILDI! Üst İlahi Diyar Sv.${state.ascensionLevel}</strong> kademesine yükseldin! (+${gainedCrystals} İlahi Kristal)`, "log-ascend");
-    checkAchievements();
-    triggerFullRender();
-    updateUI();
+    checkAchievements(); triggerFullRender(); updateUI();
 }
 
-function toggleAutoBreakthrough() {
-    state.autoBreakthrough = !state.autoBreakthrough;
-    updateUI();
-}
+function toggleAutoBreakthrough() { state.autoBreakthrough = !state.autoBreakthrough; updateUI(); }
 
 function startHeavenlyTribulation(reqQi) {
     state.qi -= reqQi;
@@ -378,7 +343,6 @@ function startHeavenlyTribulation(reqQi) {
         active: true, wave: 1, maxWaves: 3,
         waveDmg: Math.floor(pStats.maxHp * 0.35 * karmaMult * swordArrayResist * wardMult)
     };
-
     SoundFX.thunder();
     document.getElementById("tribulation-modal").classList.add("open");
     updateTribulationModal();
@@ -393,11 +357,6 @@ function updateTribulationModal() {
 
 function tribulationAction(mode) {
     if (!tribulationState.active) return;
-
-    const box = document.getElementById("tribulation-box");
-    box.classList.remove("tribulation-flash");
-    void box.offsetWidth;
-    box.classList.add("tribulation-flash");
     SoundFX.thunder();
 
     let dmg = tribulationState.waveDmg * (1 + (tribulationState.wave - 1) * 0.22);
@@ -405,7 +364,6 @@ function tribulationAction(mode) {
         const qiCost = Math.min(state.qi, getRequiredQi() * 0.15);
         if (qiCost > 0) { state.qi -= qiCost; dmg *= 0.35; }
     }
-
     state.hp -= dmg;
 
     if (state.hp <= 0) {
@@ -423,17 +381,13 @@ function tribulationAction(mode) {
         state.hp = getPlayerStats().maxHp;
         SoundFX.breakthrough();
         addLog(`👑 GÖKSEL SINAVI AŞTIN! <strong>${REALMS[state.realmIndex].name}</strong> kademesine yükseldin ve +1 Göksel Mühür kazandın!`, "log-break");
-        checkAchievements();
-        triggerFullRender(); updateUI();
+        checkAchievements(); triggerFullRender(); updateUI();
     } else {
         tribulationState.wave++;
         updateTribulationModal();
     }
 }
 
-/* =====================================================================
-   TÜM SİSTEM AKSİYONLARI
-   ===================================================================== */
 function checkAchievements() {
     if (!state.achievements) state.achievements = {};
     let unlockedAny = false;
@@ -449,20 +403,14 @@ function checkAchievements() {
     if (unlockedAny) triggerFullRender();
 }
 
-function equipTitle(title) {
-    state.activeTitle = title;
-    triggerFullRender();
-    updateUI();
-}
+function equipTitle(title) { state.activeTitle = title; triggerFullRender(); updateUI(); }
 
 function awakenConstellation(id) {
     if (state.constellations[id]) return;
     const c = CONSTELLATIONS_DATA.find(x => x.id === id);
     if ((state[c.currency] || 0) >= c.cost) {
-        state[c.currency] -= c.cost;
-        state.constellations[id] = true;
-        SoundFX.breakthrough();
-        addLog(`🌠 <strong>${c.name}</strong> gökyüzünde uyandırıldı! (${c.bonusText})`, "log-ascend");
+        state[c.currency] -= c.cost; state.constellations[id] = true;
+        SoundFX.breakthrough(); addLog(`🌠 <strong>${c.name}</strong> gökyüzünde uyandırıldı!`, "log-ascend");
         triggerFullRender(); updateUI();
     }
 }
@@ -473,10 +421,8 @@ function conquerGuildRegion() {
     if (regions >= 5) return;
     const cost = 2000 * Math.pow(3, regions);
     if (state.stones >= cost) {
-        state.stones -= cost;
-        state.ownSect.guildRegions = regions + 1;
-        SoundFX.breakthrough();
-        addLog(`🗺️ Tarikatın kıtadaki <strong>${regions + 1}. Ruhani Bölgeyi</strong> fethetti!`, "log-break");
+        state.stones -= cost; state.ownSect.guildRegions = regions + 1;
+        SoundFX.breakthrough(); addLog(`🗺️ Tarikatın kıtadaki <strong>${regions + 1}. Ruhani Bölgeyi</strong> fethetti!`, "log-break");
         triggerFullRender(); updateUI();
     }
 }
@@ -485,8 +431,7 @@ function createInnerWorld() {
     if (state.innerWorld.created || state.stones < 500 || state.cores < 5) return;
     state.stones -= 500; state.cores -= 5;
     state.innerWorld.created = true; state.innerWorld.timeDilation = 2;
-    SoundFX.breakthrough();
-    addLog(`🪐 <strong>İÇ DÜNYA YARATILDI!</strong> Dantian merkezinde zaman akışı artık 2x hızda akıyor!`, "log-ascend");
+    SoundFX.breakthrough(); addLog(`🪐 <strong>İÇ DÜNYA YARATILDI!</strong> Zaman akışı 2x hızlandı!`, "log-ascend");
     triggerFullRender(); updateUI();
 }
 
@@ -495,8 +440,7 @@ function upgradeTimeDilation() {
     const cost = state.innerWorld.timeDilation * 3;
     if ((state.crystals || 0) >= cost) {
         state.crystals -= cost; state.innerWorld.timeDilation++;
-        SoundFX.breakthrough();
-        addLog(`⏳ İç Dünyanın zaman hızlandırması <strong>${state.innerWorld.timeDilation}x</strong> seviyesine çıkarıldı!`, "log-ascend");
+        SoundFX.breakthrough(); addLog(`⏳ İç Dünyanın zaman hızlandırması <strong>${state.innerWorld.timeDilation}x</strong> oldu!`, "log-ascend");
         triggerFullRender(); updateUI();
     }
 }
@@ -507,8 +451,7 @@ function forgeDivineItem(id) {
     const cost = Math.floor(item.baseCost * Math.pow(item.costScale, lvl));
     if ((state[item.currency] || 0) >= cost) {
         state[item.currency] -= cost; state.divineForge[id] = lvl + 1;
-        SoundFX.breakthrough();
-        addLog(`🔨 İLAHİ DEMİRCİ OCAĞI: <strong>${item.name} Sv.${lvl + 1}</strong> dövüldü!`, "log-ascend");
+        SoundFX.breakthrough(); addLog(`🔨 İLAHİ DEMİRCİ: <strong>${item.name} Sv.${lvl + 1}</strong> dövüldü!`, "log-ascend");
         triggerFullRender(); updateUI();
     }
 }
@@ -518,8 +461,7 @@ function carveRune(id) {
     const r = RUNES_DATA.find(x => x.id === id);
     if ((state[r.currency] || 0) >= r.cost) {
         state[r.currency] -= r.cost; state.runes[id] = true;
-        SoundFX.upgrade();
-        addLog(`💠 Eserlerine <strong>${r.name}</strong> işlendi! (${r.bonusText})`, "log-break");
+        SoundFX.upgrade(); addLog(`💠 Eserlerine <strong>${r.name}</strong> işlendi!`, "log-break");
         triggerFullRender(); updateUI();
     }
 }
@@ -529,14 +471,12 @@ function conquerPlanet(id) {
     const p = PLANETS_DATA.find(x => x.id === id);
     const pStats = getPlayerStats();
     if (pStats.atk + pStats.def >= p.reqPower) {
-        state.planets[id] = true;
-        SoundFX.breakthrough();
+        state.planets[id] = true; SoundFX.breakthrough();
         addLog(`🚀 <strong>${p.name} FETHEDİLDİ!</strong> (+${p.crystalRate} Kristal/sn)`, "log-ascend");
         checkAchievements(); triggerFullRender(); updateUI();
     } else {
-        state.hp = Math.max(1, state.hp * 0.4);
-        SoundFX.deviation();
-        addLog(`💥 Yıldız gemin gezegen savunmasını aşamadı! (Gereken Güç: ~${formatNum(p.reqPower)})`, "log-danger");
+        state.hp = Math.max(1, state.hp * 0.4); SoundFX.deviation();
+        addLog(`💥 Gezegen savunmasını aşamadın! (Gereken Güç: ~${formatNum(p.reqPower)})`, "log-danger");
     }
 }
 
@@ -547,18 +487,13 @@ function climbPagoda(silent = false) {
     const pStats = getPlayerStats();
     if (pStats.atk + pStats.def >= reqPower) {
         state.pagodaFloor = nextFloor;
-        if (nextFloor % 5 === 0) {
-            state.scrolls += 1;
-            addLog(`🗼🏆 <strong>Aydınlanma Kulesi Kat ${nextFloor}!</strong> (+1 Kadim Parşömen, +%${nextFloor * 5} Kalıcı Güç)`, "log-break");
-        } else if (!silent) {
-            addLog(`🗼 <strong>Aydınlanma Kulesi Kat ${nextFloor}</strong> aşıldı! (+%${nextFloor * 5} Kalıcı Güç)`, "log-qi");
-        }
+        if (nextFloor % 5 === 0) { state.scrolls += 1; addLog(`🗼🏆 <strong>Aydınlanma Kulesi Kat ${nextFloor}!</strong> (+1 Parşömen)`, "log-break"); }
+        else if (!silent) { addLog(`🗼 <strong>Aydınlanma Kulesi Kat ${nextFloor}</strong> aşıldı!`, "log-qi"); }
         if (!silent) SoundFX.upgrade();
         checkAchievements(); triggerFullRender(); updateUI();
         return true;
     } else if (!silent) {
-        state.hp = Math.max(1, state.hp * 0.5);
-        SoundFX.deviation();
+        state.hp = Math.max(1, state.hp * 0.5); SoundFX.deviation();
         addLog(`💥 Kat ${nextFloor} muhafızı seni geri püskürttü! (Gereken Güç: ~${formatNum(reqPower)})`, "log-danger");
     }
     return false;
@@ -568,7 +503,7 @@ function upgradeSpiritVein() {
     const cost = Math.floor(80 * Math.pow(1.65, state.abode.veinLevel || 0));
     if (state.stones >= cost) {
         state.stones -= cost; state.abode.veinLevel = (state.abode.veinLevel || 0) + 1;
-        SoundFX.upgrade(); addLog(`🏔️ Mağara malikânenin <strong>Ruhani Damarları Sv.${state.abode.veinLevel}</strong> oldu!`, "log-qi");
+        SoundFX.upgrade(); addLog(`🏔️ <strong>Ruhani Damarlar Sv.${state.abode.veinLevel}</strong> oldu!`, "log-qi");
         triggerFullRender(); updateUI();
     }
 }
@@ -579,7 +514,7 @@ function upgradeFormation(id) {
     const cost = Math.floor(f.baseCost * Math.pow(f.costScale, lvl));
     if ((state[f.currency] || 0) >= cost) {
         state[f.currency] -= cost; state.formations[id] = lvl + 1;
-        SoundFX.upgrade(); addLog(`🔯 <strong>${f.name}</strong> Sv.${lvl + 1} seviyesine güçlendirildi!`, "log-qi");
+        SoundFX.upgrade(); addLog(`🔯 <strong>${f.name}</strong> Sv.${lvl + 1} oldu!`, "log-qi");
         triggerFullRender(); updateUI();
     }
 }
@@ -590,7 +525,7 @@ function unlockGardenPlot() {
     const cost = 120 * plots;
     if (state.stones >= cost) {
         state.stones -= cost; state.abode.gardenPlots = plots + 1;
-        SoundFX.upgrade(); addLog(`🌱 Ruhani Bahçende <strong>${state.abode.gardenPlots}. Bitki Tarlası</strong> açıldı!`, "log-qi");
+        SoundFX.upgrade(); addLog(`🌱 Bahçende <strong>${state.abode.gardenPlots}. Tarla</strong> açıldı!`, "log-qi");
         triggerFullRender(); updateUI();
     }
 }
@@ -600,7 +535,7 @@ function harvestGarden() {
     const baseYield = (state.abode.gardenPlots || 1) * 4 + (state.laws.law_life || 0) * 2;
     state.herbs += baseYield; state.abode.gardenReady = false;
     state.abode.gardenTimer = Math.round(45 * getCooldownMultiplier());
-    SoundFX.upgrade(); addLog(`🌿 Ruhani bahçenden <strong>+${baseYield} taze Ruhani Bitki</strong> hasat ettin!`, "log-alchemy");
+    SoundFX.upgrade(); addLog(`🌿 Bahçenden <strong>+${baseYield} Ruhani Bitki</strong> hasat ettin!`, "log-alchemy");
     triggerFullRender(); updateUI();
 }
 
@@ -609,7 +544,7 @@ function craftTalisman(id) {
     for (const [res, amt] of Object.entries(t.cost)) { if ((state[res] || 0) < amt) return; }
     for (const [res, amt] of Object.entries(t.cost)) { state[res] -= amt; }
     state.talismans[id] = (state.talismans[id] || 0) + 1;
-    SoundFX.upgrade(); addLog(`📜 <strong>${t.name}</strong> çizildi! (Stok: ${state.talismans[id]})`, "log-alchemy");
+    SoundFX.upgrade(); addLog(`📜 <strong>${t.name}</strong> çizildi!`, "log-alchemy");
     triggerFullRender(); updateUI();
 }
 
@@ -622,11 +557,10 @@ function activateWardTalisman() {
 
 function useLightningTalisman() {
     if ((state.talismans.lightning_talisman || 0) <= 0) return;
-    state.talismans.lightning_talisman--;
-    SoundFX.thunder();
+    state.talismans.lightning_talisman--; SoundFX.thunder();
     const dmg = Math.max(100, Math.floor(state.combat.enemyMaxHp * 0.45));
     state.combat.enemyHp -= dmg;
-    addLog(`⚡ <strong>Dokuz Gök Yıldırım Tılsımı</strong> patladı! Rakibe <strong>${formatNum(dmg)}</strong> yıldırım hasarı vuruldu!`, "log-combat");
+    addLog(`⚡ <strong>Yıldırım Tılsımı</strong> patladı! Rakibe <strong>${formatNum(dmg)}</strong> hasar vuruldu!`, "log-combat");
     if (state.combat.enemyHp <= 0) state.combat.enemyHp = 1;
     updateUI();
 }
@@ -636,17 +570,15 @@ function attackWorldBoss() {
     const pStats = getPlayerStats();
     const wb = state.worldBoss;
     const dmg = Math.floor(pStats.atk * 3.5);
-    wb.hp -= dmg;
-    wb.cooldown = Math.round(25 * getCooldownMultiplier());
+    wb.hp -= dmg; wb.cooldown = Math.round(25 * getCooldownMultiplier());
     SoundFX.thunder();
-
     if (wb.hp <= 0) {
         const rewardScrolls = wb.level, rewardCores = wb.level * 3, rewardCrystals = wb.level * 2;
         state.scrolls += rewardScrolls; state.cores += rewardCores; state.crystals = (state.crystals || 0) + rewardCrystals;
         wb.level++; wb.maxHp = Math.floor(15000 * Math.pow(3.2, wb.level - 1)); wb.hp = wb.maxHp;
-        addLog(`👹🏆 <strong>KAOS İBLİS KRALI (Sv.${wb.level - 1}) YENİLDİ!</strong> (+${rewardScrolls} Parşömen, +${rewardCores} Çekirdek, +${rewardCrystals} Kristal)`, "log-ascend");
+        addLog(`👹🏆 <strong>KAOS İBLİS KRALI YENİLDİ!</strong> (+${rewardScrolls} Parşömen, +${rewardCores} Çekirdek, +${rewardCrystals} Kristal)`, "log-ascend");
     } else {
-        addLog(`👹 Dünya Boss'una <strong>${formatNum(dmg)}</strong> hasar vurdun! (Kalan Can: ${formatNum(wb.hp)})`, "log-combat");
+        addLog(`👹 Dünya Boss'una <strong>${formatNum(dmg)}</strong> hasar vurdun!`, "log-combat");
     }
     triggerFullRender(); updateUI();
 }
@@ -657,10 +589,10 @@ function challengeArena() {
     const reqPower = 2500 * Math.pow(6, state.arenaRank);
     if (pStats.atk + pStats.def >= reqPower) {
         state.arenaRank++; state.crystals = (state.crystals || 0) + state.arenaRank * 3;
-        SoundFX.breakthrough(); addLog(`🏆 <strong>ÖLÜMSÜZLER ARENASI ZAFERİ!</strong> Yeni Unvan: <strong>${ARENA_TITLES[state.arenaRank - 1]}</strong> (+${state.arenaRank * 3} Kristal)`, "log-ascend");
+        SoundFX.breakthrough(); addLog(`🏆 <strong>ARENA ZAFERİ!</strong> Yeni Unvan: <strong>${ARENA_TITLES[state.arenaRank - 1]}</strong>`, "log-ascend");
     } else {
         state.hp = Math.max(1, state.hp * 0.4); SoundFX.deviation();
-        addLog(`💥 Arenada rakip patriğe yenildin! (Gereken Güç: ~${formatNum(reqPower)})`, "log-danger");
+        addLog(`💥 Arenada yenildin! (Gereken Güç: ~${formatNum(reqPower)})`, "log-danger");
     }
     triggerFullRender(); updateUI();
 }
@@ -670,7 +602,7 @@ function bidOnRelic(id) {
     const relic = AUCTION_RELICS.find(r => r.id === id);
     if (state.stones >= relic.baseBid) {
         state.stones -= relic.baseBid; state.relics[id] = true;
-        SoundFX.breakthrough(); addLog(`🔨 MÜZAYEDE KAZANILDI! <strong>${relic.name}</strong> koleksiyonuna eklendi.`, "log-break");
+        SoundFX.breakthrough(); addLog(`🔨 MÜZAYEDE KAZANILDI! <strong>${relic.name}</strong> alındı.`, "log-break");
         triggerFullRender(); updateUI();
     }
 }
@@ -681,7 +613,7 @@ function comprehendLaw(id) {
     const cost = Math.floor(law.baseCost * Math.pow(law.costScale, lvl));
     if (state[law.currency] >= cost) {
         state[law.currency] -= cost; state.laws[id] = lvl + 1;
-        SoundFX.breakthrough(); addLog(`🌌 <strong>${law.name}</strong> kavrayışın derinleşti (Sv.${lvl + 1})!`, "log-break");
+        SoundFX.breakthrough(); addLog(`🌌 <strong>${law.name}</strong> Sv.${lvl + 1} oldu!`, "log-break");
         triggerFullRender(); updateUI();
     }
 }
@@ -692,7 +624,7 @@ function awakenBloodline(id) {
     const cost = Math.floor(bl.baseCost * Math.pow(bl.costScale, lvl));
     if (state.daoPoints >= cost) {
         state.daoPoints -= cost; state.bloodlines[id] = lvl + 1;
-        SoundFX.breakthrough(); addLog(`🩸 <strong>${bl.name}</strong> uyandırıldı / arındırıldı (Saflık Sv.${lvl + 1})!`, "log-ascend");
+        SoundFX.breakthrough(); addLog(`🩸 <strong>${bl.name}</strong> Saflık Sv.${lvl + 1} oldu!`, "log-ascend");
         triggerFullRender(); updateUI();
     }
 }
@@ -700,20 +632,20 @@ function awakenBloodline(id) {
 function foundOwnSect() {
     if (state.ownSect.founded || state.sectRankIndex < 4 || state.stones < 1000) return;
     state.stones -= 1000; state.ownSect.founded = true; state.ownSect.disciples = 2;
-    SoundFX.breakthrough(); addLog(`👑 <strong>GÖKSEL DAO TARİKATI KURULDU!</strong> Artık kıtaya hükmeden bir Ölümsüz Patriksin!`, "log-break");
+    SoundFX.breakthrough(); addLog(`👑 <strong>GÖKSEL DAO TARİKATI KURULDU!</strong>`, "log-break");
     triggerFullRender(); updateUI();
 }
 function recruitDisciple() {
     const cost = state.ownSect.disciples * 250;
     if (!state.ownSect.founded || state.stones < cost) return;
     state.stones -= cost; state.ownSect.disciples++;
-    SoundFX.upgrade(); addLog(`👥 Tarikatına yeni öğrenci kabul ettin (Toplam: ${state.ownSect.disciples}).`, "log-qi");
+    SoundFX.upgrade(); addLog(`👥 Yeni öğrenci alındı (Toplam: ${state.ownSect.disciples}).`, "log-qi");
     triggerFullRender(); updateUI();
 }
 function sendDisciplesExpedition(type) {
     if (!state.ownSect.founded || state.ownSect.expeditionTimer > 0) return;
     state.ownSect.expeditionType = type; state.ownSect.expeditionTimer = Math.round(40 * getCooldownMultiplier());
-    addLog(`🚀 ${state.ownSect.disciples} tarikat öğrencisi kıtaya keşfe gönderildi!`, "log-combat");
+    addLog(`🚀 ${state.ownSect.disciples} öğrenci keşfe gönderildi!`, "log-combat");
     triggerFullRender();
 }
 
@@ -733,7 +665,7 @@ function openMeridian(id) {
     const pt = MERIDIAN_POINTS.find(p => p.id === id);
     if (state[pt.currency] >= pt.cost) {
         state[pt.currency] -= pt.cost; state.meridians[id] = true;
-        SoundFX.breakthrough(); addLog(`🧬 <strong>${pt.name}</strong> meridyeni açıldı! (${pt.bonusText})`, "log-break");
+        SoundFX.breakthrough(); addLog(`🧬 <strong>${pt.name}</strong> meridyeni açıldı!`, "log-break");
         triggerFullRender(); updateUI();
     }
 }
@@ -754,23 +686,22 @@ function craftPotion(id) {
     const pot = POTIONS_DATA.find(p => p.id === id);
     for (const [res, amt] of Object.entries(pot.cost)) { if ((state[res] || 0) < amt) return; }
     for (const [res, amt] of Object.entries(pot.cost)) { state[res] -= amt; }
-
     const karmaAlchemyBonus = state.karma > 0 ? (1 + state.karma / 400) : 1.0;
     const sectBonus = (state.sect === "jade_alchemy" ? 1.4 : 1.0) * karmaAlchemyBonus;
     SoundFX.upgrade();
 
     if (pot.type === "breakthrough_boost") {
         const boost = Math.round(15 * sectBonus); state.buffs.breakthroughBonus += boost;
-        addLog(`⚗️ <strong>${pot.name}</strong> tüketildi! Atılım şansı +%${boost} arttı.`, "log-alchemy");
+        addLog(`⚗️ <strong>${pot.name}</strong> içildi! Atılım şansı +%${boost}.`, "log-alchemy");
     } else if (pot.type === "qi_mult") {
         const dur = Math.round(60 * sectBonus); state.buffs.qiMultTimer += dur;
-        addLog(`⚗️ <strong>${pot.name}</strong> içildi! ${dur} saniye boyunca Qi çarpanı aktif.`, "log-alchemy");
+        addLog(`⚗️ <strong>${pot.name}</strong> içildi! ${dur} sn Qi çarpanı aktif.`, "log-alchemy");
     } else if (pot.type === "heal") {
         const maxHp = getPlayerStats().maxHp; state.hp = Math.min(maxHp, state.hp + maxHp * 0.65);
-        addLog(`⚗️ <strong>${pot.name}</strong> yaralarını hızla iyileştirdi.`, "log-alchemy");
+        addLog(`⚗️ <strong>${pot.name}</strong> yaralarını iyileştirdi.`, "log-alchemy");
     } else if (pot.type === "super_breakthrough") {
         const boost = Math.round(25 * sectBonus); state.buffs.breakthroughBonus += boost; state.qi += getRequiredQi() * 0.15;
-        addLog(`⚗️ <strong>${pot.name}</strong> damıtıldı! Atılım şansı +%${boost} arttı.`, "log-alchemy");
+        addLog(`⚗️ <strong>${pot.name}</strong> damıtıldı! Atılım şansı +%${boost}.`, "log-alchemy");
     }
     triggerFullRender(); updateUI();
 }
@@ -794,7 +725,7 @@ function evolveArtifact(id) {
     const coreCost = (tier + 1) * 3;
     if (lvl >= reqLvl && state.cores >= coreCost && tier < ARTIFACT_TIERS.length - 1) {
         state.cores -= coreCost; state.artifactTiers[id] = tier + 1;
-        SoundFX.breakthrough(); addLog(`✨ <strong>${art.name}</strong> ruhani aşılamayla <strong>[${ARTIFACT_TIERS[tier + 1]}]</strong> rütbesine evrildi!`, "log-break");
+        SoundFX.breakthrough(); addLog(`✨ <strong>${art.name}</strong> <strong>[${ARTIFACT_TIERS[tier + 1]}]</strong> rütbesine evrildi!`, "log-break");
         triggerFullRender(); updateUI();
     }
 }
@@ -803,7 +734,7 @@ function joinSect(sectId) {
     if (state.sect) return;
     state.sect = sectId; state.sectRankIndex = 0;
     const s = SECTS_DATA.find(x => x.id === sectId);
-    SoundFX.breakthrough(); addLog(`🏯 <strong>${s.name}</strong> bünyesine Dış Öğrenci olarak kabul edildin!`, "log-break");
+    SoundFX.breakthrough(); addLog(`🏯 <strong>${s.name}</strong> tarikatına katıldın!`, "log-break");
     triggerFullRender(); updateUI();
 }
 
@@ -813,10 +744,10 @@ function challengeRival() {
     const reqPower = 35 * Math.pow(4.5, state.sectRankIndex);
     if (pStats.atk + pStats.def >= reqPower) {
         state.sectRankIndex++; state.contrib += 30 * state.sectRankIndex;
-        SoundFX.breakthrough(); addLog(`⚔️ Rakibin <strong>Genç Efendi Lin Feng</strong>'i yendin! Yeni Rütben: <strong>${SECT_RANKS[state.sectRankIndex]}</strong>`, "log-break");
+        SoundFX.breakthrough(); addLog(`⚔️ Lin Feng'i yendin! Yeni Rütben: <strong>${SECT_RANKS[state.sectRankIndex]}</strong>`, "log-break");
     } else {
         state.hp = Math.max(1, state.hp * 0.5); SoundFX.deviation();
-        addLog(`💥 Genç Efendi Lin Feng karşısında yenildin! (Gereken Güç: ~${formatNum(reqPower)})`, "log-danger");
+        addLog(`💥 Düelloda yenildin! (Gereken Güç: ~${formatNum(reqPower)})`, "log-danger");
     }
     triggerFullRender(); updateUI();
 }
@@ -824,7 +755,7 @@ function challengeRival() {
 function bondCompanion() {
     if (state.companion.bonded || state.stones < 100) return;
     state.stones -= 100; state.companion.bonded = true; state.companion.affection = 1; state.companion.dualActive = true;
-    SoundFX.breakthrough(); addLog(`💞 <strong>Su Ling'er</strong> ile Dao Yoldaşı bağı kurdun! Çiftli Meditasyon aktif.`, "log-break");
+    SoundFX.breakthrough(); addLog(`💞 <strong>Su Ling'er</strong> ile Dao Yoldaşı bağı kurdun!`, "log-break");
     triggerFullRender(); updateUI();
 }
 function toggleDualCultivation() { if (state.companion.bonded) { state.companion.dualActive = !state.companion.dualActive; triggerFullRender(); updateUI(); } }
@@ -835,7 +766,7 @@ function giftCompanion() {
     triggerFullRender(); updateUI();
 }
 function buySectReward(type) {
-    if (type === "qi_pill" && state.contrib >= 20) { state.contrib -= 20; state.buffs.qiMultTimer += 90; addLog(`🏯 Tarikat kutsaması alındı (90 sn).`, "log-alchemy"); }
+    if (type === "qi_pill" && state.contrib >= 20) { state.contrib -= 20; state.buffs.qiMultTimer += 90; addLog(`🏯 Tarikat kutsaması alındı.`, "log-alchemy"); }
     else if (type === "stones" && state.contrib >= 15) { state.contrib -= 15; const g = 60 * (state.realmIndex + 1) * (1 + state.sectRankIndex * 0.5); state.stones += g; addLog(`🏯 Tarikat maaşı: +${formatNum(g)} Taş.`, "log-qi"); }
     else if (type === "core" && state.contrib >= 40) { state.contrib -= 40; state.cores += 1; addLog(`🏯 +1 Canavar Çekirdeği takas edildi.`, "log-combat"); }
     triggerFullRender(); updateUI();
@@ -933,8 +864,7 @@ function processCombatTick() {
         if (c.crystalChance > 0 && Math.random() < c.crystalChance) { state.crystals = (state.crystals || 0) + 1; extraMsg += " +1 🌠Kristal"; }
 
         addLog(`🗡️ <strong>${c.enemyName}</strong> yenildi! (+${gainedStones} Taş, +${gainedHerbs} Bitki${extraMsg})`, "log-combat");
-        checkAchievements();
-        spawnEnemy(); return;
+        checkAchievements(); spawnEnemy(); return;
     }
 
     state.hp -= Math.max(1, c.enemyAtk - pStats.def);
@@ -985,7 +915,6 @@ function getPendingDaoPoints() {
 function doRebirth() {
     const earnedDao = getPendingDaoPoints();
     if (earnedDao <= 0) return;
-
     const persist = {
         daoPoints: state.daoPoints + earnedDao,
         daoUpgrades: { ...state.daoUpgrades },
@@ -1003,11 +932,9 @@ function doRebirth() {
         stats: { ...state.stats },
         autoBreakthrough: state.autoBreakthrough
     };
-
     state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), persist);
-
     SoundFX.breakthrough();
-    addLog(`☯️ <strong>REENKARNASYON TAMAMLANDI!</strong> <strong>+${earnedDao} Dao Kavrayışı</strong> kazandın. (Yaşam #${persist.rebirthCount + 1})`, "log-break");
+    addLog(`☯️ <strong>REENKARNASYON TAMAMLANDI!</strong> <strong>+${earnedDao} Dao Kavrayışı</strong> kazandın.`, "log-break");
     triggerFullRender(); updateUI(); saveGame(false);
 }
 
@@ -1039,9 +966,6 @@ function triggerRandomEvent() {
     setTimeout(() => { toast.style.display = "none"; }, 25000);
 }
 
-/* =====================================================================
-   KAYIT YÖNETİMİ & ÇEVRİMDIŞI İNZİVA MODAL
-   ===================================================================== */
 const SAVE_KEY = "xianxia_cultivation_save_v7";
 
 function saveGame(manual = false) {
@@ -1052,9 +976,7 @@ function saveGame(manual = false) {
     } catch (e) {}
 }
 
-function closeOfflineModal() {
-    document.getElementById("offline-modal").classList.remove("open");
-}
+function closeOfflineModal() { document.getElementById("offline-modal").classList.remove("open"); }
 
 function loadGame() {
     const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem("xianxia_cultivation_save_v6") || localStorage.getItem("xianxia_cultivation_save_v5");
@@ -1110,7 +1032,6 @@ function loadGame() {
                     ${offlineCrystals > 0 ? `<div>🌠 Gezegen Kristalleri: <strong style="color:var(--immortal-cyan);">+${offlineCrystals.toFixed(2)}</strong></div>` : ""}
                 `;
                 document.getElementById("offline-modal").classList.add("open");
-                addLog(`🌙 İnziva dönüşü (${mins} dk): <strong>+${formatNum(offlineQi)} Qi</strong> toplandı.`, "log-qi");
             }
         }
     } catch (e) { console.error("Kayıt okunamadı:", e); }
@@ -1132,7 +1053,7 @@ function importSaveCode() {
     } catch (e) { alert("Geçersiz kayıt kodu!"); }
 }
 function hardReset() {
-    if (confirm("Tüm ruhani ilerlemen, Üst Diyar seviyen ve Dao puanların silinecek. Emin misin?")) {
+    if (confirm("Tüm ruhani ilerlemen silinecek. Emin misin?")) {
         localStorage.removeItem(SAVE_KEY); localStorage.removeItem("xianxia_cultivation_save_v6"); localStorage.removeItem("xianxia_cultivation_save_v5");
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
         clearLog(); addLog("🔄 Evren yeniden yaratıldı. Yolculuğuna sıfırdan başlıyorsun.", "log-danger");
