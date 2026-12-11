@@ -1,5 +1,5 @@
 /* =====================================================================
-   ARAYÜZ OLUŞTURMA (RENDER), GÜNLÜK & ANA DÖNGÜ BAŞLATICI (V9.0)
+   ARAYÜZ OLUŞTURMA (RENDER), GÜNLÜK & ANA DÖNGÜ BAŞLATICI (V10.0)
    ===================================================================== */
 
 let activeTabId = "techniques";
@@ -462,6 +462,29 @@ function renderSect() {
         const guildRegions = state.ownSect.guildRegions || 0;
         const regionCost = 2000 * Math.pow(3, guildRegions);
 
+        const sectWarHtml = (state.ownSect.founded && typeof RIVAL_SECTS_WAR !== "undefined") ? `
+            <div class="feature-banner" style="border-color: var(--crimson); margin-top: 6px;">
+                <h3 style="color: #ff9f9e;">🔥 Tarikatlar Arası Kıta Savaşı (Ordu Bonusu: +%${(state.ownSect.disciples || 1) * 12})</h3>
+                <p>Öğrenci ordun ve kişisel gücünle rakip büyük tarikatların kalelerini fethederek kalıcı kıtasal bonuslar kazan.</p>
+            </div>
+            ${RIVAL_SECTS_WAR.map(w => {
+                const prog = (state.sectWars && state.sectWars[w.id]) || { stage: 0, conquered: false };
+                const reqWarPower = Math.floor(w.basePower * Math.pow(2.4, prog.stage));
+                const stageName = prog.conquered ? "FETHEDİLDİ" : `${w.stages[prog.stage]} (${prog.stage + 1}/3)`;
+                return `
+                    <div class="card" style="border-color: ${prog.conquered ? 'var(--jade)' : 'var(--crimson)'};">
+                        <div class="card-info">
+                            <h4>${w.name} <span class="lvl-tag">${stageName}</span></h4>
+                            <p>${w.desc}</p>
+                            <div class="card-effect" style="color: var(--gold);">${w.rewardDesc}${!prog.conquered ? ` | Gereken Güç: ~${formatNum(reqWarPower)}` : ""}</div>
+                        </div>
+                        <button type="button" class="btn btn-crimson" ${prog.conquered ? "disabled" : ""} onclick="attackRivalSect('${w.id}')">
+                            ${prog.conquered ? "👑 Hakimiyet" : "⚔️ Sefer Başlat"}
+                        </button>
+                    </div>`;
+            }).join("")}
+        ` : "";
+
         container.innerHTML = `
             <div class="feature-banner">
                 <h3 style="color: var(--gold-bright);">🏯 ${state.ownSect.founded ? "Göksel Dao Tarikatı (Patrik)" : `${s.name} — [${SECT_RANKS[state.sectRankIndex]}]`}</h3>
@@ -491,6 +514,7 @@ function renderSect() {
                     `}
                 </div>
             </div>
+            ${sectWarHtml}
             ${state.ownSect.founded ? `
             <div class="card" style="border-color: var(--immortal-cyan);">
                 <div class="card-info">
@@ -789,6 +813,12 @@ function updateUI() {
     if (state.buffs.qiMultTimer > 0) buffsHtml += `<span class="buff-badge">💠 Qi Çarpanı (${Math.ceil(state.buffs.qiMultTimer)}s)</span>`;
     buffsDiv.innerHTML = buffsHtml || `<span style="color: var(--text-muted); font-style: italic;">Aktif etki yok</span>`;
 
+    // AKTİF SAVAŞ DURUŞLARI GÜNCELLEME
+    ["offensive", "balanced", "defensive"].forEach(st => {
+        const b = document.getElementById("btn-stance-" + st);
+        if (b) b.classList.toggle("active", (state.combatStance || "balanced") === st);
+    });
+
     const c = state.combat;
     const frozenTag = (state.enemyFrozenTimer || 0) > 0 ? ` ⏳[DONDURULDU: ${Math.ceil(state.enemyFrozenTimer)}s]` : "";
     document.getElementById("enemy-name").textContent = c.enemyName + frozenTag;
@@ -825,7 +855,6 @@ function startGameLoop() {
         const planetCrystals = getPlanetCrystalRate();
         if (planetCrystals > 0) state.crystals = (state.crystals || 0) + planetCrystals * dt;
 
-        // OTOMATİK ATILIM & OTOMATİK SINAV KALKANI
         if (state.autoBreakthrough && (state.daoUpgrades.dao_auto_bt || 0) > 0 && !tribulationState.active) {
             if (state.subStageIndex < SUB_STAGES.length - 1 && state.qi >= getRequiredQi()) attemptBreakthrough();
         }
