@@ -1,5 +1,5 @@
 /* =====================================================================
-   OYUN VERİLERİ, 16 GELİŞİM AŞAMASI, RUH KÖKÜ EVRİMİ & SİSTEMLER (V10.0)
+   OYUN VERİLERİ, 16 GELİŞİM AŞAMASI, İÇ DÜNYA EKOSİSTEMİ & SAVAŞ (V11.0)
    ===================================================================== */
 
 const SUB_STAGES = [
@@ -9,7 +9,6 @@ const SUB_STAGES = [
     "10. Aşama (Yarı-Adım)", "11. Aşama (Mükemmel Döngü)"
 ];
 
-// 16 BÜYÜK GELİŞİM AŞAMASI (176 ALT SEVİYE)
 const REALMS = [
     { name: "Qi Yoğunlaştırma",      baseQi: 100,          growth: 1.40, baseChance: 96, statMult: 1 },
     { name: "Temel İnşası",          baseQi: 4200,         growth: 1.44, baseChance: 88, statMult: 4 },
@@ -29,7 +28,6 @@ const REALMS = [
     { name: "Ebedi Kaynak (Origin)", baseQi: 6.0e31,       growth: 2.00, baseChance: 16, statMult: 35000000000 }
 ];
 
-// RUH KÖKLERİ, KADEMELERİ & MUTASYONLAR
 const ROOT_TIERS = ["Ölümlü", "Yeryüzü", "Göksel", "İlahi", "Ebedi"];
 
 const SPIRIT_ROOTS = [
@@ -50,7 +48,6 @@ const ROOT_MUTATIONS = [
     { id: "mutant_void",         name: "🌀🌪️ Boşluk Yırtan Ruh Kökü", reqRootTier: 3, coreCost: 30, crystalCost: 12, desc: "Kaos ve Rüzgar özlerini birleştirerek zaman-mekan bariyerlerini aşar." }
 ];
 
-// RUHANİ ATEŞLER (SİMYA KAZANI)
 const SPIRIT_FLAMES = [
     { name: "Ölümlü Odun Ateşi",            mult: 1.00, cost: 0 },
     { name: "Yeraltı Magma Alevi",          mult: 1.35, cost: 150 },
@@ -103,6 +100,13 @@ const FUSION_ARTS = [
 const FORMATIONS_DATA = [
     { id: "star_array", name: "✨ Yedi Yıldız Qi Toplama Dizilimi", desc: "Mağarana gökyüzünden sürekli Qi çeken bir formasyon çizer.", baseCost: 150, costScale: 1.75, currency: "stones", effectText: lvl => `Pasif Qi Akışı: x${(1 + lvl * 0.35).toFixed(2)}` },
     { id: "sword_array", name: "⚔️ On Bin Kılıç Koruma Dizilimi", desc: "Göksel Sınav yıldırımlarını saptırır ve savunmanı artırır.", baseCost: 220, costScale: 1.85, currency: "stones", effectText: lvl => `Sınav Direnci: -%${Math.min(50, lvl * 6)} Hasar | Savunma x${(1 + lvl * 0.25).toFixed(2)}` }
+];
+
+// V11.0 DANTİAN İÇ DÜNYA EKOSİSTEMİ YAPILARI
+const INNER_WORLD_BUILDINGS = [
+    { id: "beast_ranch", name: "🐉 İç Dünya Ruhani Canavar Çiftliği", desc: "İç dünyanda nadir ruhani canavarlar yetiştirerek her dakika Canavar Çekirdeği üretir.", baseCost: 3, costScale: 1.8, currency: "crystals", effectText: lvl => lvl > 0 ? `+${lvl * 2} Çekirdek / dk` : "İnşa Edilmedi" },
+    { id: "sage_academy", name: "🏛️ Ölümsüz Bilge Akademisi", desc: "Tarikat öğrencilerini zaman hızlandırmalı alanda eğitir ve Katkı üretir.", baseCost: 4, costScale: 1.85, currency: "crystals", effectText: lvl => lvl > 0 ? `+${lvl * 15} Katkı / dk & Ordu Gücü +%${lvl * 15}` : "İnşa Edilmedi" },
+    { id: "divine_mine", name: "💎 İlahi Kaynak Maden Damarı", desc: "İç dünyanın çekirdeğinden saf Ruh Taşı ve İlahi Kristal çıkarır.", baseCost: 6, costScale: 2.0, currency: "crystals", effectText: lvl => lvl > 0 ? `+${(lvl * 0.25).toFixed(2)} Kristal/sn` : "İnşa Edilmedi" }
 ];
 
 const TALISMANS_DATA = [
@@ -169,7 +173,6 @@ const ACHIEVEMENTS_DATA = [
     { id: "ach_origin_realm", name: "🌌 Ebedi Kaynak Hükümdarı", desc: "16. Alem olan Ebedi Kaynak kademesine ulaş.", titleReward: "Ebedi Kaynak", bonusText: "Tüm Qi & Savaş Gücü x2.0", check: s => s.realmIndex >= 15 || (s.ascensionLevel || 0) >= 1 }
 ];
 
-// DÜŞMAN ÖZELLİKLERİ (AFFIX)
 const ENEMY_AFFIXES = [
     { id: "none",     tag: "",             hpMult: 1.0, atkMult: 1.0, defMult: 1.0, lootMult: 1.0 },
     { id: "venom",    tag: "☣️[Zehirli]",  hpMult: 1.15, atkMult: 1.1, defMult: 1.0, lootMult: 1.35 },
@@ -200,6 +203,13 @@ const DAO_LAWS_DATA = [
     { id: "law_time", name: "⏳ Zaman Akışı Yasası", desc: "Bekleme sürelerini kısaltır.", baseCost: 2, costScale: 2.2, currency: "scrolls", effectText: lvl => `Bekleme Süresi Azalması: -%${Math.min(60, lvl * 6)}` },
     { id: "law_space", name: "🌌 Boyut & Uzay Yasası", desc: "Savaş ganimetlerini ve çevrimdışı inziva süresini artırır.", baseCost: 3, costScale: 2.2, currency: "scrolls", effectText: lvl => `Ganimet: x${(1 + lvl * 0.30).toFixed(2)} | İnziva Limiti: +${lvl * 2} Saat` },
     { id: "law_life", name: "🌿 Yaşam & Rejenerasyon Yasası", desc: "Can yenilenmesini ve bahçe verimini artırır.", baseCost: 3, costScale: 2.1, currency: "scrolls", effectText: lvl => `Can Yenilenmesi: x${(1 + lvl * 0.50).toFixed(2)} | Bahçe: +${lvl * 2} Bitki` }
+];
+
+// V11.0 ÜST İLAHİ DİYAR KANUN MÜHÜRLERİ (ascensionLevel >= 1)
+const DIVINE_DECREES_DATA = [
+    { id: "decree_alchemy", name: "⚗️ Sonsuz Simya Kanun Mührü", reqAscend: 1, cost: 20, currency: "crystals", desc: "İksir sürelerini 2.5x katlar ve kazan ısısı daima Göksel Damarlı olur.", bonusText: "Simya Gücü & Süresi x2.5" },
+    { id: "decree_wargod", name: "⚔️ Savaş Tanrısı Reenkarnasyonu", reqAscend: 1, cost: 35, currency: "crystals", desc: "Her zaferde kalıcı savaş içgüdüsü biriktirir ve tüm saldırı/savunmayı 3x katlar.", bonusText: "Saldırı & Savunma x3.0" },
+    { id: "decree_timelord", name: "⏳ Zaman Lordu Ebedi Mührü", reqAscend: 2, cost: 60, currency: "crystals", desc: "Evrenin zaman akışını bükerek tüm pasif Qi ve kristal üretimini 4x katlar.", bonusText: "Pasif Qi & Kristal x4.0" }
 ];
 
 const DAO_UPGRADES_DATA = [
@@ -233,11 +243,16 @@ const RANDOM_EVENTS_POOL = [
     }
 ];
 
-// V10.0 AKTİF SAVAŞ DURUŞLARI & KITASAL TARİKAT SAVAŞI
 const COMBAT_STANCES = {
     offensive: { id: "offensive", name: "⚔️ Gök Yaran Hücum", atkMult: 1.45, defMult: 0.75, critBonus: 10, regenMult: 0.8 },
     balanced:  { id: "balanced",  name: "⚖️ Dengeli Dao",     atkMult: 1.00, defMult: 1.00, critBonus: 0,  regenMult: 1.0 },
     defensive: { id: "defensive", name: "🛡️ Sarsılmaz Dağ",   atkMult: 0.75, defMult: 1.65, critBonus: -5, regenMult: 2.0 }
+};
+
+const WAR_FORMATIONS = {
+    shield_wall: { id: "shield_wall", name: "🛡️ Öncü Kalkan Duvarı", powerMult: 1.05, lossMult: 0.35, desc: "Yenilgide can kaybını %65 azaltır." },
+    sword_rain:  { id: "sword_rain",  name: "⚔️ On Bin Kılıç Yağmuru", powerMult: 1.25, lossMult: 1.15, desc: "Ordu saldırı gücünü +%25 artırır." },
+    spirit_siege:{ id: "spirit_siege",name: "🔯 Ruhani Kuşatma Dizilimi", powerMult: 1.15, lossMult: 0.80, desc: "Dengeli kuşatma gücü (+%15) ve ganimet." }
 };
 
 const RIVAL_SECTS_WAR = [
@@ -247,7 +262,8 @@ const RIVAL_SECTS_WAR = [
         desc: "Kan sanatlarıyla kıtanın güney madenlerini elinde tutan acımasız tarikat.",
         stages: ["Öncü Kampı Baskını", "Kan Sunakları Kuşatması", "Patrik Kalesi Fethi"],
         basePower: 15000,
-        rewardDesc: "+5,000 Taş, +10 Çekirdek & Kalıcı +%20 Saldırı"
+        rewardDesc: "+5,000 Taş, +10 Çekirdek & Kalıcı +%20 Saldırı",
+        tributeDesc: "Dakikalık Haraç: +1,500 Taş & +2 Çekirdek"
     },
     {
         id: "sky_sword_empire",
@@ -255,7 +271,8 @@ const RIVAL_SECTS_WAR = [
         desc: "On bin kılıç dizilimiyle gökyüzünü mühürleyen kadim hanedan.",
         stages: ["Kılıç Sınırı Çatışması", "Göksel Dizilim Kırılması", "İmparatorluk Sarayı Fethi"],
         basePower: 450000,
-        rewardDesc: "+2 Parşömen, +8 Kristal & Kalıcı +%25 Tüm Qi"
+        rewardDesc: "+2 Parşömen, +8 Kristal & Kalıcı +%25 Tüm Qi",
+        tributeDesc: "Dakikalık Haraç: +1 Parşömen & +2 Kristal"
     },
     {
         id: "eternal_chaos_dynasty",
@@ -263,6 +280,7 @@ const RIVAL_SECTS_WAR = [
         desc: "Yıldız geçitlerini kontrol eden kadim ölümsüzlerin mutlak birliği.",
         stages: ["Boşluk Filosu Savaşı", "Kaos Kalesi Kuşatması", "Ebedi Taht Fethi"],
         basePower: 18000000,
-        rewardDesc: "+5 Parşömen, +25 Kristal & Kalıcı +%35 Tüm Güç"
+        rewardDesc: "+5 Parşömen, +25 Kristal & Kalıcı +%35 Tüm Güç",
+        tributeDesc: "Dakikalık Haraç: +2 Parşömen & +5 Kristal"
     }
 ];
