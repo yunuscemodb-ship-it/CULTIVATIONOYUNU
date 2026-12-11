@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#06090f">
-    <title>Ölümsüzlük Yolu: Ebedi Kaos (V10.0)</title>
+    <title>Ölümsüzlük Yolu: Kıtasal Hakimiyet (V10.0)</title>
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -164,7 +164,7 @@
             <div id="tab-meridians" class="tab-content">
                 <div id="spirit-root-panel"></div>
                 <div class="feature-banner">
-                    <h4 style="color: var(--gold);">🧬 8 Ana Meridyen Noktası</h4>
+                    <h4 style="color: var(--gold);">🧬 Ana Meridyen Noktaları</h4>
                     <p>Ruhani kanallarını açarak kalıcı istatistik bonusları ve kritik vuruş gücü kazan.</p>
                 </div>
                 <div class="meridian-grid" id="meridians-grid"></div>
@@ -189,20 +189,16 @@
                         <span>Rakip Yaşam Özü</span>
                         <span id="enemy-hp-text">35 / 35</span>
                     </div>
-                    <div class="bar-track" style="margin-bottom: 6px;">
+                    <div class="bar-track" style="margin-bottom: 7px;">
                         <div class="bar-fill bar-hp" id="enemy-hp-bar" style="width: 100%;"></div>
                     </div>
-                     <!-- Başlık & Sürüm Etiketi (Satır 7 & 15) -->
-<title>Ölümsüzlük Yolu: Kıtasal Hakimiyet (V10.0)</title>
-...
-<h1>Ölümsüzlük Yolu <span class="version-tag">V10.0</span></h1>
 
-<!-- <div class="combat-arena"> içinde bar-track'ten hemen sonra eklenecek blok: -->
-<div class="stance-bar" style="display:flex; gap:5px; margin-bottom:7px; flex-wrap:wrap;">
-    <button type="button" class="btn btn-small stance-btn" id="btn-stance-offensive" onclick="setCombatStance('offensive')">⚔️ Hücum Duruşu</button>
-    <button type="button" class="btn btn-small stance-btn active" id="btn-stance-balanced" onclick="setCombatStance('balanced')">⚖️ Dengeli Duruş</button>
-    <button type="button" class="btn btn-small stance-btn" id="btn-stance-defensive" onclick="setCombatStance('defensive')">🛡️ Savunma Duruşu</button>
-</div>
+                    <!-- AKTİF SAVAŞ DURUŞLARI -->
+                    <div class="stance-bar" style="display:flex; gap:5px; margin-bottom:7px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-small stance-btn" id="btn-stance-offensive" onclick="setCombatStance('offensive')">⚔️ Hücum Duruşu</button>
+                        <button type="button" class="btn btn-small stance-btn active" id="btn-stance-balanced" onclick="setCombatStance('balanced')">⚖️ Dengeli Duruş</button>
+                        <button type="button" class="btn btn-small stance-btn" id="btn-stance-defensive" onclick="setCombatStance('defensive')">🛡️ Savunma Duruşu</button>
+                    </div>
 
                     <!-- KILIÇ NİYETİ & AKTİF SAVAŞ BECERİLERİ -->
                     <div class="intent-bar-box">
