@@ -46,6 +46,9 @@ function toggleSound() {
 }
 
 const DEFAULT_STATE = {
+   combatStance: "balanced",
+sectWars: {}, // { crimson_alliance: { stage: 0..3, conquered: bool } }
+
     qi: 0, stones: 0, herbs: 0, cores: 0, scrolls: 0, contrib: 0, crystals: 0, daoPoints: 0,
     rebirthCount: 0, ascensionLevel: 0, realmIndex: 0, subStageIndex: 0, heavenlySeals: 0,
     spiritRoot: "fire", spiritRootTier: 0,
