@@ -233,3 +233,38 @@ const RANDOM_EVENTS_POOL = [
         ]
     }
 ];
+/* =====================================================================
+   V10.0 EK VERİ TABLOLARI: SAVAŞ DURUŞLARI & KITASAL TARİKAT SAVAŞI
+   ===================================================================== */
+const COMBAT_STANCES = {
+    offensive: { id: "offensive", name: "⚔️ Gök Yaran Hücum", atkMult: 1.45, defMult: 0.75, critBonus: 10, regenMult: 0.8 },
+    balanced:  { id: "balanced",  name: "⚖️ Dengeli Dao",     atkMult: 1.00, defMult: 1.00, critBonus: 0,  regenMult: 1.0 },
+    defensive: { id: "defensive", name: "🛡️ Sarsılmaz Dağ",   atkMult: 0.75, defMult: 1.65, critBonus: -5, regenMult: 2.0 }
+};
+
+const RIVAL_SECTS_WAR = [
+    {
+        id: "crimson_alliance",
+        name: "🩸 Kızıl Kan İttifakı",
+        desc: "Kan sanatlarıyla kıtanın güney madenlerini elinde tutan acımasız tarikat.",
+        stages: ["Öncü Kampı Baskını", "Kan Sunakları Kuşatması", "Patrik Kalesi Fethi"],
+        basePower: 15000,
+        rewardDesc: "+5,000 Taş, +10 Çekirdek & Kalıcı +%20 Saldırı"
+    },
+    {
+        id: "sky_sword_empire",
+        name: "⚔️ Gök Kılıcı İmparatorluğu",
+        desc: "On bin kılıç dizilimiyle gökyüzünü mühürleyen kadim hanedan.",
+        stages: ["Kılıç Sınırı Çatışması", "Göksel Dizilim Kırılması", "İmparatorluk Sarayı Fethi"],
+        basePower: 450000,
+        rewardDesc: "+2 Parşömen, +8 Kristal & Kalıcı +%25 Tüm Qi"
+    },
+    {
+        id: "eternal_chaos_dynasty",
+        name: "🌌 Ebedi Kaos Hanedanı",
+        desc: "Yıldız geçitlerini kontrol eden kadim ölümsüzlerin mutlak birliği.",
+        stages: ["Boşluk Filosu Savaşı", "Kaos Kalesi Kuşatması", "Ebedi Taht Fethi"],
+        basePower: 18000000,
+        rewardDesc: "+5 Parşömen, +25 Kristal & Kalıcı +%35 Tüm Güç"
+    }
+];
