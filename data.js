@@ -1,15 +1,6 @@
 /* =====================================================================
-   OYUN VERİ TABANI VE STATİK TANIMLAR (V7 — EBEDİ KAOS)
+   OYUN VERİLERİ, DİYARLAR, TEKNİKLER, GEZEGENLER, TAKIMYILDIZLAR (V7.3)
    ===================================================================== */
-
-const REALMS = [
-    { name: "Qi Yoğunlaştırma", baseQi: 100, growth: 1.45, baseChance: 95, statMult: 1 },
-    { name: "Temel Oluşturma", baseQi: 2500, growth: 1.55, baseChance: 82, statMult: 4 },
-    { name: "Altın Çekirdek", baseQi: 75000, growth: 1.65, baseChance: 70, statMult: 18 },
-    { name: "Yeni Doğan Ruh", baseQi: 2800000, growth: 1.75, baseChance: 58, statMult: 80 },
-    { name: "Ruh Dönüşümü", baseQi: 120000000, growth: 1.85, baseChance: 45, statMult: 380 },
-    { name: "Ölümsüzlüğe Yükseliş", baseQi: 6500000000, growth: 2.0, baseChance: 32, statMult: 2000 }
-];
 
 const SUB_STAGES = [
     "1. Aşama (Erken)", "2. Aşama (Erken)", "3. Aşama (Erken)",
@@ -17,209 +8,160 @@ const SUB_STAGES = [
     "7. Aşama (Geç)",   "8. Aşama (Geç)",   "9. Aşama (Zirve)"
 ];
 
-const TECHNIQUES_DATA = [
-    { id: "breathing", name: "Göksel Nefes Tekniği", desc: "Evrendeki saf Qi'yi meridyenlerine çekerek pasif Qi üretimini artırır.", baseCost: 15, costScale: 1.28, currency: "qi", effectText: (lvl) => `+${formatNum(lvl * 1.5)} Temel Qi/sn` },
-    { id: "focus", name: "İçsel Odaklanma Sutrası", desc: "Zihnini berraklaştırarak her meditasyon tıklamasının verimini yükseltir.", baseCost: 25, costScale: 1.32, currency: "qi", effectText: (lvl) => `+${formatNum(lvl * 2)} Tıklama Qi` },
-    { id: "meridian", name: "Dokuz Meridyen Arındırması", desc: "Enerji kanallarını genişleterek tüm Qi kazançlarına çarpan ekler.", baseCost: 40, costScale: 1.45, currency: "stones", effectText: (lvl) => `Tüm Qi Kazancı x${(1 + lvl * 0.25).toFixed(2)}` },
-    { id: "body_tempering", name: "Yeşim Kemik Vücut Terbiyesi", desc: "Fiziksel bedenini Qi ile döverek maksimum can ve savunma sağlar.", baseCost: 30, costScale: 1.35, currency: "stones", effectText: (lvl) => `+${formatNum(lvl * 40)} Can, +${formatNum(lvl * 4)} Savunma` },
-    { id: "void_scripture", name: "Hiçlik ve Yıldız Yazıtı", desc: "Kadim yıldız özünü emerek pasif Qi üretimini üstel biçimde katlar.", baseCost: 5000, costScale: 1.55, currency: "qi", effectText: (lvl) => `Pasif Qi x${(1 + lvl * 0.4).toFixed(2)}` },
-    { id: "chaos_sutra", name: "🌌 Kaos Yaratılış Sutrası (V7)", desc: "Evren öncesi ilkel kaosu emerek hem tıklama hem pasif Qi üretimini katlar.", baseCost: 150000, costScale: 1.75, currency: "qi", effectText: (lvl) => `Tüm Qi Üretimi x${(1 + lvl * 0.65).toFixed(2)}` }
-];
-
-const MERIDIAN_POINTS = [
-    { id: "dantian", name: "Alt Dantian Merkezi", desc: "Qi depolama ve üretim çekirdeği.", cost: 150, currency: "qi", bonusText: "+%25 Tüm Qi Kazancı" },
-    { id: "yongquan", name: "Yongquan (Fışkıran Pınar)", desc: "Toprak enerjisini ayak tabanından çeker.", cost: 45, currency: "stones", bonusText: "+%20 Meditasyon Gücü" },
-    { id: "laogong", name: "Laogong (Avuç Sarayı)", desc: "Saldırılara saf Qi dalgası ekler.", cost: 80, currency: "stones", bonusText: "+%20 Saldırı Gücü" },
-    { id: "tanzhong", name: "Tanzhong (Göğüs Merkezi)", desc: "Nefes akışını pürüzsüzleştirir.", cost: 1200, currency: "qi", bonusText: "+%30 Pasif Qi/sn" },
-    { id: "mingmen", name: "Mingmen (Yaşam Kapısı)", desc: "Yaşam özünü ve yenilenmeyi güçlendirir.", cost: 180, currency: "stones", bonusText: "+%30 Maksimum Can" },
-    { id: "yintang", name: "Yintang (Üçüncü Göz)", desc: "Ruhani sezgiyi ve kritik isabeti keskinleştirir.", cost: 4, currency: "cores", bonusText: "+%12 Kritik Vuruş Şansı" },
-    { id: "baihui", name: "Baihui (Yüz Buluşma)", desc: "Göksel enerjiyle doğrudan bağlantı kurar.", cost: 25000, currency: "qi", bonusText: "+%5 Kalıcı Atılım Şansı" },
-    { id: "niwan", name: "Niwan Sarayı (Ruh Tahtı)", desc: "İlahi bilinci uyandırarak tüm statları yüceltir.", cost: 2, currency: "scrolls", bonusText: "+%40 Tüm Savaş & Qi Gücü" }
-];
-
-const FUSION_ARTS = [
-    {
-        id: "stellar_breathing", name: "⭐ Yıldız Nefesi Ölümsüz Sanatı",
-        desc: "Göksel Nefes (Sv.15) + Hiçlik Yazıtı (Sv.5) sentezlenerek pasif Qi üretimini 2.5 katına çıkarır.",
-        reqTech1: { id: "breathing", lvl: 15 }, reqTech2: { id: "void_scripture", lvl: 5 },
-        scrollCost: 1, bonusText: "Pasif Qi Üretimi x2.5"
-    },
-    {
-        id: "vajra_soul", name: "⚡ Elmas Beden & İlahi Odak Sanatı",
-        desc: "İçsel Odaklanma (Sv.15) + Yeşim Kemik (Sv.10) sentezlenerek tıklama gücünü ve savunmayı katlar.",
-        reqTech1: { id: "focus", lvl: 15 }, reqTech2: { id: "body_tempering", lvl: 10 },
-        scrollCost: 2, bonusText: "Tıklama Qi x2.5 & Savunma x1.8"
-    },
-    {
-        id: "primordial_chaos_art", name: "🌌 İlkel Kaos Hükümdarlığı Sanatı (V7)",
-        desc: "Dokuz Meridyen (Sv.15) + Kaos Sutrası (Sv.5) birleştirilerek tüm savaş ve Qi değerlerini 2x katlar.",
-        reqTech1: { id: "meridian", lvl: 15 }, reqTech2: { id: "chaos_sutra", lvl: 5 },
-        scrollCost: 4, bonusText: "Tüm Qi & Savaş Gücü x2.0"
-    }
-];
-
-const FORMATIONS_DATA = [
-    { id: "star_array", name: "🔯 Dokuz Yıldız Qi Toplama Formasyonu", desc: "Mağara çevresindeki yıldız enerjisini emerek pasif Qi akışını katlar.", baseCost: 200, costScale: 1.75, currency: "stones", effectText: (lvl) => `Pasif Qi x${(1 + lvl * 0.35).toFixed(2)}` },
-    { id: "sword_array", name: "⚔️ Göksel Kılıç Bariyeri Formasyonu", desc: "Göksel Sınav yıldırımlarını saptırır ve savunmayı güçlendirir.", baseCost: 3, costScale: 1.85, currency: "cores", effectText: (lvl) => `Sınav Direnci +%${Math.min(50, lvl * 6)}, Savunma x${(1 + lvl * 0.25).toFixed(2)}` }
-];
-
-const POTIONS_DATA = [
-    { id: "breakthrough_pill", name: "Temel Atılım İksiri", desc: "Sonraki atılım denemesinde başarı şansını +%15 artırır.", cost: { herbs: 5, stones: 15 }, type: "breakthrough_boost" },
-    { id: "qi_gathering_pill", name: "Ruhani Yoğunlaşma İksiri", desc: "60 saniye boyunca tüm Qi kazanımlarını katlar.", cost: { herbs: 8, qi: 200 }, type: "qi_mult" },
-    { id: "healing_pill", name: "Kızıl Nilüfer Şifa Hapı", desc: "Anında maksimum Yaşam Özünün %65'ini yeniler.", cost: { herbs: 3, stones: 5 }, type: "heal" },
-    { id: "dragon_marrow_pill", name: "Ejderha İliği İksiri", desc: "Atılım şansını +%25 artırır ve mevcut Qi'yi %15 doldurur.", cost: { cores: 3, herbs: 15 }, type: "super_breakthrough" }
-];
-
-const TALISMANS_DATA = [
-    { id: "lightning_talisman", name: "⚡ Dokuz Gök Yıldırım Tılsımı", desc: "Savaşta aktif edildiğinde rakibin mevcut canının %45'ini anında vurur.", cost: { stones: 90, cores: 1 } },
-    { id: "ward_talisman", name: "🛡️ Yıldırım Bariyeri Tılsımı", desc: "Bir sonraki Göksel Sınavda alacağın toplam yıldırım hasarını %50 azaltır.", cost: { stones: 150, herbs: 12 } }
-];
-
-const ZONES_DATA = [
-    { name: "Sisli Çam Ormanı", reqRealm: 0, reqAscend: 0, enemies: [
-        { name: "Vahşi Ruh Tilkisi", hp: 35, atk: 4, def: 1, stones: 4, herbs: 1, coreChance: 0.12 },
-        { name: "Zehirli Yeşim Yılanı", hp: 55, atk: 7, def: 2, stones: 7, herbs: 2, coreChance: 0.18 }
-    ]},
-    { name: "Kızıl Kaya Vadisi", reqRealm: 1, reqAscend: 0, enemies: [
-        { name: "Demir Postlu Ayı", hp: 280, atk: 28, def: 12, stones: 28, herbs: 4, coreChance: 0.28 },
-        { name: "Alev Kanatlı Şahin", hp: 420, atk: 42, def: 16, stones: 45, herbs: 6, coreChance: 0.38 }
-    ]},
-    { name: "Kadim Ruh Harabeleri", reqRealm: 2, reqAscend: 0, enemies: [
-        { name: "Taş Muhafız Golem", hp: 2400, atk: 190, def: 85, stones: 180, herbs: 14, coreChance: 0.55 },
-        { name: "Karanlık Tarikat Kaçağı", hp: 3600, atk: 275, def: 110, stones: 290, herbs: 20, coreChance: 0.68 }
-    ]},
-    { name: "Göksel Ejderha Zirvesi", reqRealm: 3, reqAscend: 0, enemies: [
-        { name: "Yıldırım Boynuzlu Kirin", hp: 22000, atk: 1450, def: 600, stones: 1400, herbs: 55, coreChance: 0.85 },
-        { name: "Kadim Boşluk Ejderhası", hp: 45000, atk: 2600, def: 1100, stones: 3200, herbs: 90, coreChance: 1.0 }
-    ]},
-    { name: "🌠 Üst Diyar: Kaos Boşluğu", reqRealm: 0, reqAscend: 1, enemies: [
-        { name: "İlahi Zırhlı Boşluk Muhafızı", hp: 320000, atk: 18000, def: 8500, stones: 18000, herbs: 450, coreChance: 1.0, crystalChance: 0.35 },
-        { name: "Yıldız Yutan Kadim Leviathan", hp: 750000, atk: 35000, def: 16000, stones: 42000, herbs: 950, coreChance: 1.0, crystalChance: 0.65 }
-    ]},
-    { name: "🌌 Ebedi Kaos Çekirdeği (V7)", reqRealm: 0, reqAscend: 2, enemies: [
-        { name: "Zaman-Uzay Yırtıcısı", hp: 6500000, atk: 280000, def: 130000, stones: 250000, herbs: 4500, coreChance: 1.0, crystalChance: 0.90 },
-        { name: "İlk Yaratılış Titanı", hp: 18000000, atk: 650000, def: 320000, stones: 750000, herbs: 12000, coreChance: 1.0, crystalChance: 1.0 }
-    ]}
-];
-
-const ARTIFACT_TIERS = ["Ölümlü", "Ruhani", "Göksel", "Kadim", "Ölümsüz", "İlahi", "Ebedi Kaos"];
-const ARTIFACTS_DATA = [
-    { id: "spirit_sword", name: "Gökkuşağı Uçan Kılıcı", desc: "Saldırı gücünü artırır. Her 10 seviyede bir aşılama ile rütbe atlar.", baseCost: 25, costScale: 1.4, currency: "stones", effectText: (lvl, tier) => `+${formatNum(lvl * 8 * Math.pow(1.6, tier))} Saldırı Gücü` },
-    { id: "jade_pendant", name: "Koruyucu Yeşim Kolye", desc: "Savunma ve can yenileme sağlar. Aşılandıkça kalkan gücü katlanır.", baseCost: 30, costScale: 1.4, currency: "stones", effectText: (lvl, tier) => `+${formatNum(lvl * 5 * Math.pow(1.6, tier))} Savunma, +${(lvl * 1.5 * Math.pow(1.5, tier)).toFixed(1)} Can/sn` },
-    { id: "harvest_bag", name: "Evren Depolama Kesesi", desc: "Savaş ganimetlerini arındırarak Ruh Taşı ve Bitki kazancını artırır.", baseCost: 2, costScale: 1.55, currency: "cores", effectText: (lvl, tier) => `Ganimet Kazancı x${(1 + lvl * 0.25 * (1 + tier * 0.5)).toFixed(2)}` }
-];
-
-const DIVINE_FORGE_ITEMS = [
-    { id: "chaos_blade", name: "🔥 Kaos Yaratılış Kılıcı", desc: "İlahi kristallerden dövülmüş efsanevi silah. Saldırı gücünü kalıcı katlar.", baseCost: 5, costScale: 2.2, currency: "crystals", effectText: (lvl) => lvl > 0 ? `Saldırı x${(1 + lvl * 0.65).toFixed(2)}` : "Dövülmedi" },
-    { id: "astral_armor", name: "🛡️ Yıldız Özü Zırhı", desc: "Yıldız çekirdeğinden dövülen zırh. Savunma ve maksimum canı katlar.", baseCost: 5, costScale: 2.2, currency: "crystals", effectText: (lvl) => lvl > 0 ? `Can & Savunma x${(1 + lvl * 0.65).toFixed(2)}` : "Dövülmedi" },
-    { id: "spacetime_ring", name: "💍 Zaman-Uzay Hükümdar Yüzüğü (V7)", desc: "Zaman ve uzayı bükerek hem Qi kazancını hem de savaş ganimetlerini katlar.", baseCost: 8, costScale: 2.4, currency: "crystals", effectText: (lvl) => lvl > 0 ? `Qi & Ganimet x${(1 + lvl * 0.75).toFixed(2)}` : "Dövülmedi" }
-];
-
-const RUNES_DATA = [
-    { id: "rune_vampire", name: "🩸 Vampirik Kan Rünü", desc: "Savaşta her saldırıda verdiğin hasarın %8'i kadar Yaşam Özü yeniler.", cost: 4, currency: "cores", bonusText: "Saldırı Başına +%8 Can Çalma" },
-    { id: "rune_thunder", name: "⚡ Gök Gürültüsü Rünü", desc: "Kritik vuruş hasarına kalıcı +%60 çarpan işler.", cost: 6, currency: "cores", bonusText: "+%60 Kritik Hasar" },
-    { id: "rune_wisdom", name: "💠 Kadim Bilgelik Rünü", desc: "Savaşta yaptığın her vuruşta meditasyon gücün kadar anlık Qi kazandırır.", cost: 3, currency: "crystals", bonusText: "Vuruş Başına +1x Meditasyon Qi" },
-    { id: "rune_annihilation", name: "🌌 Kaos Yok Oluş Rünü (V7)", desc: "Kritik vuruş ihtimaline kalıcı +%15 ekler ve saldırıyı %25 artırır.", cost: 10, currency: "crystals", bonusText: "+%15 Kritik Şans & +%25 Saldırı" }
-];
-
-const PLANETS_DATA = [
-    { id: "planet_flame", name: "🔥 Kızıl Güneş Gezegeni", desc: "Ateş özüyle dolu yıldız. Fethedildiğinde saniyede +0.25 İlahi Kristal ve pasif Qi sağlar.", reqPower: 50000, crystalRate: 0.25, qiMult: 1.4 },
-    { id: "planet_sword", name: "⚔️ Kadim Kılıç Yıldızı", desc: "Milyonlarca kırık kılıcın gömülü olduğu gezegen. Saldırıyı x2 ve kristal akışını artırır.", reqPower: 450000, crystalRate: 0.75, atkMult: 2.0 },
-    { id: "planet_chaos", name: "🌌 Kaos Bulutsusu Merkezi", desc: "Evrenin doğduğu enerji fırtınası. Tüm Qi ve kristal üretimini katlar.", reqPower: 4000000, crystalRate: 2.0, qiMult: 2.5 },
-    { id: "planet_eternity", name: "👑 Ebedi Taht Yıldızı (V7)", desc: "Yıldız denizinin mutlak merkezi. Tüm istatistikleri 2x katlar ve +5 Kristal/sn sağlar.", reqPower: 45000000, crystalRate: 5.0, qiMult: 2.0, atkMult: 2.0 }
-];
-
-/* V7 YENİ SİSTEM: YILDIZ HARİTASI & TAKIMYILDIZLAR */
-const CONSTELLATIONS_DATA = [
-    { id: "star_phoenix", name: "🔥 Kızıl Anka Takımyıldızı", desc: "Yeniden doğuş aleviyle can yenilenmesini ve maksimum canı %60 artırır.", cost: 4, currency: "crystals", bonusText: "+%60 Maks. Can & Yenilenme" },
-    { id: "star_dragon", name: "🐉 Gök Ejderhası Takımyıldızı", desc: "Doğu göğünün hükümdarı; saldırı gücüne kalıcı x1.65 çarpan ekler.", cost: 6, currency: "crystals", bonusText: "Saldırı Gücü x1.65" },
-    { id: "star_tiger", name: "🐅 Beyaz Kaplan Takımyıldızı", desc: "Savaş içgüdüsünü uyandırarak kritik hasarı +%80 artırır.", cost: 8, currency: "crystals", bonusText: "+%80 Kritik Hasar" },
-    { id: "star_tortoise", name: "🐢 Kara Kaplumbağa Takımyıldızı", desc: "Kuzey göğünün kalkanı; savunmayı x1.8 katlar.", cost: 8, currency: "crystals", bonusText: "Savunma Gücü x1.80" },
-    { id: "star_hourglass", name: "⏳ Zaman Kum Saati Takımyıldızı", desc: "Zaman akışını bükerek tüm pasif Qi üretimini x2.0 katlar.", cost: 12, currency: "crystals", bonusText: "Pasif Qi Üretimi x2.0" },
-    { id: "star_origin", name: "🌌 Kaos Kökeni Takımyıldızı", desc: "Evrenin başlangıç noktası; tüm Qi ve Savaş istatistiklerini x2.2 katlar.", cost: 25, currency: "crystals", bonusText: "Tüm Qi & Savaş Gücü x2.2" }
-];
-
-const AUCTION_RELICS = [
-    { id: "relic_blood", name: "🩸 Kadim Ejderha Kan Özü", desc: "Tüm yaşamlarında kalıcı olarak saldırı ve can değerlerini +%40 artırır.", baseBid: 350, effectText: "+%40 Kalıcı Saldırı & Can" },
-    { id: "relic_hourglass", name: "⏳ Zaman Akışı Tılsımı", desc: "Ruhani bahçe hasadını ve zindan bekleme sürelerini kalıcı olarak %25 hızlandırır.", baseBid: 600, effectText: "-%25 Bekleme Süreleri" },
-    { id: "relic_starcrystal", name: "🌟 Yıldız Özü Kristali", desc: "Evrendeki Qi yoğunluğunu bükerek tüm Qi kazanımlarına kalıcı x1.6 çarpan ekler.", baseBid: 1200, effectText: "Kalıcı Tüm Qi x1.6" },
-    { id: "relic_fate", name: "📜 Kader Değiştiren Yazıt", desc: "Atılım darboğazlarını aydınlatarak kalıcı +%6 atılım şansı verir.", baseBid: 2500, effectText: "+%6 Kalıcı Atılım Şansı" }
-];
-
-const DAO_LAWS_DATA = [
-    { id: "law_sword", name: "⚔️ Büyük Kılıç Yasası", desc: "Keskin kılıç niyetiyle kritik vuruş hasarını ve saldırı gücünü katlar.", baseCost: 50000, costScale: 2.4, currency: "qi", effectText: (lvl) => `Saldırı x${(1 + lvl * 0.35).toFixed(2)}, Kritik Hasar x${(1.8 + lvl * 0.25).toFixed(2)}` },
-    { id: "law_time", name: "⏳ Kadim Zaman Yasası", desc: "Zaman nehrini bükerek zindan, bahçe ve iksir verimliliğini artırır.", baseCost: 250, costScale: 2.2, currency: "stones", effectText: (lvl) => `Bekleme Süresi Azaltma: -%${Math.min(60, lvl * 6)}` },
-    { id: "law_space", name: "🌌 Sonsuz Uzay Yasası", desc: "Boyutsal cepleri genişleterek savaş ganimetlerini ve çevrimdışı Qi sınırını artırır.", baseCost: 5, costScale: 2.0, currency: "cores", effectText: (lvl) => `Savaş Ganimeti x${(1 + lvl * 0.3).toFixed(2)}` },
-    { id: "law_life", name: "🌿 Yaratılış ve Yaşam Yasası", desc: "Doğanın yaşam özünü kavrayarak can yenilenmesini ve bahçe verimini yükseltir.", baseCost: 40, costScale: 2.0, currency: "herbs", effectText: (lvl) => `Can Yenileme x${(1 + lvl * 0.5).toFixed(1)}, Bahçe Hasadı +${lvl * 2}` }
+const REALMS = [
+    { name: "Qi Yoğunlaştırma",      baseQi: 100,         growth: 1.45, baseChance: 96, statMult: 1 },
+    { name: "Temel İnşası",          baseQi: 4500,        growth: 1.50, baseChance: 86, statMult: 4 },
+    { name: "Altın Çekirdek",        baseQi: 220000,      growth: 1.55, baseChance: 76, statMult: 18 },
+    { name: "Nascent Soul (Ruh)",    baseQi: 14000000,    growth: 1.60, baseChance: 66, statMult: 85 },
+    { name: "Ruh Dönüşümü",          baseQi: 950000000,   growth: 1.65, baseChance: 56, statMult: 420 },
+    { name: "Ölümsüz Yükseliş",      baseQi: 80000000000, growth: 1.72, baseChance: 45, statMult: 2200 }
 ];
 
 const SECTS_DATA = [
-    { id: "sword_pavilion", name: "Gök Kılıcı Pavyonu", bonusDesc: "Tüm Saldırı Gücüne +%35 bonus sağlar.", effectText: "+%35 Saldırı Gücü" },
-    { id: "jade_alchemy", name: "Yeşim Simya Tarikatı", bonusDesc: "İksir sürelerini ve atılım iksiri etkisini +%40 güçlendirir.", effectText: "+%40 Simya Verimi" },
-    { id: "star_observatory", name: "Yıldız Gözlemevi Tarikatı", bonusDesc: "Pasif Qi akışını +%35 artırır.", effectText: "+%35 Pasif Qi/sn" }
+    { id: "sword_pavilion",   name: "Gök Kılıcı Pavyonu",   bonusDesc: "Kılıç Dao'sunda ustalaşmış savaşçı tarikat.",   effectText: "+%35 Saldırı Gücü" },
+    { id: "jade_alchemy",     name: "Yeşim Kazan Vadisi",   bonusDesc: "Kadim iksir formüllerinin koruyucusu.",        effectText: "+%40 Simya İksir Gücü & Süresi" },
+    { id: "star_observatory", name: "Yıldız Gözlemevi",     bonusDesc: "Kozmik Qi akışını okuyan bilge tarikat.",     effectText: "+%35 Pasif Qi Üretimi" }
+];
+const SECT_RANKS = ["Dış Öğrenci", "İç Öğrenci", "Çekirdek Öğrenci", "Tarikat Yaşlısı", "Büyük Üstat"];
+const ARENA_TITLES = ["Kıta Şampiyonu", "İlahi Yıldız Lordu", "Göksel İmparator", "Kaos Hükümdarı", "Ebedi Dao Atası"];
+const ARTIFACT_TIERS = ["Ölümlü", "Ruhani", "Göksel", "İlahi", "Kaos"];
+
+const TECHNIQUES_DATA = [
+    { id: "breathing", name: "Göksel Nefes Tekniği", desc: "Doğadaki ruhani enerjiyi pasif olarak emmeni sağlar.", baseCost: 12, costScale: 1.32, currency: "qi", effectText: lvl => `+${formatNum(lvl * 1.5)} Temel Qi/sn` },
+    { id: "focus", name: "Berrak Zihin Meditasyonu", desc: "Her meditasyon tıklamasında topladığın Qi miktarını artırır.", baseCost: 20, costScale: 1.38, currency: "qi", effectText: lvl => `+${formatNum(1 + lvl * 2)} Temel Qi/tık` },
+    { id: "meridian", name: "Ruhani Meridyen Açılımı", desc: "Vücudundaki enerji kanallarını genişleterek tüm Qi kazanımını çarpar.", baseCost: 120, costScale: 1.65, currency: "qi", effectText: lvl => `Tüm Qi Çarpanı: x${(1 + lvl * 0.25).toFixed(2)}` },
+    { id: "body_tempering", name: "Yeşim Kemik Arındırma", desc: "Bedenini Qi ile döverek Can ve Savunma değerlerini yükseltir.", baseCost: 20, costScale: 1.48, currency: "stones", effectText: lvl => `+${lvl * 40} Can, +${lvl * 4} Savunma` },
+    { id: "void_scripture", name: "Hiçlik ve Yıldız Yazıtı", desc: "Yüksek kademe kozmik Qi emilimini katlayarak artırır.", baseCost: 8500, costScale: 1.75, currency: "qi", effectText: lvl => `Pasif Qi Çarpanı: x${(1 + lvl * 0.4).toFixed(2)}` },
+    { id: "chaos_sutra", name: "Başlangıç Kaos Sutrası", desc: "Evrenin doğuşundaki ilkel kaosu bedenine çeker.", baseCost: 5000000, costScale: 1.90, currency: "qi", effectText: lvl => `Tüm Qi Çarpanı: x${(1 + lvl * 0.65).toFixed(2)}` }
 ];
 
-const SECT_RANKS = ["Dış Öğrenci", "İç Öğrenci", "Çekirdek Öğrenci", "Genç Patrik", "Büyük Üstat"];
-const ARENA_TITLES = ["Bölge Patriği", "Eyalet Hükümdarı", "Doğu Kıtası Efendisi", "Ölümsüz İmparator"];
+const MERIDIAN_POINTS = [
+    { id: "yongquan", name: "Yongquan (Fışkıran Pınar)", desc: "Ayak tabanındaki toprak Qi kapısı.", cost: 80, currency: "qi", bonusText: "+%20 Meditasyon Gücü" },
+    { id: "dantian", name: "Alt Dantian Denizi", desc: "Ruhani enerjinin depolandığı ana merkez.", cost: 400, currency: "qi", bonusText: "+%25 Tüm Qi Kazancı" },
+    { id: "tanzhong", name: "Tanzhong (Göğüs Merkezi)", desc: "Nefes ve ruhani akışı birleştirir.", cost: 25, currency: "stones", bonusText: "+%30 Pasif Qi Akışı" },
+    { id: "laogong", name: "Laogong (Avuç İçi)", desc: "Saldırılara saf Qi keskinliği katar.", cost: 65, currency: "stones", bonusText: "+%20 Saldırı Gücü" },
+    { id: "mingmen", name: "Mingmen (Yaşam Kapısı)", desc: "Bedenin iyileşme ve direnç kaynağı.", cost: 140, currency: "stones", bonusText: "+%30 Maksimum Can" },
+    { id: "yintang", name: "Yintang (Üçüncü Göz)", desc: "Düşmanın zayıf noktalarını görmeni sağlar.", cost: 300, currency: "stones", bonusText: "+%12 Kritik Şansı" },
+    { id: "baihui", name: "Baihui (Yüz Buluşma)", desc: "Başın tepesindeki göksel bağlantı noktası.", cost: 25000, currency: "qi", bonusText: "+%5 Kalıcı Atılım Şansı" },
+    { id: "niwan", name: "Niwan Sarayı (Ruh Tahtı)", desc: "Ölümsüz ruhun oturduğu en yüksek merkez.", cost: 1000, currency: "stones", bonusText: "+%40 Tüm İstatistikler & Qi" }
+];
 
-/* V7 YENİ SİSTEM: BAŞARIMLAR & UNVANLAR */
+const FUSION_ARTS = [
+    { id: "stellar_breathing", name: "🌌 Yıldız Nehri Nefes Sanatı", desc: "Göksel Nefes (Sv.15) + Hiçlik Yazıtı (Sv.5) birleşimi.", reqTech1: { id: "breathing", lvl: 15 }, reqTech2: { id: "void_scripture", lvl: 5 }, scrollCost: 1, bonusText: "Pasif Qi Üretimi x2.5" },
+    { id: "vajra_soul", name: "⚡ Vajra Ölümsüz Beden Sanatı", desc: "Yeşim Kemik (Sv.12) + Berrak Zihin (Sv.15) birleşimi.", reqTech1: { id: "body_tempering", lvl: 12 }, reqTech2: { id: "focus", lvl: 15 }, scrollCost: 2, bonusText: "Savunma x1.8 & Tıklama Qi x2.5" },
+    { id: "primordial_chaos_art", name: "🌀 Ebedi Kaos Yaratılış Sanatı", desc: "Başlangıç Kaos Sutrası (Sv.8) + Ruhani Meridyen (Sv.20) birleşimi.", reqTech1: { id: "chaos_sutra", lvl: 8 }, reqTech2: { id: "meridian", lvl: 20 }, scrollCost: 5, bonusText: "Tüm Qi & Savaş Gücü x2.0" }
+];
+
+const FORMATIONS_DATA = [
+    { id: "star_array", name: "✨ Yedi Yıldız Qi Toplama Dizilimi", desc: "Mağarana gökyüzünden sürekli Qi çeken bir formasyon çizer.", baseCost: 150, costScale: 1.75, currency: "stones", effectText: lvl => `Pasif Qi Akışı: x${(1 + lvl * 0.35).toFixed(2)}` },
+    { id: "sword_array", name: "⚔️ On Bin Kılıç Koruma Dizilimi", desc: "Göksel Sınav yıldırımlarını saptırır ve savunmanı artırır.", baseCost: 220, costScale: 1.85, currency: "stones", effectText: lvl => `Sınav Direnci: -%${Math.min(50, lvl * 6)} Hasar | Savunma x${(1 + lvl * 0.25).toFixed(2)}` }
+];
+
+const TALISMANS_DATA = [
+    { id: "lightning_talisman", name: "⚡ Dokuz Gök Yıldırım Tılsımı", desc: "Savaşta patlatılarak rakibin mevcut canının %45'ini doğrudan yok eder.", cost: { stones: 40, herbs: 8 } },
+    { id: "ward_talisman", name: "🛡️ Yıldırım Bariyeri Tılsımı", desc: "Bir sonraki Göksel Sınavda tüm yıldırım hasarını %50 azaltır.", cost: { stones: 75, cores: 1 } }
+];
+
+const POTIONS_DATA = [
+    { id: "breakthrough_pill", name: "Temel Atılım Hapı", desc: "Bir sonraki Atılım şansını artırır.", cost: { herbs: 5, stones: 10 }, type: "breakthrough_boost" },
+    { id: "spirit_gathering_elixir", name: "Ruh Toplayıcı İksir", desc: "60 saniye boyunca tüm Qi kazanımını katlar.", cost: { herbs: 8, stones: 15 }, type: "qi_mult" },
+    { id: "vitality_paste", name: "Yeşim Özü Merhemi", desc: "Maksimum Canının %65'ini anında iyileştirir.", cost: { herbs: 4 }, type: "heal" },
+    { id: "golden_core_pill", name: "Dokuz Dönüşlü Altın Hap", desc: "Atılım şansını +%25 artırır ve anında +15% Qi verir.", cost: { herbs: 25, cores: 2 }, type: "super_breakthrough" }
+];
+
+const ARTIFACTS_DATA = [
+    { id: "spirit_sword", name: "Uçan Ruh Kılıcı", desc: "Savaşta düşmanlara verilen saldırı gücünü artırır.", baseCost: 15, costScale: 1.55, currency: "stones", effectText: (lvl, tier) => `+${formatNum(Math.floor(lvl * 8 * Math.pow(1.6, tier)))} Saldırı Gücü` },
+    { id: "jade_pendant", name: "Koruyucu Yeşim Kolye", desc: "Savunmayı ve can yenilenme hızını artırır.", baseCost: 25, costScale: 1.6, currency: "stones", effectText: (lvl, tier) => `+${formatNum(Math.floor(lvl * 5 * Math.pow(1.6, tier)))} Savunma & Yenilenme` },
+    { id: "harvest_bag", name: "Evren Hazine Kesesi", desc: "Savaşlardan kazanılan Ruh Taşı ve Bitki ganimetini artırır.", baseCost: 40, costScale: 1.7, currency: "stones", effectText: (lvl, tier) => `Ganimet Çarpanı: x${(1 + lvl * 0.25 * (1 + tier * 0.5)).toFixed(2)}` }
+];
+
+const DIVINE_FORGE_ITEMS = [
+    { id: "chaos_blade", name: "🗡️ Kaos Yaran İlahi Kılıç", desc: "İlahi Kristallerle dövülmüş kozmik silah.", baseCost: 3, costScale: 1.75, currency: "crystals", effectText: lvl => `Saldırı Gücü Çarpanı: x${(1 + lvl * 0.65).toFixed(2)}` },
+    { id: "astral_armor", name: "🛡️ Yıldız Işığı İlahi Zırhı", desc: "Yıldız çekirdeklerinden örülmüş ebedi zırh.", baseCost: 3, costScale: 1.75, currency: "crystals", effectText: lvl => `Can & Savunma Çarpanı: x${(1 + lvl * 0.65).toFixed(2)}` },
+    { id: "spacetime_ring", name: "💍 Uzay-Zaman Boyut Yüzüğü", desc: "Hem Qi üretimini hem de ganimetleri katlar.", baseCost: 5, costScale: 1.85, currency: "crystals", effectText: lvl => `Qi & Ganimet Çarpanı: x${(1 + lvl * 0.75).toFixed(2)}` }
+];
+
+const RUNES_DATA = [
+    { id: "rune_vampire", name: "🩸 Kan Emici Kadim Rün", desc: "Savaşta verdiğin hasarın %8'i kadar Can yenilersin.", cost: 4, currency: "cores", bonusText: "+%8 Can Çalma" },
+    { id: "rune_thunder", name: "⚡ Gök Gürültüsü Rünü", desc: "Kritik vuruş hasarını kalıcı olarak artırır.", cost: 6, currency: "cores", bonusText: "+%60 Kritik Hasar" },
+    { id: "rune_wisdom", name: "💠 Aydınlanma Rünü", desc: "Savaşta her vuruşta Meditasyon gücün kadar Qi kazanırsın.", cost: 3, currency: "scrolls", bonusText: "Vuruş Başına +1x Tıklama Qi" },
+    { id: "rune_annihilation", name: "☄️ Yıldız Yıkımı Rünü", desc: "Kritik şansını ve saldırı gücünü artırır.", cost: 5, currency: "crystals", bonusText: "+%15 Kritik Şansı & +%25 Saldırı" }
+];
+
+const PLANETS_DATA = [
+    { id: "planet_azure", name: "🌍 Gök Mavisi Ruh Gezegeni", desc: "Zengin ruhani damarlara sahip ilk yıldız kolonisi.", reqPower: 150000, crystalRate: 0.2 },
+    { id: "planet_flame", name: "🔥 Kızıl Güneş Çekirdeği", desc: "Alev özüyle yanan kadim bir yıldız.", reqPower: 1200000, crystalRate: 0.6 },
+    { id: "planet_sword", name: "⚔️ Kılıç Mezarlığı Yıldızı", desc: "Milyonlarca kadim kılıcın gömülü olduğu savaş gezegeni.", reqPower: 10000000, crystalRate: 1.5 },
+    { id: "planet_chaos", name: "🌀 Kaos Nebulası Merkezi", desc: "Evrenin en yoğun ilkel enerjisini barındırır.", reqPower: 85000000, crystalRate: 4.0 },
+    { id: "planet_eternity", name: "👑 Ebedi Ölümsüz Taht Yıldızı", desc: "Yıldız denizinin mutlak hükümdarlık merkezi.", reqPower: 750000000, crystalRate: 10.0 }
+];
+
+const CONSTELLATIONS_DATA = [
+    { id: "star_dragon", name: "🐉 Gök Ejderhası Takımyıldızı", desc: "Doğu göğünün koruyucusu; saldırı gücünü şaha kaldırır.", cost: 6, currency: "crystals", bonusText: "+%65 Kalıcı Saldırı Gücü" },
+    { id: "star_phoenix", name: "🔥 Kızıl Anka Takımyıldızı", desc: "Yeniden doğuş ateşi; can ve iyileşmeyi katlar.", cost: 6, currency: "crystals", bonusText: "+%60 Maksimum Can & Yenilenme" },
+    { id: "star_tiger", name: "🐅 Beyaz Kaplan Takımyıldızı", desc: "Batı göğünün savaş tanrısı; kritik yıkımı artırır.", cost: 10, currency: "crystals", bonusText: "+%80 Kritik Hasar" },
+    { id: "star_tortoise", name: "🐢 Kara Kaplumbağa Takımyıldızı", desc: "Kuzey göğünün sarsılmaz kalkanı.", cost: 10, currency: "crystals", bonusText: "+%80 Kalıcı Savunma" },
+    { id: "star_hourglass", name: "⏳ Zaman Kum Saati Takımyıldızı", desc: "Zamanın akışını bükerek pasif üretimi ikiye katlar.", cost: 16, currency: "crystals", bonusText: "Pasif Qi Üretimi x2.0" },
+    { id: "star_origin", name: "🌌 Kaos Başlangıç Yıldızı", desc: "Tüm evrenin merkezindeki yüce yıldız.", cost: 30, currency: "crystals", bonusText: "Tüm Qi & Savaş Gücü x2.2" }
+];
+
 const ACHIEVEMENTS_DATA = [
-    { id: "ach_meditate_100", name: "🧘 Sabırlı Ruh", titleReward: "Sabırlı Gelişimci", desc: "100 kez meditasyon yap.", check: (s) => (s.stats?.totalClicks || 0) >= 100, bonusText: "+%15 Meditasyon Gücü" },
-    { id: "ach_realm_golden", name: "🟡 Altın Çekirdek Oluşumu", titleReward: "Altın Çekirdek Üstadı", desc: "Altın Çekirdek kademesine ulaş.", check: (s) => s.realmIndex >= 2 || (s.ascensionLevel || 0) >= 1, bonusText: "+%20 Tüm Qi Kazancı" },
-    { id: "ach_kills_250", name: "⚔️ Canavar Avcısı", titleReward: "Kızıl Kılıç Avcısı", desc: "250 vahşi canavar veya muhafız yen.", check: (s) => (s.stats?.totalKills || 0) >= 250, bonusText: "+%25 Saldırı Gücü" },
-    { id: "ach_pagoda_25", name: "🗼 Kule Fatihi", titleReward: "Aydınlanmış Bilge", desc: "Dao Aydınlanma Kulesi'nde 25. kata ulaş.", check: (s) => (s.pagodaFloor || 0) >= 25, bonusText: "+%25 Tüm Savaş & Qi Gücü" },
-    { id: "ach_ascend_1", name: "🌠 Göksel Yükseliş", titleReward: "Üst Diyar Ölümsüzü", desc: "İlk kez Üst İlahi Diyara yüksel.", check: (s) => (s.ascensionLevel || 0) >= 1, bonusText: "+%50 Tüm Qi & Savaş Gücü" },
-    { id: "ach_planets_all", name: "🌌 Yıldız İmparatoru", titleReward: "Kozmik Yaratıcı", desc: "Yıldız Denizi'ndeki 4 gezegenin tamamını fethet.", check: (s) => PLANETS_DATA.every(p => s.planets?.[p.id]), bonusText: "Tüm Qi & Kristal Üretimi x1.5" }
+    { id: "ach_meditate_100", name: "🧘 Sabırlı Ruh", desc: "100 kez meditasyon yap.", titleReward: "Sabırlı Çırak", bonusText: "+%15 Meditasyon Gücü", check: s => (s.stats?.totalClicks || 0) >= 100 },
+    { id: "ach_realm_golden", name: "🌟 Altın Çekirdek Ustası", desc: "Altın Çekirdek kademesine ulaş.", titleReward: "Altın Çekirdek Efendisi", bonusText: "+%20 Tüm Qi Kazancı", check: s => s.realmIndex >= 2 || (s.ascensionLevel || 0) > 0 },
+    { id: "ach_kills_250", name: "⚔️ Canavar Avcısı", desc: "250 düşman mağlup et.", titleReward: "Kılıç Ustası", bonusText: "+%25 Saldırı & Savunma", check: s => (s.stats?.totalKills || 0) >= 250 },
+    { id: "ach_pagoda_25", name: "🗼 Kule Fatihi", desc: "Aydınlanma Kulesi'nde 25. kata ulaş.", titleReward: "Kule Fatihi", bonusText: "+%25 Tüm Qi & Savaş Gücü", check: s => (s.pagodaFloor || 0) >= 25 },
+    { id: "ach_ascend_1", name: "🌠 Gökleri Delen", desc: "İlk kez Üst İlahi Diyara yüksel.", titleReward: "Göksel Ölümsüz", bonusText: "+%50 Tüm Qi & Savaş Gücü", check: s => (s.ascensionLevel || 0) >= 1 },
+    { id: "ach_planets_all", name: "👑 Yıldız İmparatoru", desc: "5 gezegenin tamamını fethet.", titleReward: "Evren Hükümdarı", bonusText: "Kristal & Qi Üretimi x1.5", check: s => Object.keys(s.planets || {}).length >= 5 }
+];
+
+const ZONES_DATA = [
+    { name: "Sisli Orman", reqRealm: 0, reqAscend: 0, enemies: [{ name: "Vahşi Ruh Tilkisi", hp: 35, atk: 4, def: 1, stones: 4, herbs: 1, coreChance: 0.12 }, { name: "Zehirli Yeşim Yılanı", hp: 55, atk: 6, def: 2, stones: 6, herbs: 2, coreChance: 0.18 }] },
+    { name: "Kızıl Taş Kanyonu", reqRealm: 1, reqAscend: 0, enemies: [{ name: "Ateş Pençeli Ayı", hp: 240, atk: 24, def: 9, stones: 25, herbs: 4, coreChance: 0.25 }, { name: "Kaya Golemi", hp: 360, atk: 32, def: 18, stones: 38, herbs: 5, coreChance: 0.35 }] },
+    { name: "Kadim Ejderha Vadisi", reqRealm: 2, reqAscend: 0, enemies: [{ name: "Kara Pullu Ejder", hp: 1600, atk: 135, def: 50, stones: 150, herbs: 18, coreChance: 0.45 }, { name: "Kadim Ruh Muhafızı", hp: 2400, atk: 185, def: 75, stones: 230, herbs: 24, coreChance: 0.55 }] },
+    { name: "Gök Gürültüsü Uçurumu", reqRealm: 3, reqAscend: 0, enemies: [{ name: "Yıldırım Anka Kuşu", hp: 12000, atk: 850, def: 320, stones: 950, herbs: 85, coreChance: 0.65 }, { name: "Kaos İblis Generali", hp: 19000, atk: 1250, def: 480, stones: 1500, herbs: 120, coreChance: 0.75 }] },
+    { name: "İlahi Yıldız Denizi", reqRealm: 0, reqAscend: 1, enemies: [{ name: "Yıldız Yutan Leviathan", hp: 140000, atk: 9500, def: 3800, stones: 12000, herbs: 700, coreChance: 0.85, crystalChance: 0.25 }, { name: "Kadim Gök Titanı", hp: 260000, atk: 16500, def: 6500, stones: 22000, herbs: 1200, coreChance: 0.95, crystalChance: 0.45 }] }
+];
+
+const AUCTION_RELICS = [
+    { id: "relic_hourglass", name: "⏳ Zaman Kum Saati", desc: "Zindan, Dünya Boss'u ve sefer bekleme sürelerini %25 kısaltır.", baseBid: 450, effectText: "-%25 Bekleme Süreleri" },
+    { id: "relic_starcrystal", name: "🌟 Yıldız Özü Kristali", desc: "Tüm Qi kazanımlarına kalıcı çarpan ekler.", baseBid: 1200, effectText: "Tüm Qi Kazancı x1.6" },
+    { id: "relic_blood", name: "🩸 Kadim Ejderha Kalbi", desc: "Saldırı ve Maksimum Can değerlerini kalıcı artırır.", baseBid: 3000, effectText: "+%40 Saldırı & Can" },
+    { id: "relic_fate", name: "📜 Kader Mühürleme Tableti", desc: "Atılım şansını artırır ve Reenkarnasyon sonrası da silinmez.", baseBid: 7500, effectText: "+%6 Kalıcı Atılım Şansı" }
+];
+
+const DAO_LAWS_DATA = [
+    { id: "law_sword", name: "⚔️ Yıkım & Kılıç Yasası", desc: "Saldırı ve kritik hasarı evrensel yasalarla güçlendirir.", baseCost: 2, costScale: 2.1, currency: "scrolls", effectText: lvl => `Saldırı: x${(1 + lvl * 0.35).toFixed(2)} | Kritik Hasar: +%${lvl * 25}` },
+    { id: "law_time", name: "⏳ Zaman Akışı Yasası", desc: "Bekleme sürelerini kısaltır.", baseCost: 2, costScale: 2.2, currency: "scrolls", effectText: lvl => `Bekleme Süresi Azalması: -%${Math.min(60, lvl * 6)}` },
+    { id: "law_space", name: "🌌 Boyut & Uzay Yasası", desc: "Savaş ganimetlerini ve çevrimdışı inziva süresini artırır.", baseCost: 3, costScale: 2.2, currency: "scrolls", effectText: lvl => `Ganimet: x${(1 + lvl * 0.30).toFixed(2)} | İnziva Limiti: +${lvl * 2} Saat` },
+    { id: "law_life", name: "🌿 Yaşam & Rejenerasyon Yasası", desc: "Can yenilenmesini ve bahçe verimini artırır.", baseCost: 3, costScale: 2.1, currency: "scrolls", effectText: lvl => `Can Yenilenmesi: x${(1 + lvl * 0.50).toFixed(2)} | Bahçe: +${lvl * 2} Bitki` }
 ];
 
 const DAO_UPGRADES_DATA = [
-    { id: "dao_qi_root", name: "Doğuştan Gelen Göksel Ruh Kökü", desc: "Tüm yaşamlarında kalıcı olarak Qi üretimini ve meditasyon gücünü katlar.", baseCost: 1, costScale: 1.8, effectText: (lvl) => `Kalıcı Qi Çarpanı: x${(1 + lvl * 0.5).toFixed(1)}` },
-    { id: "dao_comprehension", name: "Kader Yasası Kavrayışı", desc: "Atılım eşiklerini daha iyi anlamanı sağlar. Tüm atılımlara kalıcı şans ekler.", baseCost: 2, costScale: 2.2, effectText: (lvl) => `Kalıcı Atılım Şansı: +%${lvl * 3}` },
-    { id: "dao_combat_soul", name: "Ölümsüz Savaş Ruhu", desc: "Tüm saldırı, savunma ve can değerlerini kalıcı olarak yükseltir.", baseCost: 2, costScale: 2.0, effectText: (lvl) => `Kalıcı Savaş Gücü: x${(1 + lvl * 0.4).toFixed(1)}` },
-    { id: "dao_auto_bt", name: "Kendiliğinden Akan Dao İradesi", desc: "Alt aşama atılımlarını (9. Zirve hariç) Qi dolduğunda otomatik gerçekleştiren kilidi açar.", baseCost: 3, costScale: 999, maxLevel: 1, effectText: (lvl) => lvl > 0 ? "Açık" : "Kilitli" },
-    { id: "dao_auto_pagoda", name: "🗼 Otomatik Kule Tırmanışı (V7)", desc: "Savaş gücün yeterli olduğunda Dao Aydınlanma Kulesi katlarını otomatik aşar.", baseCost: 5, costScale: 999, maxLevel: 1, effectText: (lvl) => lvl > 0 ? "Açık" : "Kilitli" }
+    { id: "dao_qi_root", name: "Göksel Ruh Kökü", desc: "Tüm Qi kazanımlarını kalıcı olarak çarpar.", baseCost: 1, costScale: 1.8, effectText: lvl => `Qi Çarpanı: x${(1 + lvl * 0.5).toFixed(1)}` },
+    { id: "dao_comprehension", name: "Dao Aydınlanması", desc: "Tüm kademelerdeki temel Atılım şansını artırır.", baseCost: 2, costScale: 2.2, effectText: lvl => `Atılım Şansı: +%${lvl * 3}` },
+    { id: "dao_combat_soul", name: "Savaş Tanrısı Ruhu", desc: "Saldırı, Savunma ve Can değerlerini kalıcı çarpar.", baseCost: 2, costScale: 2.0, effectText: lvl => `Savaş İstatistikleri: x${(1 + lvl * 0.4).toFixed(1)}` },
+    { id: "dao_auto_bt", name: "Otomatik Alt-Aşama Atılımı", desc: "Qi dolduğunda alt aşamaları otomatik atlar.", baseCost: 5, costScale: 10, maxLevel: 1, effectText: lvl => lvl > 0 ? "AKTİF" : "Kilitli" },
+    { id: "dao_auto_pagoda", name: "Otomatik Kule Tırmanışı", desc: "Gücün yettiğinde Aydınlanma Kulesi katlarını otomatik tırmanır.", baseCost: 8, costScale: 10, maxLevel: 1, effectText: lvl => lvl > 0 ? "AKTİF" : "Kilitli" }
 ];
 
 const BLOODLINES_DATA = [
-    { id: "chaos_dragon", name: "🐉 Kadim Kaos Ejderhası Soyu", desc: "Savaşta her 4 saldırıda bir gökten Ejderha Nefesi indirerek %300 ekstra hasar vurur ve saldırıyı artırır.", baseCost: 3, costScale: 2.3, effectText: (lvl) => lvl > 0 ? `Aktif (Saflık Sv.${lvl}): Saldırı x${(1 + lvl * 0.3).toFixed(1)}` : "Uykuda" },
-    { id: "spacetime_physique", name: "⏳ Doğuştan Gelen Zaman-Uzay Bedeni", desc: "Zaman ve uzay yasalarıyla doğuştan uyumlu beden. Tüm Qi ve ganimet kazançlarını kalıcı katlar.", baseCost: 4, costScale: 2.5, effectText: (lvl) => lvl > 0 ? `Aktif (Saflık Sv.${lvl}): Qi & Ganimet x${(1 + lvl * 0.35).toFixed(2)}` : "Uykuda" },
-    { id: "eternal_star_body", name: "🌠 Ebedi Yıldız Tanrısı Bedeni (V7)", desc: "Yıldız ışığını doğrudan can ve kristale dönüştürür. Tüm istatistikleri ve kristal akışını katlar.", baseCost: 8, costScale: 2.8, effectText: (lvl) => lvl > 0 ? `Aktif (Saflık Sv.${lvl}): Tüm Güç & Kristal x${(1 + lvl * 0.5).toFixed(1)}` : "Uykuda" }
+    { id: "chaos_dragon", name: "🐉 Kaos Ejderhası Soyu", desc: "Her 4. saldırıda %300 ekstra Ejderha Nefesi hasarı vurur.", baseCost: 4, costScale: 2.5, effectText: lvl => lvl > 0 ? `Aktif (Saldırı +%${lvl * 30})` : "Uyandırılmadı" },
+    { id: "spacetime_physique", name: "🌌 Uzay-Zaman Kutsal Bedeni", desc: "Tüm Qi ve ganimet kazanımlarını kalıcı artırır.", baseCost: 6, costScale: 2.6, effectText: lvl => `Qi & Ganimet: x${(1 + lvl * 0.35).toFixed(2)}` },
+    { id: "eternal_star_body", name: "🌠 Ebedi Yıldız Tanrısı Bedeni", desc: "İlahi Kristal üretimini ve tüm güçleri katlar.", baseCost: 12, costScale: 2.8, effectText: lvl => `Kristal & Güç: x${(1 + lvl * 0.50).toFixed(2)}` }
 ];
 
 const RANDOM_EVENTS_POOL = [
     {
-        title: "📜 Kadim Mağara Yazıtı",
-        desc: "Yarı çökmüş bir mağarada eski bir ölümsüzün Qi dolaşım şemasını buldun.",
+        title: "🧙 Gezgin Ölümsüz Bilge", desc: "Ak sakallı bir bilge sana Qi özü teklif ediyor.",
         choices: [
-            { label: "😇 Saygıyla İncele (+Göksel Karma)", action: () => { const g = getRequiredQi() * 0.25; state.qi += g; shiftKarma(10); addLog(`😇 Kadim yazıtı saygıyla çözdün (+${formatNum(g)} Qi, +10 Göksel Karma).`, "log-event"); } },
-            { label: "😈 Ruh Özünü Sök (+Şeytani Karma)", action: () => { const g = getRequiredQi() * 0.45; state.qi += g; shiftKarma(-15); addLog(`😈 Yazıttaki tüm ruh enerjisini zorla söktün (+${formatNum(g)} Qi, +15 Şeytani Karma).`, "log-danger"); } }
+            { label: "Bilgeliği Kabul Et (+Qi & +Karma)", action: () => { const g = getRequiredQi() * 0.25; state.qi += g; shiftKarma(8); addLog(`🧙 Bilge başına dokundu: <strong>+${formatNum(g)} Qi</strong>!`, "log-event"); } },
+            { label: "Taş Karşılığı Öz Al (-15 Taş)", action: () => { if (state.stones >= 15) { state.stones -= 15; const g = getRequiredQi() * 0.5; state.qi += g; addLog(`🧙 Özü emdin: <strong>+${formatNum(g)} Qi</strong>!`, "log-event"); } } }
         ]
     },
     {
-        title: "🌿 Yaralı Gezgin Gelişimci",
-        desc: "Ormanda Qi sapması geçirmiş yaralı bir tarikat öğrencisi yardıma muhtaç.",
+        title: "☄️ Düşen Yıldız Taşı", desc: "Gökyüzünden parlayan bir meteor düştü!",
         choices: [
-            { label: "😇 Şifa Ver (10 Bitki -> +20 Göksel Karma)", action: () => {
-                if (state.herbs >= 10) {
-                    state.herbs -= 10; shiftKarma(20); state.stones += 40 * (state.realmIndex + 1);
-                    addLog(`😇 Öğrenciyi iyileştirdin; minnettarlıkla kesesini verdi (+20 Göksel Karma).`, "log-event");
-                } else { addLog(`🌿 Yeterli bitkin olmadığı için yardım edemedin.`, "log-event"); }
-            }},
-            { label: "😈 Eşyalarına El Koy (+25 Şeytani Karma)", action: () => {
-                shiftKarma(-25); const s = 65 * (state.realmIndex + 1); state.stones += s; state.cores += 1;
-                addLog(`😈 Savunmasız gelişimcinin hazinesini yağmaladın (+${s} Taş, +1 Çekirdek).`, "log-danger");
-            }}
-        ]
-    },
-    {
-        title: "🌠 Düşen Yıldız Taşı",
-        desc: "Gökyüzünden süzülen parıltılı bir göktaşı mağaranın yakınına düştü.",
-        choices: [
-            { label: "✨ Özünü Em (+İlahi Kristal)", action: () => {
-                const c = 1 + (state.ascensionLevel || 0);
-                state.crystals = (state.crystals || 0) + c;
-                addLog(`🌠 Göktaşının içindeki saf enerjiyi emdin (+${c} İlahi Kristal)!`, "log-ascend");
-            }}
+            { label: "Taşı Topla (+Ruh Taşı & Bitki)", action: () => { const s = 25 * (state.realmIndex + 1); state.stones += s; state.herbs += 6; addLog(`☄️ Meteor kalıntılarından <strong>+${s} Ruh Taşı</strong> ve <strong>+6 Bitki</strong> çıkardın!`, "log-event"); } }
         ]
     }
 ];
