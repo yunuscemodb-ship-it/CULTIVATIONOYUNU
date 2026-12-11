@@ -1,9 +1,12 @@
 /* =====================================================================
-   ARAYÜZ OLUŞTURMA (RENDER), GÜNLÜK & ANA DÖNGÜ BAŞLATICI (V7)
+   ARAYÜZ OLUŞTURMA (RENDER), GÜNLÜK & ANA DÖNGÜ BAŞLATICI (V7.1 FIX)
    ===================================================================== */
+
+let activeTabId = "techniques";
 
 function addLog(message, className = "") {
     const logEl = document.getElementById("event-log");
+    if (!logEl) return;
     const timeStr = new Date().toTimeString().slice(0, 5);
     const entry = document.createElement("div");
     entry.className = `log-entry ${className}`;
@@ -11,13 +14,16 @@ function addLog(message, className = "") {
     logEl.prepend(entry);
     if (logEl.children.length > 75) logEl.removeChild(logEl.lastChild);
 }
-function clearLog() { document.getElementById("event-log").innerHTML = ""; }
+function clearLog() { const el = document.getElementById("event-log"); if (el) el.innerHTML = ""; }
 
 function switchTab(tabId, btnEl) {
+    activeTabId = tabId;
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
-    btnEl.classList.add("active");
-    document.getElementById("tab-" + tabId).classList.add("active");
+    if (btnEl) btnEl.classList.add("active");
+    const target = document.getElementById("tab-" + tabId);
+    if (target) target.classList.add("active");
+    renderActiveTab();
 }
 
 function getCurrencyLabel(curr) {
@@ -25,7 +31,9 @@ function getCurrencyLabel(curr) {
 }
 
 function renderTechniques() {
-    document.getElementById("techniques-list").innerHTML = TECHNIQUES_DATA.map(t => {
+    const el = document.getElementById("techniques-list");
+    if (!el) return;
+    el.innerHTML = TECHNIQUES_DATA.map(t => {
         const lvl = state.techniques[t.id] || 0;
         const bulk = calcBulkPurchase(t.baseCost, t.costScale, lvl, state[t.currency], currentBuyMult);
         return `
@@ -37,7 +45,11 @@ function renderTechniques() {
 }
 
 function renderMeridians() {
-    document.getElementById("meridians-grid").innerHTML = MERIDIAN_POINTS.map(pt => {
+    const gridEl = document.getElementById("meridians-grid");
+    const fusionEl = document.getElementById("fusion-list");
+    if (!gridEl || !fusionEl) return;
+
+    gridEl.innerHTML = MERIDIAN_POINTS.map(pt => {
         const opened = !!state.meridians[pt.id];
         const canOpen = !opened && (state[pt.currency] || 0) >= pt.cost;
         return `
@@ -48,7 +60,7 @@ function renderMeridians() {
             </div>`;
     }).join("");
 
-    document.getElementById("fusion-list").innerHTML = FUSION_ARTS.map(f => {
+    fusionEl.innerHTML = FUSION_ARTS.map(f => {
         const learned = !!state.fusions[f.id];
         const canFuse = !learned && (state.techniques[f.reqTech1.id] || 0) >= f.reqTech1.lvl && (state.techniques[f.reqTech2.id] || 0) >= f.reqTech2.lvl && state.scrolls >= f.scrollCost;
         return `
@@ -60,6 +72,8 @@ function renderMeridians() {
 }
 
 function renderAbode() {
+    const container = document.getElementById("tab-abode");
+    if (!container) return;
     const vLvl = state.abode.veinLevel || 0;
     const vCost = Math.floor(80 * Math.pow(1.65, vLvl));
     const plots = state.abode.gardenPlots || 1;
@@ -71,7 +85,7 @@ function renderAbode() {
     const dil = state.innerWorld.timeDilation || 1;
     const dilCost = dil * 3;
 
-    document.getElementById("tab-abode").innerHTML = `
+    container.innerHTML = `
         <div class="feature-banner">
             <h3 style="color: var(--gold-bright);">🏔️ Ölümsüz Mağara Malikânesi & İç Dünya</h3>
             <p>Ruhani damarlarını besle, bitki yetiştir ve Dantian içinde zamanı hızlandıran İç Dünya yarat.</p>
@@ -123,6 +137,9 @@ function renderAbode() {
 }
 
 function renderAlchemy() {
+    const container = document.getElementById("tab-alchemy");
+    if (!container) return;
+
     const potionsHtml = POTIONS_DATA.map(p => {
         const costParts = Object.entries(p.cost).map(([res, amt]) => `${formatNum(amt)} ${getCurrencyLabel(res)}`);
         const canCraft = Object.entries(p.cost).every(([res, amt]) => (state[res] || 0) >= amt);
@@ -147,20 +164,24 @@ function renderAlchemy() {
             </div>`;
     }).join("");
 
-    document.getElementById("tab-alchemy").innerHTML = potionsHtml + `<div class="feature-banner" style="padding:7px; margin-top:4px;"><h4 style="color:var(--qi-blue);">📜 Savaş & Göksel Sınav Tılsımları</h4></div>` + talismansHtml;
+    container.innerHTML = potionsHtml + `<div class="feature-banner" style="padding:7px; margin-top:4px;"><h4 style="color:var(--qi-blue);">📜 Savaş & Göksel Sınav Tılsımları</h4></div>` + talismansHtml;
 }
 
 function renderZones() {
-    document.getElementById("zone-selector").innerHTML = ZONES_DATA.map((z, idx) => {
+    const el = document.getElementById("zone-selector");
+    if (!el) return;
+    el.innerHTML = ZONES_DATA.map((z, idx) => {
         const unlocked = state.realmIndex >= z.reqRealm && (state.ascensionLevel || 0) >= z.reqAscend;
         return `<button class="zone-btn ${state.combat.zoneIndex === idx ? "active" : ""}" ${unlocked ? "" : "disabled"} onclick="selectZone(${idx})">${unlocked ? z.name : `🔒 ${z.name}`}</button>`;
     }).join("");
 }
 
 function renderWorldBoss() {
+    const el = document.getElementById("world-boss-panel");
+    if (!el) return;
     const wb = state.worldBoss;
     const cd = Math.ceil(wb.cooldown || 0);
-    document.getElementById("world-boss-panel").innerHTML = `
+    el.innerHTML = `
         <h4 style="color: #ff7675; margin-bottom: 4px;">👹 Kıtasal Dünya Boss'u: Kaos İblis Kralı (Sv. ${wb.level})</h4>
         <div class="bar-header"><span>Boss Yaşam Özü</span><span>${formatNum(Math.max(0, wb.hp))} / ${formatNum(wb.maxHp)}</span></div>
         <div class="bar-track" style="margin-bottom: 7px;"><div class="bar-fill bar-boss" style="width: ${Math.max(0, (wb.hp / wb.maxHp) * 100)}%;"></div></div>
@@ -172,6 +193,7 @@ function renderWorldBoss() {
 
 function renderDungeon() {
     const dPanel = document.getElementById("dungeon-panel");
+    if (!dPanel) return;
     if (state.dungeon.active) {
         const stepTitle = state.dungeon.step < 3 ? `Mezar Koridoru — Kat ${state.dungeon.step} / 3` : `⚠️ SON ODA: Diyar Muhafızı!`;
         dPanel.innerHTML = `
@@ -192,6 +214,9 @@ function renderDungeon() {
 }
 
 function renderArtifacts() {
+    const container = document.getElementById("tab-artifacts");
+    if (!container) return;
+
     const baseArtifactsHtml = ARTIFACTS_DATA.map(a => {
         const lvl = state.artifacts[a.id] || 0;
         const tier = state.artifactTiers[a.id] || 0;
@@ -228,7 +253,7 @@ function renderArtifacts() {
             </div>`;
     }).join("");
 
-    document.getElementById("tab-artifacts").innerHTML = `
+    container.innerHTML = `
         <div class="buy-mult-bar">
             <span>Toplu Arındırma:</span>
             <button class="mult-btn ${currentBuyMult === 1 ? 'active' : ''}" onclick="setBuyMult(1, this)">x1</button>
@@ -243,10 +268,12 @@ function renderArtifacts() {
 }
 
 function renderCosmos() {
+    const container = document.getElementById("tab-cosmos");
+    if (!container) return;
     const nextFloor = (state.pagodaFloor || 0) + 1;
     const reqPagodaPower = Math.floor(60 * Math.pow(1.24, nextFloor));
 
-    document.getElementById("tab-cosmos").innerHTML = `
+    container.innerHTML = `
         <div class="feature-banner" style="border-color: var(--gold);">
             <h3 style="color: var(--gold-bright);">🗼 Dao Aydınlanma Kulesi (Kat: ${state.pagodaFloor || 0} / 100)</h3>
             <p style="margin: 4px 0;">Aşılan her kat tüm Qi ve savaş istatistiklerini <strong>+%5</strong> artırır (Mevcut: <strong>+%${(state.pagodaFloor || 0) * 5}</strong>). Her 5 katta bir +1 Kadim Parşömen kazanırsın!</p>
@@ -276,7 +303,9 @@ function renderCosmos() {
 }
 
 function renderStars() {
-    document.getElementById("tab-stars").innerHTML = `
+    const container = document.getElementById("tab-stars");
+    if (!container) return;
+    container.innerHTML = `
         <div class="feature-banner" style="border-color: var(--immortal-cyan);">
             <h3 style="color: var(--immortal-cyan);">🌠 Kadim Yıldız Haritası & Takımyıldızlar</h3>
             <p>İlahi Kristallerini kullanarak gökyüzündeki 6 kadim takımyıldızı uyandır. Uyandırılan takımyıldızlar <strong>Reenkarnasyon sonrası bile kalıcıdır!</strong></p>
@@ -297,7 +326,9 @@ function renderStars() {
 }
 
 function renderAuction() {
-    document.getElementById("tab-auction").innerHTML = `
+    const container = document.getElementById("tab-auction");
+    if (!container) return;
+    container.innerHTML = `
         <div class="feature-banner">
             <h3 style="color: var(--gold-bright);">🔨 Göksel Müzayede Evi</h3>
             <p>Büyük tarikatların nadir kalıntılarını Ruh Taşı ile satın al. Bu kalıntılar <strong>Reenkarnasyon sonrası bile silinmez!</strong></p>
@@ -321,6 +352,7 @@ function renderAuction() {
 
 function renderSect() {
     const container = document.getElementById("tab-sect");
+    if (!container) return;
     if (!state.sect) {
         container.innerHTML = `
             <div class="feature-banner"><h3 style="color: var(--gold);">Büyük Tarikatlara Katıl</h3><p>Tarikat seçerek kalıcı felsefe bonusu kazan, rakiplerle düello yap ve Dao Yoldaşı edin.</p></div>
@@ -400,6 +432,7 @@ function renderSect() {
 
 function renderBeast() {
     const container = document.getElementById("tab-beast");
+    if (!container) return;
     if (!state.beast.tamed) {
         container.innerHTML = `
             <div class="feature-banner">
@@ -420,7 +453,9 @@ function renderBeast() {
 }
 
 function renderLaws() {
-    document.getElementById("tab-laws").innerHTML = `
+    const container = document.getElementById("tab-laws");
+    if (!container) return;
+    container.innerHTML = `
         <div class="feature-banner">
             <h3 style="color: var(--purple);">🌌 Evrensel Dao Yasaları (Laws of Heaven & Earth)</h3>
             <p>Göklerin ve yerin temel kurallarını kavrayarak savaş, zaman ve uzay üzerinde hakimiyet kur.</p>
@@ -445,8 +480,10 @@ function renderLaws() {
 }
 
 function renderAchievements() {
+    const container = document.getElementById("tab-achievements");
+    if (!container) return;
     const unlockedCount = Object.keys(state.achievements || {}).length;
-    document.getElementById("tab-achievements").innerHTML = `
+    container.innerHTML = `
         <div class="feature-banner" style="border-color: var(--gold);">
             <h3 style="color: var(--gold-bright);">🏆 Ölümsüz Başarımlar & Unvanlar (${unlockedCount} / ${ACHIEVEMENTS_DATA.length})</h3>
             <p>Başarımları tamamlayarak kalıcı bonuslar ve karakter adının üzerinde görünecek özel unvanlar kazan.</p>
@@ -470,6 +507,8 @@ function renderAchievements() {
 }
 
 function renderRebirth() {
+    const container = document.getElementById("tab-rebirth");
+    if (!container) return;
     const pendingDao = getPendingDaoPoints();
     const daoList = DAO_UPGRADES_DATA.map(u => {
         const lvl = state.daoUpgrades[u.id] || 0;
@@ -493,7 +532,7 @@ function renderRebirth() {
             </div>`;
     }).join("");
 
-    document.getElementById("tab-rebirth").innerHTML = `
+    container.innerHTML = `
         <div class="feature-banner">
             <h3 style="color: var(--gold-bright); margin-bottom: 3px;">Döngüyü Kır ve Yeniden Doğ</h3>
             <p style="margin-bottom: 6px;">
@@ -508,6 +547,25 @@ function renderRebirth() {
         <div class="feature-banner" style="padding:7px; margin-top:4px; border-color:var(--crimson);"><h4 style="color:#ff7675;">🩸 Kalıtsal Soylar & İlahi Beden (Bloodlines)</h4></div>
         ${bloodlineList}
     `;
+}
+
+function renderActiveTab() {
+    switch (activeTabId) {
+        case "techniques": renderTechniques(); break;
+        case "meridians": renderMeridians(); break;
+        case "abode": renderAbode(); break;
+        case "alchemy": renderAlchemy(); break;
+        case "combat": renderZones(); renderWorldBoss(); renderDungeon(); break;
+        case "artifacts": renderArtifacts(); break;
+        case "cosmos": renderCosmos(); break;
+        case "stars": renderStars(); break;
+        case "auction": renderAuction(); break;
+        case "sect": renderSect(); break;
+        case "beast": renderBeast(); break;
+        case "laws": renderLaws(); break;
+        case "achievements": renderAchievements(); break;
+        case "rebirth": renderRebirth(); break;
+    }
 }
 
 function renderAllLists() {
@@ -534,8 +592,8 @@ function updateUI() {
     document.getElementById("top-dao").textContent = formatNum(state.daoPoints);
 
     document.getElementById("rebirth-count-badge").textContent = `Yaşam #${state.rebirthCount + 1}`;
-    document.getElementById("realm-title").textContent = REALMS[state.realmIndex].name;
-    document.getElementById("realm-stage").textContent = SUB_STAGES[state.subStageIndex];
+    document.getElementById("realm-title").textContent = (REALMS[state.realmIndex] || REALMS[0]).name;
+    document.getElementById("realm-stage").textContent = SUB_STAGES[state.subStageIndex] || SUB_STAGES[0];
 
     const titleEl = document.getElementById("active-title-display");
     if (state.activeTitle) {
@@ -624,9 +682,9 @@ function updateUI() {
 }
 
 /* =====================================================================
-   ANA OYUN DÖNGÜSÜ (GAME LOOP)
+   ANA OYUN DÖNGÜSÜ (GAME LOOP — AKICI & HATA KORUMALI)
    ===================================================================== */
-let combatTimer = 0, autoSaveTimer = 0, buttonRefreshTimer = 0, randomEventTimer = 0;
+let combatTimer = 0, autoSaveTimer = 0, activeTabRefreshTimer = 0, randomEventTimer = 0;
 
 loadGame();
 checkAchievements();
@@ -647,7 +705,7 @@ setInterval(() => {
         if (state.subStageIndex < SUB_STAGES.length - 1 && state.qi >= getRequiredQi()) attemptBreakthrough();
     }
 
-    // Otomatik Kule Tırmanışı (V7)
+    // Otomatik Kule Tırmanışı
     if ((state.daoUpgrades.dao_auto_pagoda || 0) > 0 && state.pagodaFloor < 100) {
         climbPagoda(true);
     }
@@ -663,6 +721,7 @@ setInterval(() => {
         if (state.abode.gardenTimer <= 0) {
             state.abode.gardenReady = true;
             addLog(`🌿 Ruhani bahçendeki şifalı bitkiler hasada hazır!`, "log-alchemy");
+            triggerFullRender();
         }
     }
 
@@ -679,6 +738,7 @@ setInterval(() => {
                 addLog(`👑 Tarikat öğrencilerin seferden <strong>+${formatNum(gain)} Ruhani Bitki</strong> ile döndü!`, "log-break");
             }
             state.ownSect.expeditionType = null;
+            triggerFullRender();
         }
     }
 
@@ -708,15 +768,15 @@ setInterval(() => {
         if (state.sect) state.contrib += 0.25 * (1 + state.sectRankIndex * 0.4);
     }
 
-    // Arayüz Listelerini Güncelle (0.5 sn)
-    buttonRefreshTimer += dt;
-    if (buttonRefreshTimer >= 0.5) {
-        buttonRefreshTimer = 0;
-        renderTechniques(); renderMeridians(); renderAbode(); renderAlchemy();
-        renderWorldBoss(); renderArtifacts(); renderCosmos(); renderStars();
-        renderAuction(); renderSect(); renderBeast(); renderLaws();
-        renderAchievements(); renderRebirth();
-        if (!state.dungeon.active) renderDungeon();
+    // Sadece açık olan sekmeyi 1.2 saniyede bir veya değişiklik olduğunda güncelle (Buton tıklama çakışmasını önler)
+    activeTabRefreshTimer += dt;
+    if (uiNeedsFullRender) {
+        uiNeedsFullRender = false;
+        activeTabRefreshTimer = 0;
+        renderActiveTab();
+    } else if (activeTabRefreshTimer >= 1.2) {
+        activeTabRefreshTimer = 0;
+        if (!state.dungeon.active) renderActiveTab();
     }
 
     // Rastgele Dao Olayı (75 sn)
