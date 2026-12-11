@@ -1,5 +1,5 @@
 /* =====================================================================
-   OYUN VERİLERİ, 16 GELİŞİM AŞAMASI, RUH KÖKÜ EVRİMİ & SİSTEMLER (V9.0)
+   OYUN VERİLERİ, 16 GELİŞİM AŞAMASI, RUH KÖKÜ EVRİMİ & SİSTEMLER (V10.0)
    ===================================================================== */
 
 const SUB_STAGES = [
