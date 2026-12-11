@@ -1,5 +1,5 @@
 /* =====================================================================
-   OYUN VERİLERİ, DİYARLAR, TEKNİKLER, GEZEGENLER, TAKIMYILDIZLAR (V7.3)
+   OYUN VERİLERİ, 12 GELİŞİM AŞAMASI, RUH KÖKLERİ & SİSTEMLER (V8.0)
    ===================================================================== */
 
 const SUB_STAGES = [
@@ -8,13 +8,39 @@ const SUB_STAGES = [
     "7. Aşama (Geç)",   "8. Aşama (Geç)",   "9. Aşama (Zirve)"
 ];
 
+// 12 BÜYÜK GELİŞİM AŞAMASI (108 ALT SEVİYE)
 const REALMS = [
-    { name: "Qi Yoğunlaştırma",      baseQi: 100,         growth: 1.45, baseChance: 96, statMult: 1 },
-    { name: "Temel İnşası",          baseQi: 4500,        growth: 1.50, baseChance: 86, statMult: 4 },
-    { name: "Altın Çekirdek",        baseQi: 220000,      growth: 1.55, baseChance: 76, statMult: 18 },
-    { name: "Nascent Soul (Ruh)",    baseQi: 14000000,    growth: 1.60, baseChance: 66, statMult: 85 },
-    { name: "Ruh Dönüşümü",          baseQi: 950000000,   growth: 1.65, baseChance: 56, statMult: 420 },
-    { name: "Ölümsüz Yükseliş",      baseQi: 80000000000, growth: 1.72, baseChance: 45, statMult: 2200 }
+    { name: "Qi Yoğunlaştırma",      baseQi: 100,          growth: 1.42, baseChance: 96, statMult: 1 },
+    { name: "Temel İnşası",          baseQi: 4200,         growth: 1.46, baseChance: 88, statMult: 4 },
+    { name: "Altın Çekirdek",        baseQi: 180000,       growth: 1.50, baseChance: 80, statMult: 18 },
+    { name: "Nascent Soul (Ruh)",    baseQi: 9500000,      growth: 1.54, baseChance: 72, statMult: 80 },
+    { name: "Ruh Dönüşümü",          baseQi: 550000000,    growth: 1.58, baseChance: 64, statMult: 360 },
+    { name: "Boşluk Parçalama",      baseQi: 3.5e10,       growth: 1.62, baseChance: 58, statMult: 1650 },
+    { name: "Beden Birleşimi",       baseQi: 2.6e12,       growth: 1.66, baseChance: 52, statMult: 7800 },
+    { name: "Mahayana (Büyük Araç)", baseQi: 2.2e14,       growth: 1.70, baseChance: 48, statMult: 38000 },
+    { name: "Yarı-Ölümsüz",          baseQi: 2.0e16,       growth: 1.74, baseChance: 44, statMult: 190000 },
+    { name: "Gerçek Ölümsüz",        baseQi: 2.2e18,       growth: 1.78, baseChance: 40, statMult: 950000 },
+    { name: "Ölümsüz Kral",          baseQi: 2.8e20,       growth: 1.82, baseChance: 36, statMult: 4800000 },
+    { name: "Dao Atası",             baseQi: 4.0e22,       growth: 1.86, baseChance: 32, statMult: 25000000 }
+];
+
+// RUH KÖKLERİ & ELEMENT SİNERJİSİ
+const SPIRIT_ROOTS = [
+    { id: "fire",      name: "🔥 Kızıl Alev Ruh Kökü",    qiMult: 1.15, atkMult: 1.35, defMult: 1.0,  alchemyBonus: 1.35, synergyDesc: "+%35 Saldırı & Simya Ateşi Gücü" },
+    { id: "water",     name: "💧 Derin Okyanus Ruh Kökü", qiMult: 1.25, atkMult: 1.0,  defMult: 1.30, alchemyBonus: 1.15, synergyDesc: "+%25 Qi Üretimi & +%30 Savunma" },
+    { id: "earth",     name: "⛰️ Kadim Toprak Ruh Kökü",  qiMult: 1.10, atkMult: 1.10, defMult: 1.45, alchemyBonus: 1.0,  synergyDesc: "+%45 Savunma & Maksimum Can" },
+    { id: "wind",      name: "🌪️ Gök Rüzgarı Ruh Kökü",   qiMult: 1.30, atkMult: 1.20, defMult: 1.05, alchemyBonus: 1.0,  synergyDesc: "+%30 Pasif Qi & +%10 Kritik Şansı" },
+    { id: "lightning", name: "⚡ Mor Yıldırım Ruh Kökü",  qiMult: 1.25, atkMult: 1.40, defMult: 1.10, alchemyBonus: 1.10, synergyDesc: "+%40 Saldırı & Sınav Direnci" },
+    { id: "chaos",     name: "🌀 İlkel Kaos Ruh Kökü",    qiMult: 1.65, atkMult: 1.55, defMult: 1.55, alchemyBonus: 1.50, synergyDesc: "EFSANEVİ: Tüm Güçler & Qi +%55+" }
+];
+
+// RUHANİ ATEŞLER (SİMYA KAZANI)
+const SPIRIT_FLAMES = [
+    { name: "Ölümlü Odun Ateşi",        mult: 1.0,  cost: 0 },
+    { name: "Yeraltı Magma Alevi",      mult: 1.35, cost: 150 },
+    { name: "Mor Gökyüzü Yıldırım Ateşi", mult: 1.80, cost: 1200 },
+    { name: "Kızıl Anka Yeniden Doğuş Alevi", mult: 2.40, cost: 8500 },
+    { name: "İlkel Kaos Yaratılış Alevi", mult: 3.20, cost: 50000 }
 ];
 
 const SECTS_DATA = [
@@ -32,7 +58,8 @@ const TECHNIQUES_DATA = [
     { id: "meridian", name: "Ruhani Meridyen Açılımı", desc: "Vücudundaki enerji kanallarını genişleterek tüm Qi kazanımını çarpar.", baseCost: 120, costScale: 1.65, currency: "qi", effectText: lvl => `Tüm Qi Çarpanı: x${(1 + lvl * 0.25).toFixed(2)}` },
     { id: "body_tempering", name: "Yeşim Kemik Arındırma", desc: "Bedenini Qi ile döverek Can ve Savunma değerlerini yükseltir.", baseCost: 20, costScale: 1.48, currency: "stones", effectText: lvl => `+${lvl * 40} Can, +${lvl * 4} Savunma` },
     { id: "void_scripture", name: "Hiçlik ve Yıldız Yazıtı", desc: "Yüksek kademe kozmik Qi emilimini katlayarak artırır.", baseCost: 8500, costScale: 1.75, currency: "qi", effectText: lvl => `Pasif Qi Çarpanı: x${(1 + lvl * 0.4).toFixed(2)}` },
-    { id: "chaos_sutra", name: "Başlangıç Kaos Sutrası", desc: "Evrenin doğuşundaki ilkel kaosu bedenine çeker.", baseCost: 5000000, costScale: 1.90, currency: "qi", effectText: lvl => `Tüm Qi Çarpanı: x${(1 + lvl * 0.65).toFixed(2)}` }
+    { id: "chaos_sutra", name: "Başlangıç Kaos Sutrası", desc: "Evrenin doğuşundaki ilkel kaosu bedenine çeker.", baseCost: 5000000, costScale: 1.90, currency: "qi", effectText: lvl => `Tüm Qi Çarpanı: x${(1 + lvl * 0.65).toFixed(2)}` },
+    { id: "eternal_dao_canon", name: "Ebedi Dao Yaratılış Kanonu", desc: "Büyük Araç ve ötesindeki ölümsüzlerin mutlak kutsal metni.", baseCost: 5e11, costScale: 2.05, currency: "qi", effectText: lvl => `Tüm Qi & Savaş Gücü: x${(1 + lvl * 1.25).toFixed(2)}` }
 ];
 
 const MERIDIAN_POINTS = [
@@ -119,7 +146,8 @@ const ZONES_DATA = [
     { name: "Kızıl Taş Kanyonu", reqRealm: 1, reqAscend: 0, enemies: [{ name: "Ateş Pençeli Ayı", hp: 240, atk: 24, def: 9, stones: 25, herbs: 4, coreChance: 0.25 }, { name: "Kaya Golemi", hp: 360, atk: 32, def: 18, stones: 38, herbs: 5, coreChance: 0.35 }] },
     { name: "Kadim Ejderha Vadisi", reqRealm: 2, reqAscend: 0, enemies: [{ name: "Kara Pullu Ejder", hp: 1600, atk: 135, def: 50, stones: 150, herbs: 18, coreChance: 0.45 }, { name: "Kadim Ruh Muhafızı", hp: 2400, atk: 185, def: 75, stones: 230, herbs: 24, coreChance: 0.55 }] },
     { name: "Gök Gürültüsü Uçurumu", reqRealm: 3, reqAscend: 0, enemies: [{ name: "Yıldırım Anka Kuşu", hp: 12000, atk: 850, def: 320, stones: 950, herbs: 85, coreChance: 0.65 }, { name: "Kaos İblis Generali", hp: 19000, atk: 1250, def: 480, stones: 1500, herbs: 120, coreChance: 0.75 }] },
-    { name: "İlahi Yıldız Denizi", reqRealm: 0, reqAscend: 1, enemies: [{ name: "Yıldız Yutan Leviathan", hp: 140000, atk: 9500, def: 3800, stones: 12000, herbs: 700, coreChance: 0.85, crystalChance: 0.25 }, { name: "Kadim Gök Titanı", hp: 260000, atk: 16500, def: 6500, stones: 22000, herbs: 1200, coreChance: 0.95, crystalChance: 0.45 }] }
+    { name: "Boşluk Kırığı", reqRealm: 5, reqAscend: 0, enemies: [{ name: "Hiçlik Yutan Ejderha", hp: 180000, atk: 14000, def: 5200, stones: 15000, herbs: 900, coreChance: 0.85, crystalChance: 0.20 }, { name: "Uzay-Zaman Hayaleti", hp: 320000, atk: 22000, def: 8500, stones: 26000, herbs: 1500, coreChance: 0.92, crystalChance: 0.35 }] },
+    { name: "Ölümsüz Saray Harabeleri", reqRealm: 8, reqAscend: 0, enemies: [{ name: "Düşmüş Gök Generali", hp: 18000000, atk: 1400000, def: 550000, stones: 650000, herbs: 25000, coreChance: 0.98, crystalChance: 0.55 }, { name: "Ebedi Kaos Muhafızı", hp: 45000000, atk: 3200000, def: 1200000, stones: 1400000, herbs: 55000, coreChance: 1.0, crystalChance: 0.80 }] }
 ];
 
 const AUCTION_RELICS = [
