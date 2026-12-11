@@ -2,9 +2,12 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#06090f">
-    <title>Ölümsüzlük Yolu: Kıtasal Hakimiyet (V10.0)</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="./manifest.json">
+    <title>Ölümsüzlük Yolu: Evrensel Hakimiyet (V11.0)</title>
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -13,7 +16,7 @@
         <div class="brand">
             <div class="brand-symbol">道</div>
             <div>
-                <h1>Ölümsüzlük Yolu <span class="version-tag">V10.0</span></h1>
+                <h1>Ölümsüzlük Yolu <span class="version-tag">V11.0</span></h1>
             </div>
         </div>
 
@@ -38,7 +41,7 @@
 
     <main class="game-layout">
         <!-- SOL PANEL -->
-        <section class="panel">
+        <section class="panel" id="panel-character">
             <div class="panel-title">
                 <span>Ruhani Beden & Kademe</span>
                 <span id="rebirth-count-badge" style="font-size: 0.72rem; color: var(--text-muted);">Yaşam #1</span>
@@ -133,22 +136,22 @@
         </section>
 
         <!-- ORTA PANEL -->
-        <section class="panel">
-            <div class="tabs">
-                <button type="button" class="tab-btn active" onclick="switchTab('techniques', this)">📜 Teknikler</button>
-                <button type="button" class="tab-btn" onclick="switchTab('meridians', this)">🧬 Meridyen & Kök</button>
-                <button type="button" class="tab-btn" onclick="switchTab('abode', this)">🏔️ İlahi Alan</button>
-                <button type="button" class="tab-btn" onclick="switchTab('alchemy', this)">⚗️ Simya & Kazan</button>
-                <button type="button" class="tab-btn" onclick="switchTab('combat', this)">⚔️ Keşif & Beceriler</button>
-                <button type="button" class="tab-btn" onclick="switchTab('artifacts', this)">🏺 Eser & Demirci</button>
-                <button type="button" class="tab-btn" onclick="switchTab('cosmos', this)">🚀 Kozmos & Kule</button>
-                <button type="button" class="tab-btn" onclick="switchTab('stars', this)">🌠 Yıldız Haritası</button>
-                <button type="button" class="tab-btn" onclick="switchTab('auction', this)">🔨 Müzayede</button>
-                <button type="button" class="tab-btn" onclick="switchTab('sect', this)">🏯 Tarikat & Tartışma</button>
-                <button type="button" class="tab-btn" onclick="switchTab('beast', this)">🐉 Yoldaş</button>
-                <button type="button" class="tab-btn" onclick="switchTab('laws', this)">🌌 Dao & Karma</button>
-                <button type="button" class="tab-btn" onclick="switchTab('achievements', this)">🏆 Başarımlar</button>
-                <button type="button" class="tab-btn" onclick="switchTab('rebirth', this)">☯️ Reenkarnasyon</button>
+        <section class="panel" id="panel-main">
+            <div class="tabs" id="sub-tabs-bar">
+                <button type="button" class="tab-btn active" data-group="cultivation" data-tab="techniques" onclick="switchTab('techniques', this)">📜 Teknikler</button>
+                <button type="button" class="tab-btn" data-group="cultivation" data-tab="meridians" onclick="switchTab('meridians', this)">🧬 Meridyen & Kök</button>
+                <button type="button" class="tab-btn" data-group="cultivation" data-tab="abode" onclick="switchTab('abode', this)">🏔️ İç Dünya & Alan</button>
+                <button type="button" class="tab-btn" data-group="cultivation" data-tab="alchemy" onclick="switchTab('alchemy', this)">⚗️ Simya & Kazan</button>
+                <button type="button" class="tab-btn" data-group="combat" data-tab="combat" onclick="switchTab('combat', this)">⚔️ Keşif & Beceriler</button>
+                <button type="button" class="tab-btn" data-group="combat" data-tab="artifacts" onclick="switchTab('artifacts', this)">🏺 Eser & Demirci</button>
+                <button type="button" class="tab-btn" data-group="combat" data-tab="beast" onclick="switchTab('beast', this)">🐉 Yoldaş</button>
+                <button type="button" class="tab-btn" data-group="sect" data-tab="sect" onclick="switchTab('sect', this)">🏯 Tarikat & Kıta Savaşı</button>
+                <button type="button" class="tab-btn" data-group="sect" data-tab="auction" onclick="switchTab('auction', this)">🔨 Müzayede</button>
+                <button type="button" class="tab-btn" data-group="sect" data-tab="achievements" onclick="switchTab('achievements', this)">🏆 Başarımlar</button>
+                <button type="button" class="tab-btn" data-group="cosmos" data-tab="cosmos" onclick="switchTab('cosmos', this)">🚀 Kozmos & Kule</button>
+                <button type="button" class="tab-btn" data-group="cosmos" data-tab="stars" onclick="switchTab('stars', this)">🌠 Yıldız Haritası</button>
+                <button type="button" class="tab-btn" data-group="cosmos" data-tab="laws" onclick="switchTab('laws', this)">🌌 Dao & İlahi Mühür</button>
+                <button type="button" class="tab-btn" data-group="cosmos" data-tab="rebirth" onclick="switchTab('rebirth', this)">☯️ Reenkarnasyon</button>
             </div>
 
             <div id="tab-techniques" class="tab-content active">
@@ -180,7 +183,7 @@
 
             <div id="tab-combat" class="tab-content">
                 <div class="zone-selector" id="zone-selector"></div>
-                <div class="combat-arena">
+                <div class="combat-arena" id="combat-arena-box">
                     <div class="enemy-header">
                         <span class="enemy-name" id="enemy-name">Vahşi Ruh Tilkisi</span>
                         <span style="font-size: 0.75rem; color: var(--text-muted);" id="enemy-stats">Saldırı: 4 | Savunma: 1</span>
@@ -194,10 +197,13 @@
                     </div>
 
                     <!-- AKTİF SAVAŞ DURUŞLARI -->
-                    <div class="stance-bar" style="display:flex; gap:5px; margin-bottom:7px; flex-wrap:wrap;">
-                        <button type="button" class="btn btn-small stance-btn" id="btn-stance-offensive" onclick="setCombatStance('offensive')">⚔️ Hücum Duruşu</button>
-                        <button type="button" class="btn btn-small stance-btn active" id="btn-stance-balanced" onclick="setCombatStance('balanced')">⚖️ Dengeli Duruş</button>
-                        <button type="button" class="btn btn-small stance-btn" id="btn-stance-defensive" onclick="setCombatStance('defensive')">🛡️ Savunma Duruşu</button>
+                    <div class="stance-bar">
+                        <button type="button" class="btn btn-small stance-btn" id="btn-stance-offensive" onclick="setCombatStance('offensive')">⚔️ Hücum (+%45 Atk / +8 Niyet)</button>
+                        <button type="button" class="btn btn-small stance-btn active" id="btn-stance-balanced" onclick="setCombatStance('balanced')">⚖️ Dengeli (Dao Uyumu)</button>
+                        <button type="button" class="btn btn-small stance-btn" id="btn-stance-defensive" onclick="setCombatStance('defensive')">🛡️ Savunma (+%65 Def / %20 Yansıtma)</button>
+                    </div>
+                    <div id="stance-passive-hint" style="font-size:0.72rem; color:var(--text-muted); margin-bottom:7px; text-align:center;">
+                        ⚖️ Dengeli Dao: Duruş değiştirmek 6 sn Dao Uyumu sağlar (-%35 Niyet bedeli).
                     </div>
 
                     <!-- KILIÇ NİYETİ & AKTİF SAVAŞ BECERİLERİ -->
@@ -210,9 +216,9 @@
                             <div class="bar-fill bar-intent" id="intent-bar" style="width: 0%;"></div>
                         </div>
                         <div class="skills-row">
-                            <button type="button" class="btn btn-cyan" id="btn-skill-slash" onclick="useCombatSkill('slash')">⚡ Gök Yaran Dalga (35 Niyet)</button>
-                            <button type="button" class="btn btn-purple" id="btn-skill-freeze" onclick="useCombatSkill('freeze')">⏳ Zaman Dondur (50 Niyet)</button>
-                            <button type="button" class="btn btn-crimson" id="btn-skill-blood" onclick="useCombatSkill('blood')">🩸 Kan Kurbanı (40 Niyet)</button>
+                            <button type="button" class="btn btn-cyan" id="btn-skill-slash" onclick="useCombatSkill('slash')">⚡ Gök Yaran Dalga (35)</button>
+                            <button type="button" class="btn btn-purple" id="btn-skill-freeze" onclick="useCombatSkill('freeze')">⏳ Zaman Dondur (50)</button>
+                            <button type="button" class="btn btn-crimson" id="btn-skill-blood" onclick="useCombatSkill('blood')">🩸 Kan Kurbanı (40)</button>
                         </div>
                     </div>
 
@@ -244,7 +250,7 @@
         </section>
 
         <!-- SAĞ PANEL -->
-        <section class="panel">
+        <section class="panel" id="panel-log">
             <div class="panel-title">
                 <span>Gelişim Günlüğü</span>
                 <button type="button" class="btn btn-small" onclick="clearLog()">Temizle</button>
@@ -252,6 +258,14 @@
             <div class="log-container" id="event-log"></div>
         </section>
     </main>
+
+    <!-- MOBİL ALT NAVİGASYON ÇEKMECESİ -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+        <button type="button" class="mob-nav-btn active" data-group="cultivation" onclick="selectMobileCategory('cultivation', this)">🧘<span>Gelişim</span></button>
+        <button type="button" class="mob-nav-btn" data-group="combat" onclick="selectMobileCategory('combat', this)">⚔️<span>Savaş</span></button>
+        <button type="button" class="mob-nav-btn" data-group="sect" onclick="selectMobileCategory('sect', this)">🏯<span>Tarikat</span></button>
+        <button type="button" class="mob-nav-btn" data-group="cosmos" onclick="selectMobileCategory('cosmos', this)">🌌<span>Kozmos</span></button>
+    </nav>
 
     <!-- GÖKSEL SINAV MODALI -->
     <div class="modal-backdrop" id="tribulation-modal">
@@ -272,7 +286,7 @@
         </div>
     </div>
 
-    <!-- KALP ŞEYTANI (HEART DEMON) MODALI -->
+    <!-- KALP ŞEYTANI MODALI -->
     <div class="modal-backdrop" id="heart-demon-modal">
         <div class="modal-box" style="border-color: var(--demonic); text-align: center;">
             <h2 style="color: var(--demonic); margin-bottom: 6px;">👹 KALP ŞEYTANI İLLÜZYONU</h2>
@@ -320,5 +334,10 @@
     <script src="./data.js"></script>
     <script src="./engine.js"></script>
     <script src="./ui.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+        }
+    </script>
 </body>
 </html>
