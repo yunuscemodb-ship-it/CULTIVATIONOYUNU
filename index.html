@@ -192,6 +192,17 @@
                     <div class="bar-track" style="margin-bottom: 6px;">
                         <div class="bar-fill bar-hp" id="enemy-hp-bar" style="width: 100%;"></div>
                     </div>
+                     <!-- Başlık & Sürüm Etiketi (Satır 7 & 15) -->
+<title>Ölümsüzlük Yolu: Kıtasal Hakimiyet (V10.0)</title>
+...
+<h1>Ölümsüzlük Yolu <span class="version-tag">V10.0</span></h1>
+
+<!-- <div class="combat-arena"> içinde bar-track'ten hemen sonra eklenecek blok: -->
+<div class="stance-bar" style="display:flex; gap:5px; margin-bottom:7px; flex-wrap:wrap;">
+    <button type="button" class="btn btn-small stance-btn" id="btn-stance-offensive" onclick="setCombatStance('offensive')">⚔️ Hücum Duruşu</button>
+    <button type="button" class="btn btn-small stance-btn active" id="btn-stance-balanced" onclick="setCombatStance('balanced')">⚖️ Dengeli Duruş</button>
+    <button type="button" class="btn btn-small stance-btn" id="btn-stance-defensive" onclick="setCombatStance('defensive')">🛡️ Savunma Duruşu</button>
+</div>
 
                     <!-- KILIÇ NİYETİ & AKTİF SAVAŞ BECERİLERİ -->
                     <div class="intent-bar-box">
