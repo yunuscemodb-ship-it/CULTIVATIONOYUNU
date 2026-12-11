@@ -100,12 +100,13 @@ header {
     margin-bottom: 8px;
 }
 .active-title-tag { font-size: 0.74rem; color: var(--immortal-cyan); font-weight: 700; letter-spacing: 0.6px; margin-bottom: 2px; }
-.realm-name { font-size: 1.16rem; font-weight: 700; color: var(--gold-bright); text-shadow: 0 0 10px rgba(229, 193, 88, 0.35); margin-bottom: 2px; }
+.realm-name { font-size: 1.14rem; font-weight: 700; color: var(--gold-bright); text-shadow: 0 0 10px rgba(229, 193, 88, 0.35); margin-bottom: 2px; }
 .realm-sub { font-size: 0.82rem; color: var(--jade); font-weight: 600; }
 
 .badges-row { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
 .mini-badge { font-size: 0.68rem; padding: 2px 7px; border-radius: 10px; background: rgba(179, 136, 255, 0.16); border: 1px solid rgba(179, 136, 255, 0.4); color: var(--purple); }
 .ascend-badge { background: rgba(0, 242, 254, 0.15); border-color: rgba(0, 242, 254, 0.45); color: var(--immortal-cyan); }
+.root-badge { background: rgba(255, 165, 2, 0.16); border-color: rgba(255, 165, 2, 0.45); color: #ffd180; }
 
 .karma-box { background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 8px; padding: 5px 8px; margin-bottom: 8px; font-size: 0.73rem; }
 .karma-header { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
@@ -124,6 +125,8 @@ header {
 .bar-qi { background: linear-gradient(90deg, #1b6ca8, var(--jade)); }
 .bar-hp { background: linear-gradient(90deg, #922b21, var(--crimson)); }
 .bar-boss { background: linear-gradient(90deg, #6c3483, #e74c3c); }
+.bar-intent { background: linear-gradient(90deg, #0072ff, var(--immortal-cyan)); }
+.bar-heat { background: linear-gradient(90deg, #2ecc71 0%, #f1c40f 55%, #e74c3c 100%); }
 
 /* BUTONLAR */
 .btn {
@@ -223,6 +226,8 @@ header {
 .acupoint-card.opened { border-color: var(--jade); background: rgba(56, 211, 159, 0.1); }
 
 .combat-arena { background: rgba(0, 0, 0, 0.36); border: 1px solid rgba(231, 76, 60, 0.36); border-radius: 10px; padding: 10px; }
+.intent-bar-box { background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 8px; padding: 7px; margin-top: 6px; }
+.skills-row { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
 .combat-actions-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 .enemy-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
 .enemy-name { font-weight: 700; color: #ff7675; font-size: 0.94rem; }
