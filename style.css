@@ -1,11 +1,8 @@
-/* =========================================
-   1. TEMEL TEMA & DEĞİŞKENLER (XIANXIA V7.2)
-   ========================================= */
 :root {
     --bg-void: #06090f;
     --bg-ink: #0d131f;
     --bg-panel: rgba(15, 22, 36, 0.96);
-    --bg-card: rgba(22, 32, 52, 0.90);
+    --bg-card: rgba(22, 32, 52, 0.92);
     --border-gold: rgba(212, 175, 55, 0.42);
     --border-jade: rgba(46, 204, 113, 0.42);
     --gold: #e5c158;
@@ -22,17 +19,11 @@
     --shadow-glow: 0 0 22px rgba(212, 175, 55, 0.14);
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
 
 body {
     background-color: var(--bg-void);
-    background-image: 
+    background-image:
         radial-gradient(circle at 12% 18%, rgba(56, 211, 159, 0.08) 0%, transparent 45%),
         radial-gradient(circle at 88% 82%, rgba(229, 193, 88, 0.09) 0%, transparent 45%),
         linear-gradient(180deg, #05080d 0%, #0b111c 100%);
@@ -44,9 +35,6 @@ body {
     overflow-x: hidden;
 }
 
-/* =========================================
-   2. ÜST BİLGİ ÇUBUĞU (HEADER)
-   ========================================= */
 header {
     background: rgba(9, 13, 22, 0.98);
     border-bottom: 1px solid var(--border-gold);
@@ -71,17 +59,10 @@ header {
 .version-tag { font-size: 0.65rem; background: rgba(0, 242, 254, 0.16); color: var(--immortal-cyan); border: 1px solid rgba(0, 242, 254, 0.4); padding: 1px 6px; border-radius: 6px; }
 
 .resource-bar { display: flex; gap: 6px; flex-wrap: wrap; }
-.res-pill {
-    background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 3px 8px; border-radius: 20px; font-size: 0.76rem;
-    display: flex; align-items: center; gap: 4px;
-}
+.res-pill { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.1); padding: 3px 8px; border-radius: 20px; font-size: 0.76rem; display: flex; align-items: center; gap: 4px; }
 .res-val { font-weight: 700; font-variant-numeric: tabular-nums; }
 .save-controls { display: flex; gap: 5px; flex-wrap: wrap; }
 
-/* =========================================
-   3. ANA 3 SÜTUNLU IZGARA DÜZENİ
-   ========================================= */
 .game-layout {
     display: grid;
     grid-template-columns: 315px 1fr 305px;
@@ -110,9 +91,6 @@ header {
     display: flex; justify-content: space-between; align-items: center;
 }
 
-/* =========================================
-   4. SOL PANEL: KARAKTER & MEDİTASYON
-   ========================================= */
 .realm-box {
     text-align: center;
     background: linear-gradient(145deg, rgba(229, 193, 88, 0.1), rgba(56, 211, 159, 0.06));
@@ -147,11 +125,9 @@ header {
 .bar-hp { background: linear-gradient(90deg, #922b21, var(--crimson)); }
 .bar-boss { background: linear-gradient(90deg, #6c3483, #e74c3c); }
 
-/* =========================================
-   5. BUTONLAR (YÜKSEK GÖRÜNÜRLÜK GARANTİLİ)
-   ========================================= */
+/* BUTONLAR */
 .btn {
-    display: inline-flex !important;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
@@ -164,8 +140,7 @@ header {
     font-size: 0.79rem;
     background: #1b2840;
     color: var(--text-main);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    visibility: visible !important;
+    border: 1px solid rgba(255, 255, 255, 0.24);
     touch-action: manipulation;
     line-height: 1.25;
 }
@@ -173,79 +148,51 @@ header {
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .btn-meditate {
-    width: 100%;
-    padding: 12px;
-    font-size: 0.94rem;
+    width: 100%; padding: 12px; font-size: 0.94rem;
     background: linear-gradient(135deg, #145a46, #239b76);
-    color: #ffffff;
-    border: 1px solid var(--jade);
-    box-shadow: 0 4px 15px rgba(56, 211, 159, 0.28);
-    margin-bottom: 6px;
+    color: #ffffff; border: 1px solid var(--jade);
+    box-shadow: 0 4px 15px rgba(56, 211, 159, 0.28); margin-bottom: 6px;
 }
 .btn-meditate:hover:not(:disabled) { background: linear-gradient(135deg, #197057, #2ab88c); box-shadow: 0 0 20px rgba(56, 211, 159, 0.5); }
 
 .btn-breakthrough {
-    width: 100%;
-    padding: 10px;
-    font-size: 0.88rem;
+    width: 100%; padding: 10px; font-size: 0.88rem;
     background: linear-gradient(135deg, #8a6614, #cfa334);
-    color: #0b0e14;
-    font-weight: 800;
-    border: 1px solid var(--gold-bright);
-    margin-bottom: 6px;
+    color: #0b0e14; font-weight: 800; border: 1px solid var(--gold-bright); margin-bottom: 6px;
 }
 .btn-breakthrough.ready { animation: pulseGold 1.7s infinite; }
 @keyframes pulseGold { 0% { box-shadow: 0 0 8px rgba(229, 193, 88, 0.4); } 50% { box-shadow: 0 0 22px rgba(229, 193, 88, 0.95); } 100% { box-shadow: 0 0 8px rgba(229, 193, 88, 0.4); } }
 
 .btn-ascend {
-    width: 100%;
-    padding: 10px;
-    font-size: 0.87rem;
+    width: 100%; padding: 10px; font-size: 0.87rem;
     background: linear-gradient(135deg, #0072ff, #00c6ff);
-    color: #040812;
-    font-weight: 800;
-    border: 1px solid #ffffff;
-    margin-bottom: 6px;
-    box-shadow: 0 0 18px rgba(0, 242, 254, 0.45);
+    color: #040812; font-weight: 800; border: 1px solid #ffffff; margin-bottom: 6px;
 }
 
 .btn-small { padding: 5px 9px; font-size: 0.73rem; background: #1d293e; color: var(--text-main); border: 1px solid rgba(255, 255, 255, 0.22); }
 .btn-small:hover:not(:disabled) { background: rgba(229, 193, 88, 0.25); border-color: var(--gold); }
 
-.btn-action { background: rgba(56, 211, 159, 0.2); color: var(--jade); border: 1px solid var(--jade); padding: 6px 10px; font-size: 0.76rem; text-align: center; flex-shrink: 0; }
+.btn-action { background: rgba(56, 211, 159, 0.22); color: var(--jade); border: 1px solid var(--jade); padding: 6px 10px; font-size: 0.76rem; text-align: center; flex-shrink: 0; }
 .btn-action:hover:not(:disabled) { background: var(--jade); color: #070a10; }
 
-.btn-gold { background: rgba(229, 193, 88, 0.2); color: var(--gold-bright); border: 1px solid var(--gold); padding: 6px 10px; font-size: 0.76rem; text-align: center; flex-shrink: 0; }
+.btn-gold { background: rgba(229, 193, 88, 0.22); color: var(--gold-bright); border: 1px solid var(--gold); padding: 6px 10px; font-size: 0.76rem; text-align: center; flex-shrink: 0; }
 .btn-gold:hover:not(:disabled) { background: var(--gold); color: #070a10; }
 
-.btn-purple { background: rgba(179, 136, 255, 0.2); color: var(--purple); border: 1px solid var(--purple); padding: 6px 10px; font-size: 0.76rem; flex-shrink: 0; }
+.btn-purple { background: rgba(179, 136, 255, 0.22); color: var(--purple); border: 1px solid var(--purple); padding: 6px 10px; font-size: 0.76rem; flex-shrink: 0; }
 .btn-purple:hover:not(:disabled) { background: var(--purple); color: #070a10; }
 
 .btn-crimson { background: rgba(231, 76, 60, 0.22); color: #ff8a80; border: 1px solid #ff7675; padding: 6px 10px; font-size: 0.76rem; flex-shrink: 0; }
 .btn-crimson:hover:not(:disabled) { background: var(--crimson); color: #fff; }
 
-.btn-cyan { background: rgba(0, 242, 254, 0.18); color: var(--immortal-cyan); border: 1px solid var(--immortal-cyan); padding: 6px 10px; font-size: 0.76rem; flex-shrink: 0; }
+.btn-cyan { background: rgba(0, 242, 254, 0.2); color: var(--immortal-cyan); border: 1px solid var(--immortal-cyan); padding: 6px 10px; font-size: 0.76rem; flex-shrink: 0; }
 .btn-cyan:hover:not(:disabled) { background: var(--immortal-cyan); color: #070a10; }
 
 .auto-bt-row { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.3); padding: 5px 9px; border-radius: 6px; margin-bottom: 6px; font-size: 0.74rem; }
-
 .active-buffs { margin-top: auto; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.73rem; }
 .buff-badge { display: inline-block; background: rgba(56, 211, 159, 0.15); border: 1px solid var(--border-jade); color: var(--jade); padding: 2px 6px; border-radius: 5px; margin: 2px 3px 0 0; }
 
-/* =========================================
-   6. ORTA PANEL: SEKMELER & İÇERİK
-   ========================================= */
-.tabs {
-    display: flex; gap: 5px; margin-bottom: 9px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    padding-bottom: 7px; flex-wrap: wrap;
-}
-.tab-btn {
-    display: inline-flex !important;
-    background: #172236; color: #b8c6db;
-    border: 1px solid rgba(255, 255, 255, 0.16); padding: 5px 8px; border-radius: 7px;
-    cursor: pointer; font-weight: 600; font-size: 0.74rem; transition: all 0.15s;
-}
+.tabs { display: flex; gap: 5px; margin-bottom: 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding-bottom: 7px; flex-wrap: wrap; }
+.tab-btn { background: #172236; color: #b8c6db; border: 1px solid rgba(255, 255, 255, 0.16); padding: 5px 8px; border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 0.74rem; transition: all 0.15s; }
 .tab-btn:hover { color: #ffffff; background: #21304b; border-color: var(--border-gold); }
 .tab-btn.active { background: rgba(229, 193, 88, 0.24); color: var(--gold-bright); border-color: var(--gold); }
 
@@ -253,10 +200,7 @@ header {
 .mult-btn { padding: 3px 9px; border-radius: 5px; background: #192438; border: 1px solid rgba(255, 255, 255, 0.2); color: var(--text-main); cursor: pointer; font-size: 0.72rem; font-weight: 700; }
 .mult-btn.active { background: var(--gold); color: #070a10; border-color: var(--gold-bright); }
 
-.tab-content {
-    display: none; flex-direction: column; gap: 8px;
-    overflow-y: auto; max-height: calc(100vh - 155px); padding-right: 4px;
-}
+.tab-content { display: none; flex-direction: column; gap: 8px; overflow-y: auto; max-height: calc(100vh - 155px); padding-right: 4px; }
 .tab-content.active { display: flex; }
 .stack-list { display: flex; flex-direction: column; gap: 8px; }
 
@@ -290,9 +234,6 @@ header {
 .feature-banner p { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
 .boss-banner { border-color: var(--crimson); background: linear-gradient(135deg, rgba(231, 76, 60, 0.2), rgba(15, 22, 36, 0.92)); }
 
-/* =========================================
-   7. SAĞ PANEL: GELİŞİM GÜNLÜĞÜ
-   ========================================= */
 .log-container { flex: 1; overflow-y: auto; max-height: calc(100vh - 150px); display: flex; flex-direction: column; gap: 6px; padding-right: 4px; font-size: 0.77rem; }
 .log-entry { padding: 6px 8px; border-radius: 6px; background: rgba(0, 0, 0, 0.32); border-left: 3px solid var(--text-muted); line-height: 1.35; }
 .log-time { color: var(--text-muted); font-size: 0.66rem; margin-right: 5px; }
@@ -304,9 +245,6 @@ header {
 .log-event { border-left-color: var(--purple); background: rgba(179, 136, 255, 0.1); }
 .log-ascend { border-left-color: var(--immortal-cyan); color: #a5f8ff; background: rgba(0, 242, 254, 0.12); }
 
-/* =========================================
-   8. MODALLAR & PARÇACIK EFEKTLERİ
-   ========================================= */
 .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
 .modal-backdrop.open { display: flex; }
 .modal-box { background: var(--bg-ink); border: 1px solid var(--gold); border-radius: 12px; padding: 18px; max-width: 500px; width: 100%; box-shadow: 0 0 30px rgba(229, 193, 88, 0.28); }
