@@ -4,47 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#06090f">
-    <title>Ölümsüzlük Yolu: Ebedi Kaos (V7.2)</title>
+    <title>Ölümsüzlük Yolu: Ebedi Kaos (V7.3)</title>
     <link rel="stylesheet" href="./style.css">
-    <style>
-        /* Harici CSS gecikirse veya önbelleğe takılırsa butonların kaybolmasını önleyen güvenlik stili */
-        button, .btn, .tab-btn, .mult-btn, .zone-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: #e6ecf5;
-            background: #1b2840;
-            border: 1px solid rgba(229, 193, 88, 0.45);
-            border-radius: 7px;
-            padding: 6px 10px;
-            font-size: 13px;
-            font-weight: 600;
-            opacity: 1;
-            visibility: visible;
-        }
-    </style>
 </head>
 <body>
 
-    <!-- ÜST BİLGİ ÇUBUĞU -->
     <header>
         <div class="brand">
             <div class="brand-symbol">道</div>
             <div>
-                <h1>Ölümsüzlük Yolu <span class="version-tag">V7.2</span></h1>
+                <h1>Ölümsüzlük Yolu <span class="version-tag">V7.3</span></h1>
             </div>
         </div>
 
         <div class="resource-bar">
-            <div class="res-pill" title="Ruhani Enerji">💠 Qi: <span class="res-val" style="color: var(--jade);" id="top-qi">0</span></div>
-            <div class="res-pill" title="Ruh Taşı">💎 Taş: <span class="res-val" style="color: var(--qi-blue);" id="top-stones">0</span></div>
-            <div class="res-pill" title="Ruhani Bitki">🌿 Bitki: <span class="res-val" style="color: #7bed9f;" id="top-herbs">0</span></div>
-            <div class="res-pill" title="Canavar Çekirdeği">🔮 Çekirdek: <span class="res-val" style="color: #ff7675;" id="top-cores">0</span></div>
-            <div class="res-pill" title="Kadim Parşömen">📜 Parşömen: <span class="res-val" style="color: #ffd180;" id="top-scrolls">0</span></div>
-            <div class="res-pill" title="Tarikat Katkı">🏯 Katkı: <span class="res-val" style="color: var(--purple);" id="top-contrib">0</span></div>
-            <div class="res-pill" title="İlahi Kristal">🌠 Kristal: <span class="res-val" style="color: var(--immortal-cyan);" id="top-crystals">0</span></div>
-            <div class="res-pill" title="Dao Kavrayışı">☯️ Dao: <span class="res-val" style="color: var(--gold-bright);" id="top-dao">0</span></div>
+            <div class="res-pill">💠 Qi: <span class="res-val" style="color: var(--jade);" id="top-qi">0</span></div>
+            <div class="res-pill">💎 Taş: <span class="res-val" style="color: var(--qi-blue);" id="top-stones">0</span></div>
+            <div class="res-pill">🌿 Bitki: <span class="res-val" style="color: #7bed9f;" id="top-herbs">0</span></div>
+            <div class="res-pill">🔮 Çekirdek: <span class="res-val" style="color: #ff7675;" id="top-cores">0</span></div>
+            <div class="res-pill">📜 Parşömen: <span class="res-val" style="color: #ffd180;" id="top-scrolls">0</span></div>
+            <div class="res-pill">🏯 Katkı: <span class="res-val" style="color: var(--purple);" id="top-contrib">0</span></div>
+            <div class="res-pill">🌠 Kristal: <span class="res-val" style="color: var(--immortal-cyan);" id="top-crystals">0</span></div>
+            <div class="res-pill">☯️ Dao: <span class="res-val" style="color: var(--gold-bright);" id="top-dao">0</span></div>
         </div>
 
         <div class="save-controls">
@@ -55,10 +36,8 @@
         </div>
     </header>
 
-    <!-- ANA OYUN ALANI -->
     <main class="game-layout">
-        
-        <!-- SOL SÜTUN: KARAKTER DURUMU & MEDİTASYON -->
+        <!-- SOL PANEL -->
         <section class="panel">
             <div class="panel-title">
                 <span>Ruhani Beden & Kademe</span>
@@ -66,18 +45,17 @@
             </div>
 
             <div class="realm-box">
-                <div class="active-title-tag" id="active-title-display" style="display:none;">「Unvan Yok」</div>
+                <div class="active-title-tag" id="active-title-display" style="display:none;"></div>
                 <div class="realm-name" id="realm-title">Qi Yoğunlaştırma</div>
                 <div class="realm-sub" id="realm-stage">1. Aşama (Erken)</div>
                 <div class="badges-row">
-                    <span class="mini-badge ascend-badge" id="ascend-badge" style="display:none;">🌠 Üst Diyar Sv.1</span>
-                    <span class="mini-badge" id="seal-badge" style="display:none;">⚡ Mühür: 0</span>
-                    <span class="mini-badge" id="pagoda-badge" style="display:none; color:var(--jade); border-color:var(--border-jade);">🗼 Kule Kat: 0</span>
-                    <span class="mini-badge" id="sect-rank-badge" style="display:none; color:var(--gold); border-color:var(--border-gold);">Dış Öğrenci</span>
+                    <span class="mini-badge ascend-badge" id="ascend-badge" style="display:none;"></span>
+                    <span class="mini-badge" id="seal-badge" style="display:none;"></span>
+                    <span class="mini-badge" id="pagoda-badge" style="display:none; color:var(--jade); border-color:var(--border-jade);"></span>
+                    <span class="mini-badge" id="sect-rank-badge" style="display:none; color:var(--gold); border-color:var(--border-gold);"></span>
                 </div>
             </div>
 
-            <!-- Karma Göstergesi -->
             <div class="karma-box">
                 <div class="karma-header">
                     <span style="color: var(--demonic);">😈 Şeytani</span>
@@ -89,7 +67,6 @@
                 </div>
             </div>
 
-            <!-- Qi İlerleme Çubuğu -->
             <div class="bar-group">
                 <div class="bar-header">
                     <span>Ruhani Enerji (Qi)</span>
@@ -100,7 +77,6 @@
                 </div>
             </div>
 
-            <!-- Can (HP) Çubuğu -->
             <div class="bar-group">
                 <div class="bar-header">
                     <span>Yaşam Özü (Can)</span>
@@ -111,7 +87,6 @@
                 </div>
             </div>
 
-            <!-- İstatistikler -->
             <div class="stat-grid">
                 <div class="stat-item">
                     <span>Pasif Qi Akışı</span>
@@ -131,7 +106,6 @@
                 </div>
             </div>
 
-            <!-- Ana Etkileşim Butonları -->
             <button type="button" class="btn btn-meditate" id="btn-meditate" onclick="meditate(event)">
                 🧘 Meditasyon Yap (+<span id="btn-click-val">1</span> Qi)
             </button>
@@ -141,7 +115,7 @@
             </button>
 
             <button type="button" class="btn btn-ascend" id="btn-ascend" style="display:none;" onclick="ascendToUpperRealm()">
-                🌠 Üst İlahi Diyara Yüksel (Boyut Kapısını Aç)
+                🌠 Üst İlahi Diyara Yüksel
             </button>
 
             <div class="auto-bt-row" id="auto-bt-container" style="display: none;">
@@ -149,7 +123,6 @@
                 <button type="button" class="btn btn-small" id="btn-toggle-autobt" onclick="toggleAutoBreakthrough()">Kapalı</button>
             </div>
 
-            <!-- Aktif Etkiler -->
             <div class="active-buffs">
                 <div style="color: var(--text-muted); margin-bottom: 3px;">Aktif Ruhani Rezonans & Etkiler:</div>
                 <div id="buffs-list">
@@ -158,7 +131,7 @@
             </div>
         </section>
 
-        <!-- ORTA SÜTUN: SEKMELİ GELİŞİM MERKEZİ -->
+        <!-- ORTA PANEL -->
         <section class="panel">
             <div class="tabs">
                 <button type="button" class="tab-btn active" onclick="switchTab('techniques', this)">📜 Teknikler</button>
@@ -177,7 +150,6 @@
                 <button type="button" class="tab-btn" onclick="switchTab('rebirth', this)">☯️ Reenkarnasyon</button>
             </div>
 
-            <!-- 1. SEKME: TEKNİKLER -->
             <div id="tab-techniques" class="tab-content active">
                 <div class="buy-mult-bar">
                     <span>Toplu Geliştirme:</span>
@@ -188,31 +160,24 @@
                 <div id="techniques-list" class="stack-list"></div>
             </div>
 
-            <!-- 2. SEKME: MERİDYEN HARİTASI & TEKNİK SENTEZİ -->
             <div id="tab-meridians" class="tab-content">
                 <div class="feature-banner">
                     <h4 style="color: var(--gold);">🧬 8 Ana Meridyen Noktası</h4>
                     <p>Ruhani kanallarını açarak kalıcı istatistik bonusları ve kritik vuruş gücü kazan.</p>
                 </div>
                 <div class="meridian-grid" id="meridians-grid"></div>
-
                 <div class="feature-banner" style="margin-top: 5px;">
-                    <h4 style="color: var(--purple);">🔮 Ölümsüz Sanat Sentezi (Skill Fusion)</h4>
+                    <h4 style="color: var(--purple);">🔮 Ölümsüz Sanat Sentezi</h4>
                     <p>Yüksek seviyeli temel tekniklerini birleştirerek kadim sanatlar yarat.</p>
                 </div>
                 <div id="fusion-list" class="stack-list"></div>
             </div>
 
-            <!-- 3. SEKME: İLAHİ ALAN, BAHÇE, FORMASYONLAR & İÇ DÜNYA -->
             <div id="tab-abode" class="tab-content"></div>
-
-            <!-- 4. SEKME: SİMYA OCAĞI & SAVAŞ TILSIMLARI -->
             <div id="tab-alchemy" class="tab-content"></div>
 
-            <!-- 5. SEKME: KEŞİF, SAVAŞ, ZİNDAN & DÜNYA BOSS'U -->
             <div id="tab-combat" class="tab-content">
                 <div class="zone-selector" id="zone-selector"></div>
-
                 <div class="combat-arena">
                     <div class="enemy-header">
                         <span class="enemy-name" id="enemy-name">Vahşi Ruh Tilkisi</span>
@@ -237,40 +202,22 @@
                         </button>
                     </div>
                 </div>
-
                 <div class="feature-banner boss-banner" id="world-boss-panel"></div>
                 <div class="feature-banner" style="border-color: var(--purple);" id="dungeon-panel"></div>
             </div>
 
-            <!-- 6. SEKME: RUHANİ ESERLER, İLAHİ DEMİRCİ & RÜNLER -->
             <div id="tab-artifacts" class="tab-content"></div>
-
-            <!-- 7. SEKME: YILDIZ DENİZİ KEŞFİ & AYDINLANMA KULESİ -->
             <div id="tab-cosmos" class="tab-content"></div>
-
-            <!-- 8. SEKME: YILDIZ HARİTASI & TAKIMYILDIZLAR -->
             <div id="tab-stars" class="tab-content"></div>
-
-            <!-- 9. SEKME: GÖKSEL MÜZAYEDE EVİ -->
             <div id="tab-auction" class="tab-content"></div>
-
-            <!-- 10. SEKME: TARİKAT, ÖLÜMSÜZLER ARENASI & LONCA -->
             <div id="tab-sect" class="tab-content"></div>
-
-            <!-- 11. SEKME: RUHANİ CANAVAR YOLDAŞ -->
             <div id="tab-beast" class="tab-content"></div>
-
-            <!-- 12. SEKME: EVRENSEL DAO YASALARI -->
             <div id="tab-laws" class="tab-content"></div>
-
-            <!-- 13. SEKME: BAŞARIMLAR & UNVANLAR -->
             <div id="tab-achievements" class="tab-content"></div>
-
-            <!-- 14. SEKME: REENKARNASYON, KADER AĞACI & KALITSAL SOYLAR -->
             <div id="tab-rebirth" class="tab-content"></div>
         </section>
 
-        <!-- SAĞ SÜTUN: GELİŞİM GÜNLÜĞÜ -->
+        <!-- SAĞ PANEL -->
         <section class="panel">
             <div class="panel-title">
                 <span>Gelişim Günlüğü</span>
@@ -278,10 +225,9 @@
             </div>
             <div class="log-container" id="event-log"></div>
         </section>
-
     </main>
 
-    <!-- GÖKSEL SINAV MODALI -->
+    <!-- MODALLAR -->
     <div class="modal-backdrop" id="tribulation-modal">
         <div class="modal-box" id="tribulation-box" style="border-color: var(--purple); text-align: center;">
             <h2 style="color: var(--purple); margin-bottom: 6px;">⛈️ GÖKSEL YILDIRIM SINAVI</h2>
@@ -290,13 +236,8 @@
             </p>
             <div class="trib-status-box">
                 <div style="font-size: 0.86rem; color: var(--gold-bright); margin-bottom: 5px;" id="trib-wave-text">Dalga: 1 / 3</div>
-                <div class="bar-header">
-                    <span>Sınav Sırasındaki Yaşam Özün</span>
-                    <span id="trib-hp-text">100 / 100</span>
-                </div>
-                <div class="bar-track">
-                    <div class="bar-fill bar-hp" id="trib-hp-bar" style="width: 100%;"></div>
-                </div>
+                <div class="bar-header"><span>Sınav Yaşam Özün</span><span id="trib-hp-text">100 / 100</span></div>
+                <div class="bar-track"><div class="bar-fill bar-hp" id="trib-hp-bar" style="width: 100%;"></div></div>
             </div>
             <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
                 <button type="button" class="btn btn-purple" onclick="tribulationAction('shield')">🛡️ Qi Kalkanı Kur (-%65 Hasar)</button>
@@ -305,32 +246,25 @@
         </div>
     </div>
 
-    <!-- ÇEVRİMDIŞI İNZİVA RAPORU MODALI -->
     <div class="modal-backdrop" id="offline-modal">
         <div class="modal-box" style="border-color: var(--jade); text-align: center;">
             <h2 style="color: var(--jade); margin-bottom: 6px;">🌙 İnziva Dönüşü Raporu</h2>
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;" id="offline-duration-text">
-                Evrenden uzak kaldığın sürede ruhani bedenin kendi kendine Qi topladı:
-            </p>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;" id="offline-duration-text"></p>
             <div class="offline-rewards-box" id="offline-rewards-list"></div>
             <button type="button" class="btn btn-action" style="width: 100%; margin-top: 10px;" onclick="closeOfflineModal()">✨ Kazançları Topla</button>
         </div>
     </div>
 
-    <!-- RASTGELE DAO OLAYI BİLDİRİMİ -->
     <div class="random-event-toast" id="random-event-toast">
         <h4 style="color: var(--purple); margin-bottom: 4px;" id="re-title">🌌 Gizemli Dao Karşılaşması</h4>
         <p style="font-size: 0.78rem; color: var(--text-main); margin-bottom: 8px; line-height: 1.35;" id="re-desc"></p>
         <div style="display: flex; gap: 7px; flex-wrap: wrap;" id="re-actions"></div>
     </div>
 
-    <!-- KAYIT DIŞA/İÇE AKTARMA MODALI -->
     <div class="modal-backdrop" id="save-modal">
         <div class="modal-box">
             <h3 style="color: var(--gold); margin-bottom: 5px;">Ruhani Mühür (Kayıt Kodu)</h3>
-            <p style="font-size: 0.78rem; color: var(--text-muted);">
-                İlerlemeni yedeklemek için kodu kopyala veya başka bir cihazdan aldığın kodu yapıştırıp "İçe Aktar"a bas.
-            </p>
+            <p style="font-size: 0.78rem; color: var(--text-muted);">İlerlemeni yedeklemek için kodu kopyala veya kodu yapıştırıp "İçe Aktar"a bas.</p>
             <textarea id="save-code-area" spellcheck="false"></textarea>
             <div style="display: flex; gap: 8px; justify-content: flex-end;">
                 <button type="button" class="btn btn-small" onclick="copySaveCode()">📋 Kopyala</button>
@@ -340,7 +274,6 @@
         </div>
     </div>
 
-    <!-- MODÜLER JS DOSYALARI -->
     <script src="./data.js"></script>
     <script src="./engine.js"></script>
     <script src="./ui.js"></script>
