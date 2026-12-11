@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#06090f">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Ölümsüzlük Yolu: Göksel Hükümdar Sürümü (V5) — Xianxia Idle</title>
+    <title>Ölümsüzlük Yolu: Kozmik Yaratılış Sürümü (V6) — Xianxia Idle</title>
     <style>
         /* =========================================
            1. TEMEL TEMA & DEĞİŞKENLER (XIANXIA)
@@ -14,7 +14,7 @@
             --bg-void: #06090f;
             --bg-ink: #0d131f;
             --bg-panel: rgba(15, 22, 36, 0.94);
-            --bg-card: rgba(22, 32, 52, 0.84);
+            --bg-card: rgba(22, 32, 52, 0.85);
             --border-gold: rgba(212, 175, 55, 0.36);
             --border-jade: rgba(46, 204, 113, 0.36);
             --gold: #e5c158;
@@ -76,12 +76,12 @@
             color: var(--gold); font-weight: bold; font-size: 15px;
             box-shadow: 0 0 12px rgba(229, 193, 88, 0.35);
         }
-        .brand h1 { font-size: 1.02rem; letter-spacing: 1.1px; color: var(--gold); text-transform: uppercase; font-weight: 700; }
+        .brand h1 { font-size: 1.0rem; letter-spacing: 1.1px; color: var(--gold); text-transform: uppercase; font-weight: 700; }
 
         .resource-bar { display: flex; gap: 6px; flex-wrap: wrap; }
         .res-pill {
             background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 3px 8px; border-radius: 20px; font-size: 0.77rem;
+            padding: 3px 8px; border-radius: 20px; font-size: 0.76rem;
             display: flex; align-items: center; gap: 4px;
         }
         .res-val { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -96,7 +96,7 @@
             gap: 11px;
             padding: 11px;
             flex: 1;
-            max-width: 1740px;
+            max-width: 1750px;
             width: 100%;
             margin: 0 auto;
         }
@@ -134,7 +134,7 @@
         .realm-sub { font-size: 0.83rem; color: var(--jade); font-weight: 600; }
 
         .badges-row { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
-        .mini-badge { font-size: 0.69rem; padding: 2px 7px; border-radius: 10px; background: rgba(179, 136, 255, 0.16); border: 1px solid rgba(179, 136, 255, 0.4); color: var(--purple); }
+        .mini-badge { font-size: 0.68rem; padding: 2px 7px; border-radius: 10px; background: rgba(179, 136, 255, 0.16); border: 1px solid rgba(179, 136, 255, 0.4); color: var(--purple); }
         .ascend-badge { background: rgba(0, 242, 254, 0.15); border-color: rgba(0, 242, 254, 0.45); color: var(--immortal-cyan); }
 
         .karma-box { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 8px; padding: 5px 8px; margin-bottom: 8px; font-size: 0.73rem; }
@@ -158,7 +158,7 @@
         /* Butonlar */
         .btn {
             border: none; border-radius: 8px; padding: 7px 10px; font-weight: 600;
-            cursor: pointer; transition: all 0.14s ease; font-family: inherit; font-size: 0.8rem;
+            cursor: pointer; transition: all 0.14s ease; font-family: inherit; font-size: 0.79rem;
             display: inline-flex; align-items: center; justify-content: center; gap: 5px;
             touch-action: manipulation;
         }
@@ -166,7 +166,7 @@
         .btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
         .btn-meditate {
-            width: 100%; padding: 12px; font-size: 0.95rem;
+            width: 100%; padding: 12px; font-size: 0.94rem;
             background: linear-gradient(135deg, #145a46, #239b76);
             color: #fff; border: 1px solid var(--jade);
             box-shadow: 0 4px 15px rgba(56, 211, 159, 0.25); margin-bottom: 6px;
@@ -174,7 +174,7 @@
         .btn-meditate:hover:not(:disabled) { background: linear-gradient(135deg, #197057, #2ab88c); box-shadow: 0 0 20px rgba(56, 211, 159, 0.45); }
 
         .btn-breakthrough {
-            width: 100%; padding: 10px; font-size: 0.89rem;
+            width: 100%; padding: 10px; font-size: 0.88rem;
             background: linear-gradient(135deg, #8a6614, #cfa334);
             color: #0b0e14; font-weight: 800; border: 1px solid var(--gold-bright); margin-bottom: 6px;
         }
@@ -182,7 +182,7 @@
         @keyframes pulseGold { 0% { box-shadow: 0 0 8px rgba(229, 193, 88, 0.4); } 50% { box-shadow: 0 0 22px rgba(229, 193, 88, 0.9); } 100% { box-shadow: 0 0 8px rgba(229, 193, 88, 0.4); } }
 
         .btn-ascend {
-            width: 100%; padding: 10px; font-size: 0.88rem;
+            width: 100%; padding: 10px; font-size: 0.87rem;
             background: linear-gradient(135deg, #0072ff, #00c6ff);
             color: #040812; font-weight: 800; border: 1px solid #fff; margin-bottom: 6px;
             box-shadow: 0 0 18px rgba(0, 242, 254, 0.45);
@@ -221,8 +221,8 @@
         }
         .tab-btn {
             background: rgba(255, 255, 255, 0.04); color: var(--text-muted);
-            border: 1px solid transparent; padding: 5px 8px; border-radius: 7px;
-            cursor: pointer; font-weight: 600; font-size: 0.75rem; transition: all 0.2s;
+            border: 1px solid transparent; padding: 5px 7px; border-radius: 7px;
+            cursor: pointer; font-weight: 600; font-size: 0.74rem; transition: all 0.2s;
         }
         .tab-btn:hover { color: var(--text-main); background: rgba(255, 255, 255, 0.08); }
         .tab-btn.active { background: rgba(229, 193, 88, 0.16); color: var(--gold-bright); border-color: var(--border-gold); }
@@ -244,9 +244,9 @@
             gap: 10px; transition: border-color 0.2s;
         }
         .card:hover { border-color: rgba(229, 193, 88, 0.35); }
-        .card-info h4 { color: var(--gold); font-size: 0.86rem; margin-bottom: 2px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-        .lvl-tag { font-size: 0.68rem; background: rgba(255, 255, 255, 0.1); padding: 1px 6px; border-radius: 4px; color: var(--jade); }
-        .tier-tag { font-size: 0.68rem; background: rgba(179, 136, 255, 0.18); border: 1px solid rgba(179, 136, 255, 0.4); padding: 1px 6px; border-radius: 4px; color: var(--purple); }
+        .card-info h4 { color: var(--gold); font-size: 0.85rem; margin-bottom: 2px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+        .lvl-tag { font-size: 0.67rem; background: rgba(255, 255, 255, 0.1); padding: 1px 6px; border-radius: 4px; color: var(--jade); }
+        .tier-tag { font-size: 0.67rem; background: rgba(179, 136, 255, 0.18); border: 1px solid rgba(179, 136, 255, 0.4); padding: 1px 6px; border-radius: 4px; color: var(--purple); }
         .card-info p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.32; }
         .card-effect { font-size: 0.74rem; color: var(--qi-blue); margin-top: 2px; }
 
@@ -322,7 +322,7 @@
             <div class="res-pill" title="Canavar Çekirdeği">🔮 Çekirdek: <span class="res-val" style="color: #ff7675;" id="top-cores">0</span></div>
             <div class="res-pill" title="Kadim Parşömen">📜 Parşömen: <span class="res-val" style="color: #ffd180;" id="top-scrolls">0</span></div>
             <div class="res-pill" title="Tarikat Katkı">🏯 Katkı: <span class="res-val" style="color: var(--purple);" id="top-contrib">0</span></div>
-            <div class="res-pill" title="İlahi Kristal (Üst Diyar)">🌠 Kristal: <span class="res-val" style="color: var(--immortal-cyan);" id="top-crystals">0</span></div>
+            <div class="res-pill" title="İlahi Kristal">🌠 Kristal: <span class="res-val" style="color: var(--immortal-cyan);" id="top-crystals">0</span></div>
             <div class="res-pill" title="Dao Kavrayışı">☯️ Dao: <span class="res-val" style="color: var(--gold-bright);" id="top-dao">0</span></div>
         </div>
 
@@ -350,6 +350,7 @@
                 <div class="badges-row">
                     <span class="mini-badge ascend-badge" id="ascend-badge" style="display:none;">🌠 Üst Diyar Sv.1</span>
                     <span class="mini-badge" id="seal-badge" style="display:none;">⚡ Mühür: 0</span>
+                    <span class="mini-badge" id="pagoda-badge" style="display:none; color:var(--jade); border-color:var(--border-jade);">🗼 Kule Kat: 0</span>
                     <span class="mini-badge" id="sect-rank-badge" style="display:none; color:var(--gold); border-color:var(--border-gold);">Dış Öğrenci</span>
                 </div>
             </div>
@@ -440,10 +441,11 @@
             <div class="tabs">
                 <button class="tab-btn active" onclick="switchTab('techniques', this)">📜 Teknikler</button>
                 <button class="tab-btn" onclick="switchTab('meridians', this)">🧬 Meridyen</button>
-                <button class="tab-btn" onclick="switchTab('abode', this)">🏔️ İlahi Alan</button>
+                <button class="tab-btn" onclick="switchTab('abode', this)">🏔️ İlahi Alan & İç Dünya</button>
                 <button class="tab-btn" onclick="switchTab('alchemy', this)">⚗️ Simya & Tılsım</button>
                 <button class="tab-btn" onclick="switchTab('combat', this)">⚔️ Keşif & Boss</button>
-                <button class="tab-btn" onclick="switchTab('artifacts', this)">🏺 Eserler</button>
+                <button class="tab-btn" onclick="switchTab('artifacts', this)">🏺 Eserler & Demirci</button>
+                <button class="tab-btn" onclick="switchTab('cosmos', this)">🚀 Kozmos & Kule</button>
                 <button class="tab-btn" onclick="switchTab('auction', this)">🔨 Müzayede</button>
                 <button class="tab-btn" onclick="switchTab('sect', this)">🏯 Tarikat & Arena</button>
                 <button class="tab-btn" onclick="switchTab('beast', this)">🐉 Yoldaş</button>
@@ -477,7 +479,7 @@
                 <div id="fusion-list" style="display:flex; flex-direction:column; gap:8px;"></div>
             </div>
 
-            <!-- 3. SEKME: İLAHİ ALAN, BAHÇE & FORMASYONLAR -->
+            <!-- 3. SEKME: İLAHİ ALAN, BAHÇE, FORMASYONLAR & İÇ DÜNYA -->
             <div id="tab-abode" class="tab-content"></div>
 
             <!-- 4. SEKME: SİMYA OCAĞI & SAVAŞ TILSIMLARI -->
@@ -504,7 +506,7 @@
                             ⚔️ Keşfe Çık (Otomatik Savaş)
                         </button>
                         <button class="btn btn-purple" id="btn-use-lightning-talisman" onclick="useLightningTalisman()">
-                            ⚡ Yıldırım Tılsımı Kullan (0)
+                            ⚡ Yıldırım Tılsımı (0)
                         </button>
                         <button class="btn btn-crimson" id="btn-soul-devour" onclick="toggleSoulDevour()">
                             😈 Ruh Emme: Kapalı
@@ -512,37 +514,29 @@
                     </div>
                 </div>
 
-                <!-- Kıtasal Dünya Boss'u -->
                 <div class="feature-banner" style="border-color: var(--crimson); background: linear-gradient(135deg, rgba(231,76,60,0.18), rgba(15,22,36,0.9));" id="world-boss-panel"></div>
-
-                <!-- Gizli Diyar (Zindan) -->
                 <div class="feature-banner" style="border-color: var(--purple);" id="dungeon-panel"></div>
             </div>
 
-            <!-- 6. SEKME: RUHANİ ESERLER & EVRİM -->
-            <div id="tab-artifacts" class="tab-content">
-                <div class="buy-mult-bar">
-                    <span>Toplu Arındırma:</span>
-                    <button class="mult-btn active" onclick="setBuyMult(1, this)">x1</button>
-                    <button class="mult-btn" onclick="setBuyMult(10, this)">x10</button>
-                    <button class="mult-btn" onclick="setBuyMult('max', this)">Max</button>
-                </div>
-                <div id="artifacts-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-            </div>
+            <!-- 6. SEKME: RUHANİ ESERLER, İLAHİ DEMİRCİ & RÜNLER -->
+            <div id="tab-artifacts" class="tab-content"></div>
 
-            <!-- 7. SEKME: GÖKSEL MÜZAYEDE EVİ -->
+            <!-- 7. SEKME: YILDIZ DENİZİ KEŞFİ & AYDINLANMA KULESİ -->
+            <div id="tab-cosmos" class="tab-content"></div>
+
+            <!-- 8. SEKME: GÖKSEL MÜZAYEDE EVİ -->
             <div id="tab-auction" class="tab-content"></div>
 
-            <!-- 8. SEKME: TARİKAT, ÖLÜMSÜZLER ARENASI & KENDİ TARİKATIN -->
+            <!-- 9. SEKME: TARİKAT, ÖLÜMSÜZLER ARENASI & KENDİ TARİKATIN -->
             <div id="tab-sect" class="tab-content"></div>
 
-            <!-- 9. SEKME: RUHANİ CANAVAR YOLDAŞ -->
+            <!-- 10. SEKME: RUHANİ CANAVAR YOLDAŞ -->
             <div id="tab-beast" class="tab-content"></div>
 
-            <!-- 10. SEKME: EVRENSEL DAO YASALARI -->
+            <!-- 11. SEKME: EVRENSEL DAO YASALARI -->
             <div id="tab-laws" class="tab-content"></div>
 
-            <!-- 11. SEKME: REENKARNASYON & KALITSAL SOYLAR -->
+            <!-- 12. SEKME: REENKARNASYON & KALITSAL SOYLAR -->
             <div id="tab-rebirth" class="tab-content"></div>
         </section>
 
@@ -698,7 +692,6 @@
             }
         ];
 
-        // İlahi Formasyon Dizilimleri (Cave Abode Arrays)
         const FORMATIONS_DATA = [
             { id: "star_array", name: "🔯 Dokuz Yıldız Qi Toplama Formasyonu", desc: "Mağara çevresindeki yıldız enerjisini emerek pasif Qi akışını katlar.", baseCost: 200, costScale: 1.75, currency: "stones", effectText: (lvl) => `Pasif Qi x${(1 + lvl * 0.35).toFixed(2)}` },
             { id: "sword_array", name: "⚔️ Göksel Kılıç Bariyeri Formasyonu", desc: "Göksel Sınav yıldırımlarını saptırır ve savunmayı güçlendirir.", baseCost: 3, costScale: 1.85, currency: "cores", effectText: (lvl) => `Sınav Direnci +%${Math.min(50, lvl * 6)}, Savunma x${(1 + lvl * 0.25).toFixed(2)}` }
@@ -711,9 +704,8 @@
             { id: "dragon_marrow_pill", name: "Ejderha İliği İksiri", desc: "Atılım şansını +%25 artırır ve mevcut Qi'yi %15 doldurur.", cost: { cores: 3, herbs: 15 }, type: "super_breakthrough" }
         ];
 
-        // Savaş & Sınav Tılsımları (Talismans)
         const TALISMANS_DATA = [
-            { id: "lightning_talisman", name: "⚡ Dokuz Gök Yıldırım Tılsımı", desc: "Savaşta aktif edildiğinde rakibin mevcut canının %45'ini (veya Dünya Boss'una 5x saldırı hasarı) anında vurur.", cost: { stones: 90, cores: 1 } },
+            { id: "lightning_talisman", name: "⚡ Dokuz Gök Yıldırım Tılsımı", desc: "Savaşta aktif edildiğinde rakibin mevcut canının %45'ini anında vurur.", cost: { stones: 90, cores: 1 } },
             { id: "ward_talisman", name: "🛡️ Yıldırım Bariyeri Tılsımı", desc: "Bir sonraki Göksel Sınavda alacağın toplam yıldırım hasarını %50 azaltır.", cost: { stones: 150, herbs: 12 } }
         ];
 
@@ -747,6 +739,25 @@
             { id: "harvest_bag", name: "Evren Depolama Kesesi", desc: "Savaş ganimetlerini arındırarak Ruh Taşı ve Bitki kazancını artırır.", baseCost: 2, costScale: 1.55, currency: "cores", effectText: (lvl, tier) => `Ganimet Kazancı x${(1 + lvl * 0.25 * (1 + tier * 0.5)).toFixed(2)}` }
         ];
 
+        // İlahi Demirci Ocağı & Rünler
+        const DIVINE_FORGE_ITEMS = [
+            { id: "chaos_blade", name: "🔥 Kaos Yaratılış Kılıcı", desc: "İlahi kristallerden dövülmüş efsanevi silah. Saldırı gücünü kalıcı katlar.", baseCost: 5, costScale: 2.2, currency: "crystals", effectText: (lvl) => lvl > 0 ? `Saldırı x${(1 + lvl * 0.65).toFixed(2)}` : "Dövülmedi" },
+            { id: "astral_armor", name: "🛡️ Yıldız Özü Zırhı", desc: "Yıldız çekirdeğinden dövülen zırh. Savunma ve maksimum canı katlar.", baseCost: 5, costScale: 2.2, currency: "crystals", effectText: (lvl) => lvl > 0 ? `Can & Savunma x${(1 + lvl * 0.65).toFixed(2)}` : "Dövülmedi" }
+        ];
+
+        const RUNES_DATA = [
+            { id: "rune_vampire", name: "🩸 Vampirik Kan Rünü", desc: "Savaşta her saldırıda verdiğin hasarın %8'i kadar Yaşam Özü yeniler.", cost: 4, currency: "cores", bonusText: "Saldırı Başına +%8 Can Çalma" },
+            { id: "rune_thunder", name: "⚡ Gök Gürültüsü Rünü", desc: "Kritik vuruş hasarına kalıcı +%60 çarpan işler.", cost: 6, currency: "cores", bonusText: "+%60 Kritik Hasar" },
+            { id: "rune_wisdom", name: "💠 Kadim Bilgelik Rünü", desc: "Savaşta yaptığın her vuruşta meditasyon gücün kadar anlık Qi kazandırır.", cost: 3, currency: "crystals", bonusText: "Vuruş Başına +1x Meditasyon Qi" }
+        ];
+
+        // Yıldız Denizi Gezegenleri (Astral Sea Conquest)
+        const PLANETS_DATA = [
+            { id: "planet_flame", name: "🔥 Kızıl Güneş Gezegeni", desc: "Ateş özüyle dolu yıldız. Fethedildiğinde saniyede +1 İlahi Kristal ve pasif Qi sağlar.", reqPower: 50000, crystalRate: 0.25, qiMult: 1.4 },
+            { id: "planet_sword", name: "⚔️ Kadim Kılıç Yıldızı", desc: "Milyonlarca kırık kılıcın gömülü olduğu gezegen. Saldırıyı x2 ve kristal akışını artırır.", reqPower: 450000, crystalRate: 0.75, atkMult: 2.0 },
+            { id: "planet_chaos", name: "🌌 Kaos Bulutsusu Merkezi", desc: "Evrenin doğduğu enerji fırtınası. Tüm Qi ve kristal üretimini katlar.", reqPower: 4000000, crystalRate: 2.0, qiMult: 2.5 }
+        ];
+
         const AUCTION_RELICS = [
             { id: "relic_blood", name: "🩸 Kadim Ejderha Kan Özü", desc: "Tüm yaşamlarında kalıcı olarak saldırı ve can değerlerini +%40 artırır.", baseBid: 350, effectText: "+%40 Kalıcı Saldırı & Can" },
             { id: "relic_hourglass", name: "⏳ Zaman Akışı Tılsımı", desc: "Ruhani bahçe hasadını ve zindan bekleme sürelerini kalıcı olarak %25 hızlandırır.", baseBid: 600, effectText: "-%25 Bekleme Süreleri" },
@@ -777,7 +788,6 @@
             { id: "dao_auto_bt", name: "Kendiliğinden Akan Dao İradesi", desc: "Alt aşama atılımlarını (9. Zirve hariç) Qi dolduğunda otomatik gerçekleştiren kilidi açar.", baseCost: 3, costScale: 999, maxLevel: 1, effectText: (lvl) => lvl > 0 ? "Açık" : "Kilitli" }
         ];
 
-        // Kalıtsal Soylar (Bloodlines & Dao Physique — Reenkarnasyon sonrası kalıcı)
         const BLOODLINES_DATA = [
             { id: "chaos_dragon", name: "🐉 Kadim Kaos Ejderhası Soyu", desc: "Savaşta her 4 saldırıda bir gökten Ejderha Nefesi indirerek %300 ekstra hasar vurur ve saldırıyı artırır.", baseCost: 3, costScale: 2.3, effectText: (lvl) => lvl > 0 ? `Aktif (Saflık Sv.${lvl}): Saldırı x${(1 + lvl * 0.3).toFixed(1)}` : "Uykuda" },
             { id: "spacetime_physique", name: "⏳ Doğuştan Gelen Zaman-Uzay Bedeni", desc: "Zaman ve uzay yasalarıyla doğuştan uyumlu beden. Tüm Qi ve ganimet kazançlarını kalıcı katlar.", baseCost: 4, costScale: 2.5, effectText: (lvl) => lvl > 0 ? `Aktif (Saflık Sv.${lvl}): Qi & Ganimet x${(1 + lvl * 0.35).toFixed(2)}` : "Uykuda" }
@@ -816,7 +826,7 @@
         const DEFAULT_STATE = {
             qi: 0, stones: 0, herbs: 0, cores: 0, scrolls: 0, contrib: 0, crystals: 0, daoPoints: 0,
             rebirthCount: 0,
-            ascensionLevel: 0, // Üst İlahi Diyara Yükseliş seviyesi
+            ascensionLevel: 0,
             realmIndex: 0,
             subStageIndex: 0,
             heavenlySeals: 0,
@@ -831,6 +841,11 @@
             wardActive: false,
             artifacts: { spirit_sword: 0, jade_pendant: 0, harvest_bag: 0 },
             artifactTiers: { spirit_sword: 0, jade_pendant: 0, harvest_bag: 0 },
+            divineForge: { chaos_blade: 0, astral_armor: 0 },
+            runes: {},
+            planets: {},
+            pagodaFloor: 0,
+            innerWorld: { created: false, timeDilation: 1 },
             relics: {},
             laws: { law_sword: 0, law_time: 0, law_space: 0, law_life: 0 },
             abode: { veinLevel: 0, gardenPlots: 1, gardenTimer: 45, gardenReady: false },
@@ -863,7 +878,7 @@
            ===================================================================== */
         function formatNum(num) {
             if (num < 1000) return Math.floor(num * 10) / 10;
-            const suffixes = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
+            const suffixes = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd"];
             const tier = Math.floor(Math.log10(num) / 3);
             if (tier >= suffixes.length) return num.toExponential(2);
             const scale = Math.pow(10, tier * 3);
@@ -896,6 +911,19 @@
             return Math.max(0.25, relicFactor * (1 - timeLawReduction));
         }
 
+        function getPlanetQiMult() {
+            let mult = 1.0;
+            if (state.planets.planet_flame) mult *= 1.4;
+            if (state.planets.planet_chaos) mult *= 2.5;
+            return mult;
+        }
+
+        function getPlanetCrystalRate() {
+            let rate = 0;
+            PLANETS_DATA.forEach(p => { if (state.planets[p.id]) rate += p.crystalRate; });
+            return rate;
+        }
+
         function getGlobalQiMultiplier() {
             const meridianTechMult = 1 + (state.techniques.meridian || 0) * 0.25;
             const daoMult = 1 + (state.daoUpgrades.dao_qi_root || 0) * 0.5;
@@ -904,6 +932,7 @@
             const realmBonus = 1 + state.realmIndex * 0.5;
             const sealMult = 1 + (state.heavenlySeals || 0) * 0.15;
             const ascendMult = Math.pow(3.5, state.ascensionLevel || 0);
+            const pagodaMult = 1 + (state.pagodaFloor || 0) * 0.05;
 
             const dantianMult = state.meridians.dantian ? 1.25 : 1.0;
             const niwanMult = state.meridians.niwan ? 1.40 : 1.0;
@@ -912,7 +941,7 @@
             const veinMult = 1 + (state.abode.veinLevel || 0) * 0.30;
             const bloodlineMult = 1 + (state.bloodlines.spacetime_physique || 0) * 0.35;
 
-            return meridianTechMult * daoMult * potionMult * realmBonus * sealMult * ascendMult * dantianMult * niwanMult * dualMult * relicMult * veinMult * bloodlineMult;
+            return meridianTechMult * daoMult * potionMult * realmBonus * sealMult * ascendMult * pagodaMult * getPlanetQiMult() * dantianMult * niwanMult * dualMult * relicMult * veinMult * bloodlineMult;
         }
 
         function getQiPerSecond() {
@@ -922,7 +951,8 @@
             const tanzhongMult = state.meridians.tanzhong ? 1.30 : 1.0;
             const fusionMult = state.fusions.stellar_breathing ? 2.5 : 1.0;
             const starArrayMult = 1 + (state.formations.star_array || 0) * 0.35;
-            return base * voidMult * sectMult * tanzhongMult * fusionMult * starArrayMult * getGlobalQiMultiplier();
+            const innerWorldMult = state.innerWorld.created ? (state.innerWorld.timeDilation || 1) : 1;
+            return base * voidMult * sectMult * tanzhongMult * fusionMult * starArrayMult * innerWorldMult * getGlobalQiMultiplier();
         }
 
         function getClickQi() {
@@ -942,6 +972,11 @@
             const swordLawMult = 1 + (state.laws.law_sword || 0) * 0.35;
             const dragonBloodMult = 1 + (state.bloodlines.chaos_dragon || 0) * 0.30;
             const arenaMult = 1 + (state.arenaRank || 0) * 0.20;
+            const pagodaMult = 1 + (state.pagodaFloor || 0) * 0.05;
+
+            const chaosBladeMult = 1 + (state.divineForge.chaos_blade || 0) * 0.65;
+            const astralArmorMult = 1 + (state.divineForge.astral_armor || 0) * 0.65;
+            const swordPlanetMult = state.planets.planet_sword ? 2.0 : 1.0;
 
             const laogongMult = state.meridians.laogong ? 1.20 : 1.0;
             const mingmenMult = state.meridians.mingmen ? 1.30 : 1.0;
@@ -952,11 +987,11 @@
             const swordTierMult = Math.pow(1.6, state.artifactTiers.spirit_sword || 0);
             const pendantTierMult = Math.pow(1.6, state.artifactTiers.jade_pendant || 0);
 
-            const maxHp = Math.floor((100 * realmMult + (state.techniques.body_tempering || 0) * 40) * ascendMult * daoCombatMult * sealMult * mingmenMult * niwanMult * relicBloodMult);
-            const atk = Math.floor((10 * realmMult + (state.artifacts.spirit_sword || 0) * 8 * swordTierMult) * ascendMult * daoCombatMult * sealMult * sectAtkMult * laogongMult * niwanMult * relicBloodMult * swordLawMult * dragonBloodMult * arenaMult);
-            const def = Math.floor((5 * realmMult + (state.techniques.body_tempering || 0) * 4 + (state.artifacts.jade_pendant || 0) * 5 * pendantTierMult) * ascendMult * daoCombatMult * sealMult * vajraDefMult * swordArrayDefMult * niwanMult);
+            const maxHp = Math.floor((100 * realmMult + (state.techniques.body_tempering || 0) * 40) * ascendMult * daoCombatMult * sealMult * pagodaMult * astralArmorMult * mingmenMult * niwanMult * relicBloodMult);
+            const atk = Math.floor((10 * realmMult + (state.artifacts.spirit_sword || 0) * 8 * swordTierMult) * ascendMult * daoCombatMult * sealMult * pagodaMult * chaosBladeMult * swordPlanetMult * sectAtkMult * laogongMult * niwanMult * relicBloodMult * swordLawMult * dragonBloodMult * arenaMult);
+            const def = Math.floor((5 * realmMult + (state.techniques.body_tempering || 0) * 4 + (state.artifacts.jade_pendant || 0) * 5 * pendantTierMult) * ascendMult * daoCombatMult * sealMult * pagodaMult * astralArmorMult * vajraDefMult * swordArrayDefMult * niwanMult);
             const critChance = 5 + (state.meridians.yintang ? 12 : 0) + (state.sectRankIndex * 2);
-            const critDmg = 1.8 + (state.laws.law_sword || 0) * 0.25;
+            const critDmg = 1.8 + (state.laws.law_sword || 0) * 0.25 + (state.runes.rune_thunder ? 0.60 : 0);
             const lifeLawRegen = 1 + (state.laws.law_life || 0) * 0.5;
             const hpRegen = ((maxHp * 0.02) + (state.artifacts.jade_pendant || 0) * 1.5 * Math.pow(1.5, state.artifactTiers.jade_pendant || 0)) * lifeLawRegen;
 
@@ -1126,8 +1161,93 @@
         }
 
         /* =====================================================================
-           6. İLAHİ ALAN, FORMASYONLAR, TILSIMLAR, MÜZAYEDE, DAO YASALARI & ARENA
+           6. İLAHİ ALAN, İÇ DÜNYA, DEMİRCİ, RÜNLER, YILDIZ DENİZİ & KULE
            ===================================================================== */
+        function createInnerWorld() {
+            if (state.innerWorld.created || state.stones < 500 || state.cores < 5) return;
+            state.stones -= 500; state.cores -= 5;
+            state.innerWorld.created = true;
+            state.innerWorld.timeDilation = 2;
+            SoundFX.breakthrough();
+            addLog(`🪐 <strong>İÇ DÜNYA YARATILDI!</strong> Dantian merkezinde zaman akışı artık 2x hızda akıyor!`, "log-ascend");
+            renderAbode(); updateUI();
+        }
+
+        function upgradeTimeDilation() {
+            if (!state.innerWorld.created || state.innerWorld.timeDilation >= 6) return;
+            const cost = state.innerWorld.timeDilation * 3;
+            if ((state.crystals || 0) >= cost) {
+                state.crystals -= cost;
+                state.innerWorld.timeDilation++;
+                SoundFX.breakthrough();
+                addLog(`⏳ İç Dünyanın zaman hızlandırması <strong>${state.innerWorld.timeDilation}x</strong> seviyesine çıkarıldı!`, "log-ascend");
+                renderAbode(); updateUI();
+            }
+        }
+
+        function forgeDivineItem(id) {
+            const item = DIVINE_FORGE_ITEMS.find(x => x.id === id);
+            const lvl = state.divineForge[id] || 0;
+            const cost = Math.floor(item.baseCost * Math.pow(item.costScale, lvl));
+            if ((state[item.currency] || 0) >= cost) {
+                state[item.currency] -= cost;
+                state.divineForge[id] = lvl + 1;
+                SoundFX.breakthrough();
+                addLog(`🔨 İLAHİ DEMİRCİ OCAĞI: <strong>${item.name} Sv.${lvl + 1}</strong> dövüldü!`, "log-ascend");
+                renderArtifacts(); updateUI();
+            }
+        }
+
+        function carveRune(id) {
+            if (state.runes[id]) return;
+            const r = RUNES_DATA.find(x => x.id === id);
+            if ((state[r.currency] || 0) >= r.cost) {
+                state[r.currency] -= r.cost;
+                state.runes[id] = true;
+                SoundFX.upgrade();
+                addLog(`💠 Eserlerine <strong>${r.name}</strong> işlendi! (${r.bonusText})`, "log-break");
+                renderArtifacts(); updateUI();
+            }
+        }
+
+        function conquerPlanet(id) {
+            if (state.planets[id]) return;
+            const p = PLANETS_DATA.find(x => x.id === id);
+            const pStats = getPlayerStats();
+            if (pStats.atk + pStats.def >= p.reqPower) {
+                state.planets[id] = true;
+                SoundFX.breakthrough();
+                addLog(`🚀 <strong>${p.name} FETHEDİLDİ!</strong> Gezegen özü tarikatına bağlandı (+${p.crystalRate} Kristal/sn)!`, "log-ascend");
+                renderCosmos(); updateUI();
+            } else {
+                state.hp = Math.max(1, state.hp * 0.4);
+                SoundFX.deviation();
+                addLog(`💥 Yıldız gemin gezegen savunmasını aşamadı! (Gereken Güç: ~${formatNum(p.reqPower)})`, "log-danger");
+            }
+        }
+
+        function climbPagoda() {
+            if (state.pagodaFloor >= 100) return;
+            const nextFloor = (state.pagodaFloor || 0) + 1;
+            const reqPower = Math.floor(60 * Math.pow(1.24, nextFloor));
+            const pStats = getPlayerStats();
+            if (pStats.atk + pStats.def >= reqPower) {
+                state.pagodaFloor = nextFloor;
+                if (nextFloor % 5 === 0) {
+                    state.scrolls += 1;
+                    addLog(`🗼🏆 <strong>Aydınlanma Kulesi Kat ${nextFloor}!</strong> (+1 Kadim Parşömen, +%${nextFloor * 5} Kalıcı Güç)`, "log-break");
+                } else {
+                    addLog(`🗼 <strong>Aydınlanma Kulesi Kat ${nextFloor}</strong> aşıldı! (+%${nextFloor * 5} Kalıcı Güç)`, "log-qi");
+                }
+                SoundFX.upgrade();
+                renderCosmos(); updateUI();
+            } else {
+                state.hp = Math.max(1, state.hp * 0.5);
+                SoundFX.deviation();
+                addLog(`💥 Kat ${nextFloor} muhafızı seni geri püskürttü! (Gereken Güç: ~${formatNum(reqPower)})`, "log-danger");
+            }
+        }
+
         function upgradeSpiritVein() {
             const cost = Math.floor(80 * Math.pow(1.65, state.abode.veinLevel || 0));
             if (state.stones >= cost) {
@@ -1142,10 +1262,8 @@
             const lvl = state.formations[id] || 0;
             const cost = Math.floor(f.baseCost * Math.pow(f.costScale, lvl));
             if ((state[f.currency] || 0) >= cost) {
-                state[f.currency] -= cost;
-                state.formations[id] = lvl + 1;
-                SoundFX.upgrade();
-                addLog(`🔯 <strong>${f.name}</strong> Sv.${lvl + 1} seviyesine güçlendirildi!`, "log-qi");
+                state[f.currency] -= cost; state.formations[id] = lvl + 1;
+                SoundFX.upgrade(); addLog(`🔯 <strong>${f.name}</strong> Sv.${lvl + 1} seviyesine güçlendirildi!`, "log-qi");
                 renderAbode(); updateUI();
             }
         }
@@ -1170,23 +1288,19 @@
             renderAbode(); updateUI();
         }
 
-        // Tılsım Üretimi ve Kullanımı
         function craftTalisman(id) {
             const t = TALISMANS_DATA.find(x => x.id === id);
             for (const [res, amt] of Object.entries(t.cost)) { if ((state[res] || 0) < amt) return; }
             for (const [res, amt] of Object.entries(t.cost)) { state[res] -= amt; }
             state.talismans[id] = (state.talismans[id] || 0) + 1;
-            SoundFX.upgrade();
-            addLog(`📜 <strong>${t.name}</strong> çizildi! (Stok: ${state.talismans[id]})`, "log-alchemy");
+            SoundFX.upgrade(); addLog(`📜 <strong>${t.name}</strong> çizildi! (Stok: ${state.talismans[id]})`, "log-alchemy");
             renderAlchemy(); updateUI();
         }
 
         function activateWardTalisman() {
             if ((state.talismans.ward_talisman || 0) <= 0 || state.wardActive) return;
-            state.talismans.ward_talisman--;
-            state.wardActive = true;
-            SoundFX.upgrade();
-            addLog(`🛡️ <strong>Yıldırım Bariyeri Tılsımı</strong> aktif edildi! Sonraki Göksel Sınav hasarı yarıya inecek.`, "log-event");
+            state.talismans.ward_talisman--; state.wardActive = true;
+            SoundFX.upgrade(); addLog(`🛡️ <strong>Yıldırım Bariyeri Tılsımı</strong> aktif edildi!`, "log-event");
             renderAlchemy(); updateUI();
         }
 
@@ -1197,13 +1311,10 @@
             const dmg = Math.max(100, Math.floor(state.combat.enemyMaxHp * 0.45));
             state.combat.enemyHp -= dmg;
             addLog(`⚡ <strong>Dokuz Gök Yıldırım Tılsımı</strong> patladı! Rakibe <strong>${formatNum(dmg)}</strong> yıldırım hasarı vuruldu!`, "log-combat");
-            if (state.combat.enemyHp <= 0) {
-                state.combat.enemyHp = 1; // Bir sonraki tick'te ganimeti toplasın
-            }
+            if (state.combat.enemyHp <= 0) state.combat.enemyHp = 1;
             updateUI();
         }
 
-        // Dünya Boss'u Saldırısı
         function attackWorldBoss() {
             if (state.worldBoss.cooldown > 0) return;
             const pStats = getPlayerStats();
@@ -1214,35 +1325,25 @@
             SoundFX.thunder();
 
             if (wb.hp <= 0) {
-                const rewardScrolls = wb.level;
-                const rewardCores = wb.level * 3;
-                const rewardCrystals = wb.level * 2;
-                state.scrolls += rewardScrolls;
-                state.cores += rewardCores;
-                state.crystals = (state.crystals || 0) + rewardCrystals;
-                wb.level++;
-                wb.maxHp = Math.floor(15000 * Math.pow(3.2, wb.level - 1));
-                wb.hp = wb.maxHp;
-                addLog(`👹🏆 <strong>KAOS İBLİS KRALI (Sv.${wb.level - 1}) YENİLDİ!</strong> (+${rewardScrolls} Parşömen, +${rewardCores} Çekirdek, +${rewardCrystals} İlahi Kristal)`, "log-ascend");
+                const rewardScrolls = wb.level, rewardCores = wb.level * 3, rewardCrystals = wb.level * 2;
+                state.scrolls += rewardScrolls; state.cores += rewardCores; state.crystals = (state.crystals || 0) + rewardCrystals;
+                wb.level++; wb.maxHp = Math.floor(15000 * Math.pow(3.2, wb.level - 1)); wb.hp = wb.maxHp;
+                addLog(`👹🏆 <strong>KAOS İBLİS KRALI (Sv.${wb.level - 1}) YENİLDİ!</strong> (+${rewardScrolls} Parşömen, +${rewardCores} Çekirdek, +${rewardCrystals} Kristal)`, "log-ascend");
             } else {
                 addLog(`👹 Dünya Boss'una <strong>${formatNum(dmg)}</strong> hasar vurdun! (Kalan Can: ${formatNum(wb.hp)})`, "log-combat");
             }
             renderWorldBoss(); updateUI();
         }
 
-        // Ölümsüzler Arenası Düellosu
         function challengeArena() {
             if (state.arenaRank >= ARENA_TITLES.length) return;
             const pStats = getPlayerStats();
             const reqPower = 2500 * Math.pow(6, state.arenaRank);
             if (pStats.atk + pStats.def >= reqPower) {
-                state.arenaRank++;
-                state.crystals = (state.crystals || 0) + state.arenaRank * 3;
-                SoundFX.breakthrough();
-                addLog(`🏆 <strong>ÖLÜMSÜZLER ARENASI ZAFERİ!</strong> Yeni Kıta Unvanın: <strong>${ARENA_TITLES[state.arenaRank - 1]}</strong> (+${state.arenaRank * 3} İlahi Kristal)`, "log-ascend");
+                state.arenaRank++; state.crystals = (state.crystals || 0) + state.arenaRank * 3;
+                SoundFX.breakthrough(); addLog(`🏆 <strong>ÖLÜMSÜZLER ARENASI ZAFERİ!</strong> Yeni Unvan: <strong>${ARENA_TITLES[state.arenaRank - 1]}</strong> (+${state.arenaRank * 3} Kristal)`, "log-ascend");
             } else {
-                state.hp = Math.max(1, state.hp * 0.4);
-                SoundFX.deviation();
+                state.hp = Math.max(1, state.hp * 0.4); SoundFX.deviation();
                 addLog(`💥 Arenada rakip patriğe yenildin! (Gereken Güç: ~${formatNum(reqPower)})`, "log-danger");
             }
             renderSect(); updateUI();
@@ -1290,7 +1391,7 @@
             const cost = state.ownSect.disciples * 250;
             if (!state.ownSect.founded || state.stones < cost) return;
             state.stones -= cost; state.ownSect.disciples++;
-            SoundFX.upgrade(); addLog(`👥 Tarikatına yetenekli bir yeni öğrenci kabul ettin (Toplam: ${state.ownSect.disciples}).`, "log-qi");
+            SoundFX.upgrade(); addLog(`👥 Tarikatına yeni öğrenci kabul ettin (Toplam: ${state.ownSect.disciples}).`, "log-qi");
             renderSect(); updateUI();
         }
         function sendDisciplesExpedition(type) {
@@ -1480,7 +1581,6 @@
             const isCrit = Math.random() * 100 < pStats.critChance;
             const critMult = isCrit ? pStats.critDmg : 1.0;
 
-            // Kaos Ejderhası Soyu Pasifi (Her 4 saldırıda bir Ejderha Nefesi)
             let dragonBreathDmg = 0;
             let extraMsg = isCrit ? " [KRİTİK]" : "";
             if ((state.bloodlines.chaos_dragon || 0) > 0 && c.strikeCount % 4 === 0) {
@@ -1488,7 +1588,16 @@
                 extraMsg += " [🐉 EJDERHA NEFESİ]";
             }
 
-            c.enemyHp -= Math.max(1, Math.floor(((pStats.atk + beastDmg) * critMult) + dragonBreathDmg - c.enemyDef));
+            const totalDealt = Math.max(1, Math.floor(((pStats.atk + beastDmg) * critMult) + dragonBreathDmg - c.enemyDef));
+            c.enemyHp -= totalDealt;
+
+            // Vampirik Kan Rünü & Bilgelik Rünü etkileri
+            if (state.runes.rune_vampire) {
+                state.hp = Math.min(pStats.maxHp, state.hp + totalDealt * 0.08);
+            }
+            if (state.runes.rune_wisdom) {
+                state.qi += getClickQi();
+            }
 
             if (c.enemyHp <= 0) {
                 const bagTierMult = 1 + (state.artifactTiers.harvest_bag || 0) * 0.5;
@@ -1576,6 +1685,8 @@
             const savedAscend = state.ascensionLevel;
             const savedCrystals = state.crystals;
             const savedRelics = { ...state.relics };
+            const savedPlanets = { ...state.planets };
+            const savedPagoda = state.pagodaFloor;
             const savedAutoBt = state.autoBreakthrough;
 
             state = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1583,6 +1694,7 @@
             state.bloodlines = savedBloodlines; state.rebirthCount = savedRebirthCount;
             state.heavenlySeals = savedSeals; state.ascensionLevel = savedAscend;
             state.crystals = savedCrystals; state.relics = savedRelics;
+            state.planets = savedPlanets; state.pagodaFloor = savedPagoda;
             state.autoBreakthrough = savedAutoBt;
 
             SoundFX.breakthrough();
@@ -1675,12 +1787,29 @@
             const ready = state.abode.gardenReady;
             const timer = Math.ceil(state.abode.gardenTimer || 0);
             const expectedYield = plots * 4 + (state.laws.law_life || 0) * 2;
+            const iwCreated = state.innerWorld.created;
+            const dil = state.innerWorld.timeDilation || 1;
+            const dilCost = dil * 3;
 
             document.getElementById("tab-abode").innerHTML = `
                 <div class="feature-banner">
-                    <h3 style="color: var(--gold-bright);">🏔️ Ölümsüz Mağara Malikânesi & İlahi Formasyonlar</h3>
-                    <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">Ruhani damarlarını besle, bitki yetiştir ve mağaranı koruyan kadim formasyonlar kur.</p>
+                    <h3 style="color: var(--gold-bright);">🏔️ Ölümsüz Mağara Malikânesi & İç Dünya</h3>
+                    <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">Ruhani damarlarını besle, bitki yetiştir ve Dantian içinde zamanı hızlandıran İç Dünya yarat.</p>
                 </div>
+
+                <!-- İç Dünya Yaratımı -->
+                <div class="card" style="border-color: var(--immortal-cyan);">
+                    <div class="card-info">
+                        <h4>🪐 Dantian İç Dünyası ${iwCreated ? `<span class="lvl-tag">Zaman Akışı: ${dil}x</span>` : ""}</h4>
+                        <p>${iwCreated ? "İç dünyandaki zaman hızlandırma alanı pasif Qi üretimini, bahçe büyümesini ve seferleri hızlandırır." : "Dantian merkezinde kendi evrenini yaratarak zaman akışını 2x hızlandır (500 Taş + 5 Çekirdek)."}</p>
+                    </div>
+                    ${!iwCreated ? `
+                        <button class="btn btn-cyan" ${(state.stones >= 500 && state.cores >= 5) ? "" : "disabled"} onclick="createInnerWorld()">🪐 İç Dünya Yarat</button>
+                    ` : (dil < 6 ? `
+                        <button class="btn btn-cyan" ${(state.crystals || 0) >= dilCost ? "" : "disabled"} onclick="upgradeTimeDilation()">⏳ Zamanı Hızlandır (${dil + 1}x)<br>(${dilCost} Kristal)</button>
+                    ` : `<span class="lvl-tag">MAKSİMUM (6x)</span>`)}
+                </div>
+
                 <div class="card">
                     <div class="card-info">
                         <h4>💎 Yeraltı Ruhani Damarı <span class="lvl-tag">Sv. ${vLvl}</span></h4>
@@ -1689,6 +1818,7 @@
                     </div>
                     <button class="btn btn-action" ${state.stones >= vCost ? "" : "disabled"} onclick="upgradeSpiritVein()">Geliştir (${formatNum(vCost)} Taş)</button>
                 </div>
+
                 <div class="card">
                     <div class="card-info">
                         <h4>🌿 Ruhani Bitki Bahçesi (${plots} / 6 Tarla)</h4>
@@ -1700,6 +1830,7 @@
                         ${plots < 6 ? `<button class="btn btn-small" ${state.stones >= pCost ? "" : "disabled"} onclick="unlockGardenPlot()">+1 Tarla Aç (${formatNum(pCost)} Taş)</button>` : ""}
                     </div>
                 </div>
+
                 ${FORMATIONS_DATA.map(f => {
                     const lvl = state.formations[f.id] || 0;
                     const cost = Math.floor(f.baseCost * Math.pow(f.costScale, lvl));
@@ -1782,7 +1913,7 @@
         }
 
         function renderArtifacts() {
-            document.getElementById("artifacts-list").innerHTML = ARTIFACTS_DATA.map(a => {
+            const baseArtifactsHtml = ARTIFACTS_DATA.map(a => {
                 const lvl = state.artifacts[a.id] || 0;
                 const tier = state.artifactTiers[a.id] || 0;
                 const bulk = calcBulkPurchase(a.baseCost, a.costScale, lvl, state[a.currency], currentBuyMult);
@@ -1798,6 +1929,71 @@
                         </div>
                     </div>`;
             }).join("");
+
+            const forgeHtml = DIVINE_FORGE_ITEMS.map(item => {
+                const lvl = state.divineForge[item.id] || 0;
+                const cost = Math.floor(item.baseCost * Math.pow(item.costScale, lvl));
+                return `
+                    <div class="card" style="border-color: var(--immortal-cyan);">
+                        <div class="card-info"><h4>${item.name} <span class="lvl-tag">Sv. ${lvl}</span></h4><p>${item.desc}</p><div class="card-effect" style="color:var(--immortal-cyan);">${item.effectText(lvl)}</div></div>
+                        <button class="btn btn-cyan" ${(state[item.currency] || 0) >= cost ? "" : "disabled"} onclick="forgeDivineItem('${item.id}')">🔨 Döv (${cost} Kristal)</button>
+                    </div>`;
+            }).join("");
+
+            const runesHtml = RUNES_DATA.map(r => {
+                const carved = !!state.runes[r.id];
+                return `
+                    <div class="card">
+                        <div class="card-info"><h4>${r.name} ${carved ? '<span class="lvl-tag">İŞLENDİ</span>' : ''}</h4><p>${r.desc}</p><div class="card-effect">${r.bonusText}</div></div>
+                        <button class="btn btn-purple" ${(!carved && (state[r.currency] || 0) >= r.cost) ? "" : "disabled"} onclick="carveRune('${r.id}')">${carved ? "Aktif" : `İşle (${r.cost} ${getCurrencyLabel(r.currency)})`}</button>
+                    </div>`;
+            }).join("");
+
+            document.getElementById("tab-artifacts").innerHTML = `
+                <div class="buy-mult-bar">
+                    <span>Toplu Arındırma:</span>
+                    <button class="mult-btn ${currentBuyMult === 1 ? 'active' : ''}" onclick="setBuyMult(1, this)">x1</button>
+                    <button class="mult-btn ${currentBuyMult === 10 ? 'active' : ''}" onclick="setBuyMult(10, this)">x10</button>
+                    <button class="mult-btn ${currentBuyMult === 'max' ? 'active' : ''}" onclick="setBuyMult('max', this)">Max</button>
+                </div>
+                ${baseArtifactsHtml}
+                <div class="feature-banner" style="padding:7px; margin-top:4px; border-color:var(--immortal-cyan);"><h4 style="color:var(--immortal-cyan);">🔨 İlahi Demirci Ocağı & Eser Rünleri</h4></div>
+                ${forgeHtml}
+                ${runesHtml}
+            `;
+        }
+
+        function renderCosmos() {
+            const nextFloor = (state.pagodaFloor || 0) + 1;
+            const reqPagodaPower = Math.floor(60 * Math.pow(1.24, nextFloor));
+
+            document.getElementById("tab-cosmos").innerHTML = `
+                <div class="feature-banner" style="border-color: var(--gold);">
+                    <h3 style="color: var(--gold-bright);">🗼 Dao Aydınlanma Kulesi (Kat: ${state.pagodaFloor || 0} / 100)</h3>
+                    <p style="font-size: 0.76rem; color: var(--text-muted); margin: 4px 0;">Aşılan her kat tüm Qi ve savaş istatistiklerini <strong>+%5</strong> artırır (Mevcut Bonus: <strong>+%${(state.pagodaFloor || 0) * 5}</strong>). Her 5 katta bir +1 Kadim Parşömen kazanırsın!</p>
+                    ${state.pagodaFloor < 100 ? `
+                        <button class="btn btn-gold" onclick="climbPagoda()">⚔️ Kat ${nextFloor} Muhafızına Meydan Oku (Önerilen Güç: ~${formatNum(reqPagodaPower)})</button>
+                    ` : `<span class="lvl-tag">100. KAT TAMAMLANDI!</span>`}
+                </div>
+
+                <div class="feature-banner" style="border-color: var(--immortal-cyan); margin-top: 4px;">
+                    <h3 style="color: var(--immortal-cyan);">🚀 Yıldız Denizi Keşfi & Gezegen Fethi</h3>
+                    <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">Kozmik geminle yıldızları fethedip kalıcı saniyelik <strong>İlahi Kristal</strong> üretimi kur (Mevcut: +${getPlanetCrystalRate().toFixed(2)} Kristal/sn).</p>
+                </div>
+
+                ${PLANETS_DATA.map(p => {
+                    const conquered = !!state.planets[p.id];
+                    return `
+                        <div class="card" style="border-color: ${conquered ? 'var(--jade)' : 'rgba(255,255,255,0.08)'};">
+                            <div class="card-info">
+                                <h4>${p.name} ${conquered ? '<span class="lvl-tag">FETHEDİLDİ</span>' : ''}</h4>
+                                <p>${p.desc}</p>
+                                <div class="card-effect" style="color:var(--immortal-cyan);">Gereken Savaş Gücü: ~${formatNum(p.reqPower)} | +${p.crystalRate} Kristal/sn</div>
+                            </div>
+                            <button class="btn btn-cyan" ${conquered ? "disabled" : ""} onclick="conquerPlanet('${p.id}')">${conquered ? "Bağlı" : "🚀 Sefer Düzenle"}</button>
+                        </div>`;
+                }).join("")}
+            `;
         }
 
         function renderAuction() {
@@ -1847,7 +2043,6 @@
                         <p style="font-size:0.76rem; color:var(--jade); margin-top:2px;">Aktif Bonus: ${s.effectText} | Arena Saldırı Bonusu: +%${state.arenaRank * 20}</p>
                     </div>
 
-                    <!-- Rakip Düellosu -->
                     <div class="card">
                         <div class="card-info">
                             <h4>⚔️ Rakip Düellosu: Genç Efendi Lin Feng</h4>
@@ -1856,7 +2051,6 @@
                         ${nextRank ? `<button class="btn btn-crimson" onclick="challengeRival()">Meydan Oku</button>` : `<span class="lvl-tag">ZİRVE</span>`}
                     </div>
 
-                    <!-- Kendi Tarikatını Kurma -->
                     <div class="card" style="border-color: var(--gold);">
                         <div class="card-info">
                             <h4>👑 Kendi Ölümsüz Tarikatını Kur ${state.ownSect.founded ? `<span class="lvl-tag">${state.ownSect.disciples} Öğrenci</span>` : ""}</h4>
@@ -1873,7 +2067,6 @@
                         </div>
                     </div>
 
-                    <!-- Ölümsüzler Arenası (Kendi Tarikatını Kurduktan Sonra) -->
                     ${state.ownSect.founded ? `
                     <div class="card" style="border-color: var(--immortal-cyan);">
                         <div class="card-info">
@@ -1883,7 +2076,6 @@
                         ${nextArenaTitle ? `<button class="btn btn-cyan" onclick="challengeArena()">Arenaya Çık</button>` : `<span class="lvl-tag">HÜKÜMDAR</span>`}
                     </div>` : ""}
 
-                    <!-- Dao Yoldaşı -->
                     <div class="card">
                         <div class="card-info">
                             <h4>💞 Dao Yoldaşı: Su Ling'er ${state.companion.bonded ? `<span class="lvl-tag">Rezonans Sv.${state.companion.affection}</span>` : ""}</h4>
@@ -1977,7 +2169,7 @@
                 <div class="feature-banner">
                     <h3 style="color: var(--gold-bright); margin-bottom: 3px;">Döngüyü Kır ve Yeniden Doğ</h3>
                     <p style="font-size: 0.76rem; color: var(--text-main); margin-bottom: 6px;">
-                        En az <strong>Altın Çekirdek</strong> seviyesine ulaştığında bedenini terk edip kalıcı <strong>Dao Kavrayışı</strong> kazanabilirsin. (Göksel Mühürlerin, Üst Diyar Seviyen, Kalıntıların ve Soyların korunur!)
+                        En az <strong>Altın Çekirdek</strong> seviyesine ulaştığında bedenini terk edip kalıcı <strong>Dao Kavrayışı</strong> kazanabilirsin. (Göksel Mühürlerin, Üst Diyar Seviyen, Gezegenlerin, Kule Katın ve Soyların korunur!)
                     </p>
                     <div style="font-size: 0.92rem; margin-bottom: 6px;">Kazanılacak Dao Kavrayışı: <strong style="color: var(--jade);">${pendingDao}</strong> ☯️</div>
                     <button class="btn btn-gold" ${pendingDao > 0 ? "" : "disabled"} onclick="doRebirth()">
@@ -1993,7 +2185,7 @@
         function renderAllLists() {
             renderTechniques(); renderMeridians(); renderAbode(); renderAlchemy();
             renderZones(); renderWorldBoss(); renderDungeon(); renderArtifacts();
-            renderAuction(); renderSect(); renderBeast(); renderLaws(); renderRebirth();
+            renderCosmos(); renderAuction(); renderSect(); renderBeast(); renderLaws(); renderRebirth();
         }
 
         function updateUI() {
@@ -2023,6 +2215,10 @@
             const sealBadge = document.getElementById("seal-badge");
             if (state.heavenlySeals > 0) { sealBadge.style.display = "inline-block"; sealBadge.textContent = `⚡ Mühür x${state.heavenlySeals}`; }
             else { sealBadge.style.display = "none"; }
+
+            const pagodaBadge = document.getElementById("pagoda-badge");
+            if ((state.pagodaFloor || 0) > 0) { pagodaBadge.style.display = "inline-block"; pagodaBadge.textContent = `🗼 Kule Kat: ${state.pagodaFloor}`; }
+            else { pagodaBadge.style.display = "none"; }
 
             const rankBadge = document.getElementById("sect-rank-badge");
             if (state.sect) { rankBadge.style.display = "inline-block"; rankBadge.textContent = state.ownSect.founded ? "👑 Ölümsüz Patrik" : `🏯 ${SECT_RANKS[state.sectRankIndex]}`; }
@@ -2070,7 +2266,8 @@
 
             const buffsDiv = document.getElementById("buffs-list");
             let buffsHtml = "";
-            if (state.wardActive) buffsHtml += `<span class="buff-badge" style="border-color:var(--purple); color:var(--purple);">🛡️ Sınav Bariyeri Aktif</span>`;
+            if (state.innerWorld.created) buffsHtml += `<span class="buff-badge" style="border-color:var(--immortal-cyan); color:var(--immortal-cyan);">🪐 İç Dünya (${state.innerWorld.timeDilation}x)</span>`;
+            if (state.wardActive) buffsHtml += `<span class="buff-badge" style="border-color:var(--purple); color:var(--purple);">🛡️ Sınav Bariyeri</span>`;
             if (state.abode.gardenReady) buffsHtml += `<span class="buff-badge" style="border-color:var(--gold); color:var(--gold);">🌿 Bahçe Hasadı Hazır!</span>`;
             if (state.companion.bonded && state.companion.dualActive) buffsHtml += `<span class="buff-badge" style="border-color:var(--purple); color:var(--purple);">💞 Çiftli Meditasyon</span>`;
             if (state.buffs.breakthroughBonus > 0) buffsHtml += `<span class="buff-badge">⚡ Atılım +%${state.buffs.breakthroughBonus}</span>`;
@@ -2103,7 +2300,7 @@
         }
         function clearLog() { document.getElementById("event-log").innerHTML = ""; }
 
-        const SAVE_KEY = "xianxia_cultivation_save_v5";
+        const SAVE_KEY = "xianxia_cultivation_save_v6";
 
         function saveGame(manual = false) {
             state.lastSaveTime = Date.now();
@@ -2112,7 +2309,7 @@
         }
 
         function loadGame() {
-            const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem("xianxia_cultivation_save_v4") || localStorage.getItem("xianxia_cultivation_save_v3");
+            const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem("xianxia_cultivation_save_v5") || localStorage.getItem("xianxia_cultivation_save_v4");
             if (!raw) { addLog("🌌 Ölümsüzlük yolundaki ilk adımını attın. Meditasyon yaparak evrendeki Qi'yi hisset.", "log-qi"); return; }
             try {
                 const parsed = JSON.parse(raw);
@@ -2125,6 +2322,10 @@
                     talismans: { ...DEFAULT_STATE.talismans, ...(parsed.talismans || {}) },
                     artifacts: { ...DEFAULT_STATE.artifacts, ...(parsed.artifacts || {}) },
                     artifactTiers: { ...DEFAULT_STATE.artifactTiers, ...(parsed.artifactTiers || {}) },
+                    divineForge: { ...DEFAULT_STATE.divineForge, ...(parsed.divineForge || {}) },
+                    runes: { ...(parsed.runes || {}) },
+                    planets: { ...(parsed.planets || {}) },
+                    innerWorld: { ...DEFAULT_STATE.innerWorld, ...(parsed.innerWorld || {}) },
                     relics: { ...(parsed.relics || {}) },
                     laws: { ...DEFAULT_STATE.laws, ...(parsed.laws || {}) },
                     abode: { ...DEFAULT_STATE.abode, ...(parsed.abode || {}) },
@@ -2165,7 +2366,7 @@
         }
         function hardReset() {
             if (confirm("Tüm ruhani ilerlemen, Üst Diyar seviyen ve Dao puanların silinecek. Emin misin?")) {
-                localStorage.removeItem(SAVE_KEY); localStorage.removeItem("xianxia_cultivation_save_v4"); localStorage.removeItem("xianxia_cultivation_save_v3");
+                localStorage.removeItem(SAVE_KEY); localStorage.removeItem("xianxia_cultivation_save_v5"); localStorage.removeItem("xianxia_cultivation_save_v4");
                 state = JSON.parse(JSON.stringify(DEFAULT_STATE));
                 clearLog(); addLog("🔄 Evren yeniden yaratıldı. Yolculuğuna sıfırdan başlıyorsun.", "log-danger");
                 renderAllLists(); updateUI();
@@ -2183,9 +2384,12 @@
 
         setInterval(() => {
             const dt = 0.1;
+            const innerWorldSpeed = state.innerWorld.created ? (state.innerWorld.timeDilation || 1) : 1;
 
-            // Pasif Qi Üretimi
+            // Pasif Qi Üretimi & Fethedilen Gezegen Kristalleri
             state.qi += getQiPerSecond() * dt;
+            const planetCrystals = getPlanetCrystalRate();
+            if (planetCrystals > 0) state.crystals = (state.crystals || 0) + planetCrystals * dt;
 
             // Otomatik Alt-Aşama Atılımı
             if (state.autoBreakthrough && (state.daoUpgrades.dao_auto_bt || 0) > 0 && !tribulationState.active) {
@@ -2197,18 +2401,18 @@
             if (state.dungeon.cooldown > 0) state.dungeon.cooldown = Math.max(0, state.dungeon.cooldown - dt);
             if (state.worldBoss.cooldown > 0) state.worldBoss.cooldown = Math.max(0, state.worldBoss.cooldown - dt);
 
-            // Ruhani Bahçe Büyüme Döngüsü
+            // Ruhani Bahçe Büyüme Döngüsü (İç Dünya zaman hızlandırmasından etkilenir)
             if (!state.abode.gardenReady) {
-                state.abode.gardenTimer = Math.max(0, (state.abode.gardenTimer || 0) - dt);
+                state.abode.gardenTimer = Math.max(0, (state.abode.gardenTimer || 0) - dt * innerWorldSpeed);
                 if (state.abode.gardenTimer <= 0) {
                     state.abode.gardenReady = true;
                     addLog(`🌿 Ruhani bahçendeki şifalı bitkiler hasada hazır!`, "log-alchemy");
                 }
             }
 
-            // Kendi Tarikatı Öğrenci Keşif Görevi
+            // Kendi Tarikatı Öğrenci Keşif Görevi (İç Dünya hızlandırmasından etkilenir)
             if (state.ownSect.founded && state.ownSect.expeditionTimer > 0) {
-                state.ownSect.expeditionTimer = Math.max(0, state.ownSect.expeditionTimer - dt);
+                state.ownSect.expeditionTimer = Math.max(0, state.ownSect.expeditionTimer - dt * innerWorldSpeed);
                 if (state.ownSect.expeditionTimer <= 0) {
                     const mult = state.ownSect.disciples * (state.realmIndex + 1 + (state.ascensionLevel || 0) * 5);
                     if (state.ownSect.expeditionType === "stones") {
@@ -2242,8 +2446,8 @@
             if (buttonRefreshTimer >= 0.5) {
                 buttonRefreshTimer = 0;
                 renderTechniques(); renderMeridians(); renderAbode(); renderAlchemy();
-                renderWorldBoss(); renderArtifacts(); renderAuction(); renderSect();
-                renderBeast(); renderLaws(); renderRebirth();
+                renderWorldBoss(); renderArtifacts(); renderCosmos(); renderAuction();
+                renderSect(); renderBeast(); renderLaws(); renderRebirth();
                 if (!state.dungeon.active) renderDungeon();
             }
 
