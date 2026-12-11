@@ -1,46 +1,64 @@
 /* =====================================================================
-   OYUN VERİLERİ, 12 GELİŞİM AŞAMASI, RUH KÖKLERİ & SİSTEMLER (V8.0)
+   OYUN VERİLERİ, 16 GELİŞİM AŞAMASI, RUH KÖKÜ EVRİMİ & SİSTEMLER (V9.0)
    ===================================================================== */
 
 const SUB_STAGES = [
     "1. Aşama (Erken)", "2. Aşama (Erken)", "3. Aşama (Erken)",
     "4. Aşama (Orta)",  "5. Aşama (Orta)",  "6. Aşama (Orta)",
-    "7. Aşama (Geç)",   "8. Aşama (Geç)",   "9. Aşama (Zirve)"
+    "7. Aşama (Geç)",   "8. Aşama (Geç)",   "9. Aşama (Zirve)",
+    "10. Aşama (Yarı-Adım)", "11. Aşama (Mükemmel Döngü)"
 ];
 
-// 12 BÜYÜK GELİŞİM AŞAMASI (108 ALT SEVİYE)
+// 16 BÜYÜK GELİŞİM AŞAMASI (176 ALT SEVİYE)
 const REALMS = [
-    { name: "Qi Yoğunlaştırma",      baseQi: 100,          growth: 1.42, baseChance: 96, statMult: 1 },
-    { name: "Temel İnşası",          baseQi: 4200,         growth: 1.46, baseChance: 88, statMult: 4 },
-    { name: "Altın Çekirdek",        baseQi: 180000,       growth: 1.50, baseChance: 80, statMult: 18 },
-    { name: "Nascent Soul (Ruh)",    baseQi: 9500000,      growth: 1.54, baseChance: 72, statMult: 80 },
-    { name: "Ruh Dönüşümü",          baseQi: 550000000,    growth: 1.58, baseChance: 64, statMult: 360 },
-    { name: "Boşluk Parçalama",      baseQi: 3.5e10,       growth: 1.62, baseChance: 58, statMult: 1650 },
-    { name: "Beden Birleşimi",       baseQi: 2.6e12,       growth: 1.66, baseChance: 52, statMult: 7800 },
-    { name: "Mahayana (Büyük Araç)", baseQi: 2.2e14,       growth: 1.70, baseChance: 48, statMult: 38000 },
-    { name: "Yarı-Ölümsüz",          baseQi: 2.0e16,       growth: 1.74, baseChance: 44, statMult: 190000 },
-    { name: "Gerçek Ölümsüz",        baseQi: 2.2e18,       growth: 1.78, baseChance: 40, statMult: 950000 },
-    { name: "Ölümsüz Kral",          baseQi: 2.8e20,       growth: 1.82, baseChance: 36, statMult: 4800000 },
-    { name: "Dao Atası",             baseQi: 4.0e22,       growth: 1.86, baseChance: 32, statMult: 25000000 }
+    { name: "Qi Yoğunlaştırma",      baseQi: 100,          growth: 1.40, baseChance: 96, statMult: 1 },
+    { name: "Temel İnşası",          baseQi: 4200,         growth: 1.44, baseChance: 88, statMult: 4 },
+    { name: "Altın Çekirdek",        baseQi: 180000,       growth: 1.48, baseChance: 80, statMult: 18 },
+    { name: "Nascent Soul (Ruh)",    baseQi: 9500000,      growth: 1.52, baseChance: 72, statMult: 80 },
+    { name: "Ruh Dönüşümü",          baseQi: 550000000,    growth: 1.56, baseChance: 64, statMult: 360 },
+    { name: "Boşluk Parçalama",      baseQi: 3.5e10,       growth: 1.60, baseChance: 58, statMult: 1650 },
+    { name: "Beden Birleşimi",       baseQi: 2.6e12,       growth: 1.64, baseChance: 52, statMult: 7800 },
+    { name: "Mahayana (Büyük Araç)", baseQi: 2.2e14,       growth: 1.68, baseChance: 48, statMult: 38000 },
+    { name: "Yarı-Ölümsüz",          baseQi: 2.0e16,       growth: 1.72, baseChance: 44, statMult: 190000 },
+    { name: "Gerçek Ölümsüz",        baseQi: 2.2e18,       growth: 1.76, baseChance: 40, statMult: 950000 },
+    { name: "Ölümsüz Kral",          baseQi: 2.8e20,       growth: 1.80, baseChance: 36, statMult: 4800000 },
+    { name: "Dao Atası",             baseQi: 4.0e22,       growth: 1.84, baseChance: 32, statMult: 25000000 },
+    { name: "Kaos Hükümdarı",        baseQi: 6.5e24,       growth: 1.88, baseChance: 28, statMult: 140000000 },
+    { name: "Büyük Dao İlahı",       baseQi: 1.2e27,       growth: 1.92, baseChance: 24, statMult: 850000000 },
+    { name: "Boyut Yaratıcısı",      baseQi: 2.5e29,       growth: 1.96, baseChance: 20, statMult: 5200000000 },
+    { name: "Ebedi Kaynak (Origin)", baseQi: 6.0e31,       growth: 2.00, baseChance: 16, statMult: 35000000000 }
 ];
 
-// RUH KÖKLERİ & ELEMENT SİNERJİSİ
+// RUH KÖKLERİ, KADEMELERİ & MUTASYONLAR
+const ROOT_TIERS = ["Ölümlü", "Yeryüzü", "Göksel", "İlahi", "Ebedi"];
+
 const SPIRIT_ROOTS = [
-    { id: "fire",      name: "🔥 Kızıl Alev Ruh Kökü",    qiMult: 1.15, atkMult: 1.35, defMult: 1.0,  alchemyBonus: 1.35, synergyDesc: "+%35 Saldırı & Simya Ateşi Gücü" },
-    { id: "water",     name: "💧 Derin Okyanus Ruh Kökü", qiMult: 1.25, atkMult: 1.0,  defMult: 1.30, alchemyBonus: 1.15, synergyDesc: "+%25 Qi Üretimi & +%30 Savunma" },
-    { id: "earth",     name: "⛰️ Kadim Toprak Ruh Kökü",  qiMult: 1.10, atkMult: 1.10, defMult: 1.45, alchemyBonus: 1.0,  synergyDesc: "+%45 Savunma & Maksimum Can" },
-    { id: "wind",      name: "🌪️ Gök Rüzgarı Ruh Kökü",   qiMult: 1.30, atkMult: 1.20, defMult: 1.05, alchemyBonus: 1.0,  synergyDesc: "+%30 Pasif Qi & +%10 Kritik Şansı" },
-    { id: "lightning", name: "⚡ Mor Yıldırım Ruh Kökü",  qiMult: 1.25, atkMult: 1.40, defMult: 1.10, alchemyBonus: 1.10, synergyDesc: "+%40 Saldırı & Sınav Direnci" },
-    { id: "chaos",     name: "🌀 İlkel Kaos Ruh Kökü",    qiMult: 1.65, atkMult: 1.55, defMult: 1.55, alchemyBonus: 1.50, synergyDesc: "EFSANEVİ: Tüm Güçler & Qi +%55+" }
+    { id: "fire",      name: "🔥 Kızıl Alev Ruh Kökü",       qiMult: 1.15, atkMult: 1.35, defMult: 1.00, alchemyBonus: 1.35, synergyDesc: "+%35 Saldırı & Simya Ateşi Gücü" },
+    { id: "water",     name: "💧 Derin Okyanus Ruh Kökü",    qiMult: 1.25, atkMult: 1.00, defMult: 1.30, alchemyBonus: 1.15, synergyDesc: "+%25 Qi Üretimi & +%30 Savunma" },
+    { id: "earth",     name: "⛰️ Kadim Toprak Ruh Kökü",     qiMult: 1.10, atkMult: 1.10, defMult: 1.45, alchemyBonus: 1.00, synergyDesc: "+%45 Savunma & Maksimum Can" },
+    { id: "wind",      name: "🌪️ Gök Rüzgarı Ruh Kökü",      qiMult: 1.30, atkMult: 1.20, defMult: 1.05, alchemyBonus: 1.00, synergyDesc: "+%30 Pasif Qi & +%10 Kritik Şansı" },
+    { id: "lightning", name: "⚡ Mor Yıldırım Ruh Kökü",     qiMult: 1.25, atkMult: 1.40, defMult: 1.10, alchemyBonus: 1.10, synergyDesc: "+%40 Saldırı & Sınav Direnci" },
+    { id: "chaos",     name: "🌀 İlkel Kaos Ruh Kökü",       qiMult: 1.65, atkMult: 1.55, defMult: 1.55, alchemyBonus: 1.50, synergyDesc: "EFSANEVİ: Tüm Güçler & Qi +%55+" },
+    // MUTANT RUH KÖKLERİ (SENTEZ İLE AÇILIR)
+    { id: "mutant_annihilation", name: "⚡🔥 İlahi Yıkım Ruh Kökü",    mutant: true, qiMult: 1.85, atkMult: 2.25, defMult: 1.45, alchemyBonus: 1.60, synergyDesc: "MUTANT: +125% Saldırı, +85% Qi & Sınav Koruması" },
+    { id: "mutant_worldtree",    name: "🌿💧 Kadim Yaşam Ağacı Kökü",  mutant: true, qiMult: 2.15, atkMult: 1.55, defMult: 2.20, alchemyBonus: 2.25, synergyDesc: "MUTANT: +115% Qi, +120% Can/Savunma & +125% Simya" },
+    { id: "mutant_void",         name: "🌀🌪️ Boşluk Yırtan Ruh Kökü",  mutant: true, qiMult: 2.45, atkMult: 1.95, defMult: 1.80, alchemyBonus: 1.75, synergyDesc: "MUTANT: +145% Qi, +15% Kritik & Hızlı Bekleme" }
+];
+
+const ROOT_MUTATIONS = [
+    { id: "mutant_annihilation", name: "⚡🔥 İlahi Yıkım Ruh Kökü",   reqRootTier: 2, coreCost: 15, crystalCost: 5,  desc: "Ateş ve Yıldırım özlerini birleştirerek yıkıcı bir mutant kök yaratır." },
+    { id: "mutant_worldtree",    name: "🌿💧 Kadim Yaşam Ağacı Kökü", reqRootTier: 2, coreCost: 15, crystalCost: 5,  desc: "Su ve Toprak özlerini birleştirerek tükenmez yaşam ve simya gücü verir." },
+    { id: "mutant_void",         name: "🌀🌪️ Boşluk Yırtan Ruh Kökü", reqRootTier: 3, coreCost: 30, crystalCost: 12, desc: "Kaos ve Rüzgar özlerini birleştirerek zaman-mekan bariyerlerini aşar." }
 ];
 
 // RUHANİ ATEŞLER (SİMYA KAZANI)
 const SPIRIT_FLAMES = [
-    { name: "Ölümlü Odun Ateşi",        mult: 1.0,  cost: 0 },
-    { name: "Yeraltı Magma Alevi",      mult: 1.35, cost: 150 },
-    { name: "Mor Gökyüzü Yıldırım Ateşi", mult: 1.80, cost: 1200 },
+    { name: "Ölümlü Odun Ateşi",            mult: 1.00, cost: 0 },
+    { name: "Yeraltı Magma Alevi",          mult: 1.35, cost: 150 },
+    { name: "Mor Gökyüzü Yıldırım Ateşi",   mult: 1.80, cost: 1200 },
     { name: "Kızıl Anka Yeniden Doğuş Alevi", mult: 2.40, cost: 8500 },
-    { name: "İlkel Kaos Yaratılış Alevi", mult: 3.20, cost: 50000 }
+    { name: "İlkel Kaos Yaratılış Alevi",   mult: 3.20, cost: 50000 },
+    { name: "Ebedi Kaynak Yıldız Çekirdeği", mult: 4.50, cost: 350000 }
 ];
 
 const SECTS_DATA = [
@@ -50,7 +68,7 @@ const SECTS_DATA = [
 ];
 const SECT_RANKS = ["Dış Öğrenci", "İç Öğrenci", "Çekirdek Öğrenci", "Tarikat Yaşlısı", "Büyük Üstat"];
 const ARENA_TITLES = ["Kıta Şampiyonu", "İlahi Yıldız Lordu", "Göksel İmparator", "Kaos Hükümdarı", "Ebedi Dao Atası"];
-const ARTIFACT_TIERS = ["Ölümlü", "Ruhani", "Göksel", "İlahi", "Kaos"];
+const ARTIFACT_TIERS = ["Ölümlü", "Ruhani", "Göksel", "İlahi", "Kaos", "Ebedi"];
 
 const TECHNIQUES_DATA = [
     { id: "breathing", name: "Göksel Nefes Tekniği", desc: "Doğadaki ruhani enerjiyi pasif olarak emmeni sağlar.", baseCost: 12, costScale: 1.32, currency: "qi", effectText: lvl => `+${formatNum(lvl * 1.5)} Temel Qi/sn` },
@@ -59,7 +77,8 @@ const TECHNIQUES_DATA = [
     { id: "body_tempering", name: "Yeşim Kemik Arındırma", desc: "Bedenini Qi ile döverek Can ve Savunma değerlerini yükseltir.", baseCost: 20, costScale: 1.48, currency: "stones", effectText: lvl => `+${lvl * 40} Can, +${lvl * 4} Savunma` },
     { id: "void_scripture", name: "Hiçlik ve Yıldız Yazıtı", desc: "Yüksek kademe kozmik Qi emilimini katlayarak artırır.", baseCost: 8500, costScale: 1.75, currency: "qi", effectText: lvl => `Pasif Qi Çarpanı: x${(1 + lvl * 0.4).toFixed(2)}` },
     { id: "chaos_sutra", name: "Başlangıç Kaos Sutrası", desc: "Evrenin doğuşundaki ilkel kaosu bedenine çeker.", baseCost: 5000000, costScale: 1.90, currency: "qi", effectText: lvl => `Tüm Qi Çarpanı: x${(1 + lvl * 0.65).toFixed(2)}` },
-    { id: "eternal_dao_canon", name: "Ebedi Dao Yaratılış Kanonu", desc: "Büyük Araç ve ötesindeki ölümsüzlerin mutlak kutsal metni.", baseCost: 5e11, costScale: 2.05, currency: "qi", effectText: lvl => `Tüm Qi & Savaş Gücü: x${(1 + lvl * 1.25).toFixed(2)}` }
+    { id: "eternal_dao_canon", name: "Ebedi Dao Yaratılış Kanonu", desc: "Büyük Araç ve ötesindeki ölümsüzlerin mutlak kutsal metni.", baseCost: 5e11, costScale: 2.05, currency: "qi", effectText: lvl => `Tüm Qi & Savaş Gücü: x${(1 + lvl * 1.25).toFixed(2)}` },
+    { id: "origin_scripture", name: "🌌 Kaynak Evren Kutsal Yazıtı", desc: "Kaos Hükümdarı ve ötesindeki boyutların özünü işler.", baseCost: 1e18, costScale: 2.20, currency: "qi", effectText: lvl => `Tüm Qi & Savaş Gücü: x${(1 + lvl * 2.50).toFixed(2)}` }
 ];
 
 const MERIDIAN_POINTS = [
@@ -70,13 +89,16 @@ const MERIDIAN_POINTS = [
     { id: "mingmen", name: "Mingmen (Yaşam Kapısı)", desc: "Bedenin iyileşme ve direnç kaynağı.", cost: 140, currency: "stones", bonusText: "+%30 Maksimum Can" },
     { id: "yintang", name: "Yintang (Üçüncü Göz)", desc: "Düşmanın zayıf noktalarını görmeni sağlar.", cost: 300, currency: "stones", bonusText: "+%12 Kritik Şansı" },
     { id: "baihui", name: "Baihui (Yüz Buluşma)", desc: "Başın tepesindeki göksel bağlantı noktası.", cost: 25000, currency: "qi", bonusText: "+%5 Kalıcı Atılım Şansı" },
-    { id: "niwan", name: "Niwan Sarayı (Ruh Tahtı)", desc: "Ölümsüz ruhun oturduğu en yüksek merkez.", cost: 1000, currency: "stones", bonusText: "+%40 Tüm İstatistikler & Qi" }
+    { id: "niwan", name: "Niwan Sarayı (Ruh Tahtı)", desc: "Ölümsüz ruhun oturduğu en yüksek merkez.", cost: 1000, currency: "stones", bonusText: "+%40 Tüm İstatistikler & Qi" },
+    { id: "qihai", name: "Qihai (Kozmik Enerji Okyanusu)", desc: "Alt Dantian'ın derinliklerindeki sonsuz Qi girdabı.", cost: 25000, currency: "stones", bonusText: "+%60 Pasif Qi & +%20 Kritik Hasar" },
+    { id: "shenque", name: "Shenque (Ruhani Göbek Kapısı)", desc: "Beden ile gökyüzü yasalarını birleştiren mühür.", cost: 15, currency: "crystals", bonusText: "+%75 Tüm İstatistikler & Qi" }
 ];
 
 const FUSION_ARTS = [
     { id: "stellar_breathing", name: "🌌 Yıldız Nehri Nefes Sanatı", desc: "Göksel Nefes (Sv.15) + Hiçlik Yazıtı (Sv.5) birleşimi.", reqTech1: { id: "breathing", lvl: 15 }, reqTech2: { id: "void_scripture", lvl: 5 }, scrollCost: 1, bonusText: "Pasif Qi Üretimi x2.5" },
     { id: "vajra_soul", name: "⚡ Vajra Ölümsüz Beden Sanatı", desc: "Yeşim Kemik (Sv.12) + Berrak Zihin (Sv.15) birleşimi.", reqTech1: { id: "body_tempering", lvl: 12 }, reqTech2: { id: "focus", lvl: 15 }, scrollCost: 2, bonusText: "Savunma x1.8 & Tıklama Qi x2.5" },
-    { id: "primordial_chaos_art", name: "🌀 Ebedi Kaos Yaratılış Sanatı", desc: "Başlangıç Kaos Sutrası (Sv.8) + Ruhani Meridyen (Sv.20) birleşimi.", reqTech1: { id: "chaos_sutra", lvl: 8 }, reqTech2: { id: "meridian", lvl: 20 }, scrollCost: 5, bonusText: "Tüm Qi & Savaş Gücü x2.0" }
+    { id: "primordial_chaos_art", name: "🌀 Ebedi Kaos Yaratılış Sanatı", desc: "Başlangıç Kaos Sutrası (Sv.8) + Ruhani Meridyen (Sv.20) birleşimi.", reqTech1: { id: "chaos_sutra", lvl: 8 }, reqTech2: { id: "meridian", lvl: 20 }, scrollCost: 5, bonusText: "Tüm Qi & Savaş Gücü x2.0" },
+    { id: "origin_annihilation_art", name: "👑 Ebedi Kaynak Mutlak Sanatı", desc: "Ebedi Dao Kanonu (Sv.10) + Kaynak Yazıtı (Sv.5) birleşimi.", reqTech1: { id: "eternal_dao_canon", lvl: 10 }, reqTech2: { id: "origin_scripture", lvl: 5 }, scrollCost: 15, bonusText: "Tüm Qi & Savaş Gücü x3.5" }
 ];
 
 const FORMATIONS_DATA = [
@@ -92,8 +114,9 @@ const TALISMANS_DATA = [
 const POTIONS_DATA = [
     { id: "breakthrough_pill", name: "Temel Atılım Hapı", desc: "Bir sonraki Atılım şansını artırır.", cost: { herbs: 5, stones: 10 }, type: "breakthrough_boost" },
     { id: "spirit_gathering_elixir", name: "Ruh Toplayıcı İksir", desc: "60 saniye boyunca tüm Qi kazanımını katlar.", cost: { herbs: 8, stones: 15 }, type: "qi_mult" },
-    { id: "vitality_paste", name: "Yeşim Özü Merhemi", desc: "Maksimum Canının %65'ini anında iyileştirir.", cost: { herbs: 4 }, type: "heal" },
-    { id: "golden_core_pill", name: "Dokuz Dönüşlü Altın Hap", desc: "Atılım şansını +%25 artırır ve anında +15% Qi verir.", cost: { herbs: 25, cores: 2 }, type: "super_breakthrough" }
+    { id: "vitality_paste", name: "Yeşim Özü Merhemi", desc: "Maksimum Canının %75'ini anında iyileştirir ve zehri temizler.", cost: { herbs: 4 }, type: "heal" },
+    { id: "golden_core_pill", name: "Dokuz Dönüşlü Altın Hap", desc: "Atılım şansını +%25 artırır ve anında +15% Qi verir.", cost: { herbs: 25, cores: 2 }, type: "super_breakthrough" },
+    { id: "immortal_origin_pill", name: "🌌 Ebedi Kaynak İlahi İksiri", desc: "Atılım şansını +%40 artırır, anında +35% Qi verir ve Canı tamamen doldurur.", cost: { herbs: 120, cores: 8, crystals: 2 }, type: "origin_pill" }
 ];
 
 const ARTIFACTS_DATA = [
@@ -120,7 +143,9 @@ const PLANETS_DATA = [
     { id: "planet_flame", name: "🔥 Kızıl Güneş Çekirdeği", desc: "Alev özüyle yanan kadim bir yıldız.", reqPower: 1200000, crystalRate: 0.6 },
     { id: "planet_sword", name: "⚔️ Kılıç Mezarlığı Yıldızı", desc: "Milyonlarca kadim kılıcın gömülü olduğu savaş gezegeni.", reqPower: 10000000, crystalRate: 1.5 },
     { id: "planet_chaos", name: "🌀 Kaos Nebulası Merkezi", desc: "Evrenin en yoğun ilkel enerjisini barındırır.", reqPower: 85000000, crystalRate: 4.0 },
-    { id: "planet_eternity", name: "👑 Ebedi Ölümsüz Taht Yıldızı", desc: "Yıldız denizinin mutlak hükümdarlık merkezi.", reqPower: 750000000, crystalRate: 10.0 }
+    { id: "planet_eternity", name: "👑 Ebedi Ölümsüz Taht Yıldızı", desc: "Yıldız denizinin mutlak hükümdarlık merkezi.", reqPower: 750000000, crystalRate: 10.0 },
+    { id: "planet_void_abyss", name: "🕳️ Hiçlik Uçurumu Çekirdeği", desc: "Karanlık madde ve zaman kristalleri üreten kadim anomali.", reqPower: 8500000000, crystalRate: 28.0 },
+    { id: "planet_origin_throne", name: "🌠 Kaynak Evren Yaratılış Yıldızı", desc: "Tüm boyutların enerjisinin doğduğu mutlak yıldız.", reqPower: 120000000000, crystalRate: 75.0 }
 ];
 
 const CONSTELLATIONS_DATA = [
@@ -129,7 +154,9 @@ const CONSTELLATIONS_DATA = [
     { id: "star_tiger", name: "🐅 Beyaz Kaplan Takımyıldızı", desc: "Batı göğünün savaş tanrısı; kritik yıkımı artırır.", cost: 10, currency: "crystals", bonusText: "+%80 Kritik Hasar" },
     { id: "star_tortoise", name: "🐢 Kara Kaplumbağa Takımyıldızı", desc: "Kuzey göğünün sarsılmaz kalkanı.", cost: 10, currency: "crystals", bonusText: "+%80 Kalıcı Savunma" },
     { id: "star_hourglass", name: "⏳ Zaman Kum Saati Takımyıldızı", desc: "Zamanın akışını bükerek pasif üretimi ikiye katlar.", cost: 16, currency: "crystals", bonusText: "Pasif Qi Üretimi x2.0" },
-    { id: "star_origin", name: "🌌 Kaos Başlangıç Yıldızı", desc: "Tüm evrenin merkezindeki yüce yıldız.", cost: 30, currency: "crystals", bonusText: "Tüm Qi & Savaş Gücü x2.2" }
+    { id: "star_origin", name: "🌌 Kaos Başlangıç Yıldızı", desc: "Tüm evrenin merkezindeki yüce yıldız.", cost: 30, currency: "crystals", bonusText: "Tüm Qi & Savaş Gücü x2.2" },
+    { id: "star_reaper", name: "💀 Kader Biçen Takımyıldızı", desc: "Düşmanların ruh özünü doğrudan parçalar.", cost: 65, currency: "crystals", bonusText: "+%20 Kritik Şansı & +120% Kritik Hasar" },
+    { id: "star_creation", name: "👑 Yaratılış Tacı Takımyıldızı", desc: "Ebedi Kaynak alemine ulaşanların kozmik tacı.", cost: 150, currency: "crystals", bonusText: "Tüm Qi, Kristal & Savaş Gücü x3.0" }
 ];
 
 const ACHIEVEMENTS_DATA = [
@@ -138,7 +165,18 @@ const ACHIEVEMENTS_DATA = [
     { id: "ach_kills_250", name: "⚔️ Canavar Avcısı", desc: "250 düşman mağlup et.", titleReward: "Kılıç Ustası", bonusText: "+%25 Saldırı & Savunma", check: s => (s.stats?.totalKills || 0) >= 250 },
     { id: "ach_pagoda_25", name: "🗼 Kule Fatihi", desc: "Aydınlanma Kulesi'nde 25. kata ulaş.", titleReward: "Kule Fatihi", bonusText: "+%25 Tüm Qi & Savaş Gücü", check: s => (s.pagodaFloor || 0) >= 25 },
     { id: "ach_ascend_1", name: "🌠 Gökleri Delen", desc: "İlk kez Üst İlahi Diyara yüksel.", titleReward: "Göksel Ölümsüz", bonusText: "+%50 Tüm Qi & Savaş Gücü", check: s => (s.ascensionLevel || 0) >= 1 },
-    { id: "ach_planets_all", name: "👑 Yıldız İmparatoru", desc: "5 gezegenin tamamını fethet.", titleReward: "Evren Hükümdarı", bonusText: "Kristal & Qi Üretimi x1.5", check: s => Object.keys(s.planets || {}).length >= 5 }
+    { id: "ach_planets_all", name: "👑 Yıldız İmparatoru", desc: "En az 5 gezegen fethet.", titleReward: "Evren Hükümdarı", bonusText: "Kristal & Qi Üretimi x1.5", check: s => Object.keys(s.planets || {}).length >= 5 },
+    { id: "ach_abyss_20", name: "🕳️ Uçurum Fatihi", desc: "Sonsuz Uçurum Zindanı'nda 20. kata ulaş.", titleReward: "Uçurum Lordu", bonusText: "+%45 Savaş Gücü & Ganimet", check: s => (s.abyssFloor || 0) >= 20 },
+    { id: "ach_origin_realm", name: "🌌 Ebedi Kaynak Hükümdarı", desc: "16. Alem olan Ebedi Kaynak kademesine ulaş.", titleReward: "Ebedi Kaynak", bonusText: "Tüm Qi & Savaş Gücü x2.0", check: s => s.realmIndex >= 15 || (s.ascensionLevel || 0) >= 1 }
+];
+
+// DÜŞMAN ÖZELLİKLERİ (AFFIX)
+const ENEMY_AFFIXES = [
+    { id: "none",     tag: "",             hpMult: 1.0, atkMult: 1.0, defMult: 1.0, lootMult: 1.0 },
+    { id: "venom",    tag: "☣️[Zehirli]",  hpMult: 1.15, atkMult: 1.1, defMult: 1.0, lootMult: 1.35 },
+    { id: "ironhide", tag: "🛡️[Taş Deri]", hpMult: 1.30, atkMult: 1.0, defMult: 2.2, lootMult: 1.45 },
+    { id: "berserk",  tag: "🔥[İntikamcı]",hpMult: 1.20, atkMult: 1.35,defMult: 0.9, lootMult: 1.50 },
+    { id: "siphon",   tag: "👻[Ruh Emici]",hpMult: 1.25, atkMult: 1.2, defMult: 1.2, lootMult: 1.60 }
 ];
 
 const ZONES_DATA = [
@@ -147,7 +185,8 @@ const ZONES_DATA = [
     { name: "Kadim Ejderha Vadisi", reqRealm: 2, reqAscend: 0, enemies: [{ name: "Kara Pullu Ejder", hp: 1600, atk: 135, def: 50, stones: 150, herbs: 18, coreChance: 0.45 }, { name: "Kadim Ruh Muhafızı", hp: 2400, atk: 185, def: 75, stones: 230, herbs: 24, coreChance: 0.55 }] },
     { name: "Gök Gürültüsü Uçurumu", reqRealm: 3, reqAscend: 0, enemies: [{ name: "Yıldırım Anka Kuşu", hp: 12000, atk: 850, def: 320, stones: 950, herbs: 85, coreChance: 0.65 }, { name: "Kaos İblis Generali", hp: 19000, atk: 1250, def: 480, stones: 1500, herbs: 120, coreChance: 0.75 }] },
     { name: "Boşluk Kırığı", reqRealm: 5, reqAscend: 0, enemies: [{ name: "Hiçlik Yutan Ejderha", hp: 180000, atk: 14000, def: 5200, stones: 15000, herbs: 900, coreChance: 0.85, crystalChance: 0.20 }, { name: "Uzay-Zaman Hayaleti", hp: 320000, atk: 22000, def: 8500, stones: 26000, herbs: 1500, coreChance: 0.92, crystalChance: 0.35 }] },
-    { name: "Ölümsüz Saray Harabeleri", reqRealm: 8, reqAscend: 0, enemies: [{ name: "Düşmüş Gök Generali", hp: 18000000, atk: 1400000, def: 550000, stones: 650000, herbs: 25000, coreChance: 0.98, crystalChance: 0.55 }, { name: "Ebedi Kaos Muhafızı", hp: 45000000, atk: 3200000, def: 1200000, stones: 1400000, herbs: 55000, coreChance: 1.0, crystalChance: 0.80 }] }
+    { name: "Ölümsüz Saray Harabeleri", reqRealm: 8, reqAscend: 0, enemies: [{ name: "Düşmüş Gök Generali", hp: 18000000, atk: 1400000, def: 550000, stones: 650000, herbs: 25000, coreChance: 0.98, crystalChance: 0.55 }, { name: "Ebedi Kaos Muhafızı", hp: 45000000, atk: 3200000, def: 1200000, stones: 1400000, herbs: 55000, coreChance: 1.0, crystalChance: 0.80 }] },
+    { name: "Ebedi Kaynak Boşluğu", reqRealm: 12, reqAscend: 0, enemies: [{ name: "Boyut Yırtan Lejyoner", hp: 2.5e9, atk: 1.8e8, def: 7.5e7, stones: 25000000, herbs: 950000, coreChance: 1.0, crystalChance: 0.95 }, { name: "Kaynak Evren Muhafızı", hp: 1.2e10, atk: 8.5e8, def: 3.4e8, stones: 85000000, herbs: 3200000, coreChance: 1.0, crystalChance: 1.0 }] }
 ];
 
 const AUCTION_RELICS = [
@@ -169,7 +208,8 @@ const DAO_UPGRADES_DATA = [
     { id: "dao_comprehension", name: "Dao Aydınlanması", desc: "Tüm kademelerdeki temel Atılım şansını artırır.", baseCost: 2, costScale: 2.2, effectText: lvl => `Atılım Şansı: +%${lvl * 3}` },
     { id: "dao_combat_soul", name: "Savaş Tanrısı Ruhu", desc: "Saldırı, Savunma ve Can değerlerini kalıcı çarpar.", baseCost: 2, costScale: 2.0, effectText: lvl => `Savaş İstatistikleri: x${(1 + lvl * 0.4).toFixed(1)}` },
     { id: "dao_auto_bt", name: "Otomatik Alt-Aşama Atılımı", desc: "Qi dolduğunda alt aşamaları otomatik atlar.", baseCost: 5, costScale: 10, maxLevel: 1, effectText: lvl => lvl > 0 ? "AKTİF" : "Kilitli" },
-    { id: "dao_auto_pagoda", name: "Otomatik Kule Tırmanışı", desc: "Gücün yettiğinde Aydınlanma Kulesi katlarını otomatik tırmanır.", baseCost: 8, costScale: 10, maxLevel: 1, effectText: lvl => lvl > 0 ? "AKTİF" : "Kilitli" }
+    { id: "dao_auto_pagoda", name: "Otomatik Kule Tırmanışı", desc: "Gücün yettiğinde Aydınlanma Kulesi katlarını otomatik tırmanır.", baseCost: 8, costScale: 10, maxLevel: 1, effectText: lvl => lvl > 0 ? "AKTİF" : "Kilitli" },
+    { id: "dao_auto_trib", name: "Otomatik Sınav Kalkanı", desc: "Göksel Sınav sırasında Qi yeterliyse otomatik Qi Kalkanı açar.", baseCost: 12, costScale: 10, maxLevel: 1, effectText: lvl => lvl > 0 ? "AKTİF" : "Kilitli" }
 ];
 
 const BLOODLINES_DATA = [
