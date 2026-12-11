@@ -39,7 +39,6 @@ const SPIRIT_ROOTS = [
     { id: "wind",      name: "🌪️ Gök Rüzgarı Ruh Kökü",      qiMult: 1.30, atkMult: 1.20, defMult: 1.05, alchemyBonus: 1.00, synergyDesc: "+%30 Pasif Qi & +%10 Kritik Şansı" },
     { id: "lightning", name: "⚡ Mor Yıldırım Ruh Kökü",     qiMult: 1.25, atkMult: 1.40, defMult: 1.10, alchemyBonus: 1.10, synergyDesc: "+%40 Saldırı & Sınav Direnci" },
     { id: "chaos",     name: "🌀 İlkel Kaos Ruh Kökü",       qiMult: 1.65, atkMult: 1.55, defMult: 1.55, alchemyBonus: 1.50, synergyDesc: "EFSANEVİ: Tüm Güçler & Qi +%55+" },
-    // MUTANT RUH KÖKLERİ (SENTEZ İLE AÇILIR)
     { id: "mutant_annihilation", name: "⚡🔥 İlahi Yıkım Ruh Kökü",    mutant: true, qiMult: 1.85, atkMult: 2.25, defMult: 1.45, alchemyBonus: 1.60, synergyDesc: "MUTANT: +125% Saldırı, +85% Qi & Sınav Koruması" },
     { id: "mutant_worldtree",    name: "🌿💧 Kadim Yaşam Ağacı Kökü",  mutant: true, qiMult: 2.15, atkMult: 1.55, defMult: 2.20, alchemyBonus: 2.25, synergyDesc: "MUTANT: +115% Qi, +120% Can/Savunma & +125% Simya" },
     { id: "mutant_void",         name: "🌀🌪️ Boşluk Yırtan Ruh Kökü",  mutant: true, qiMult: 2.45, atkMult: 1.95, defMult: 1.80, alchemyBonus: 1.75, synergyDesc: "MUTANT: +145% Qi, +15% Kritik & Hızlı Bekleme" }
@@ -233,9 +232,8 @@ const RANDOM_EVENTS_POOL = [
         ]
     }
 ];
-/* =====================================================================
-   V10.0 EK VERİ TABLOLARI: SAVAŞ DURUŞLARI & KITASAL TARİKAT SAVAŞI
-   ===================================================================== */
+
+// V10.0 AKTİF SAVAŞ DURUŞLARI & KITASAL TARİKAT SAVAŞI
 const COMBAT_STANCES = {
     offensive: { id: "offensive", name: "⚔️ Gök Yaran Hücum", atkMult: 1.45, defMult: 0.75, critBonus: 10, regenMult: 0.8 },
     balanced:  { id: "balanced",  name: "⚖️ Dengeli Dao",     atkMult: 1.00, defMult: 1.00, critBonus: 0,  regenMult: 1.0 },
