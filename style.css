@@ -266,3 +266,55 @@ header {
     .tab-content, .log-container { max-height: 460px; }
     .random-event-toast { left: 12px; right: 12px; max-width: none; bottom: 12px; }
 }
+/* =====================================================================
+   V10.0 SAVAŞ DURUŞLARI & MOBİL ERGONOMİ OPTİMİZASYONU
+   ===================================================================== */
+.stance-btn {
+    flex: 1;
+    min-width: 95px;
+    opacity: 0.72;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: all 0.18s ease;
+}
+
+.stance-btn.active {
+    opacity: 1;
+    border-color: var(--gold-bright);
+    background: rgba(241, 196, 15, 0.18);
+    color: var(--gold-bright);
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 6px;
+    }
+    .tabs::-webkit-scrollbar {
+        display: none;
+    }
+    .tab-btn {
+        flex: 0 0 auto;
+        padding: 9px 13px;
+        font-size: 0.8rem;
+        min-height: 38px;
+    }
+    .btn {
+        min-height: 40px;
+        touch-action: manipulation;
+    }
+    .skills-row, .combat-actions-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+    .skills-row .btn:first-child,
+    .combat-actions-row .btn:first-child {
+        grid-column: span 2;
+    }
+}
