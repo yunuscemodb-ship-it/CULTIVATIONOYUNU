@@ -1,5 +1,5 @@
 /* =====================================================================
-   ARAYÜZ OLUŞTURMA (RENDER), GÜNLÜK & ANA DÖNGÜ BAŞLATICI (V8.0)
+   ARAYÜZ OLUŞTURMA (RENDER), GÜNLÜK & ANA DÖNGÜ BAŞLATICI (V9.0)
    ===================================================================== */
 
 let activeTabId = "techniques";
@@ -53,14 +53,38 @@ function renderMeridians() {
 
     if (rootPanel && typeof SPIRIT_ROOTS !== "undefined") {
         const root = getCurrentRoot();
+        const rTier = state.spiritRootTier || 0;
+        const nextTier = ROOT_TIERS[rTier + 1];
+        const tierStoneCost = 1500 * Math.pow(4, rTier);
+        const tierCoreCost = 5 * Math.pow(3, rTier);
+
+        const mutationsHtml = (typeof ROOT_MUTATIONS !== "undefined") ? ROOT_MUTATIONS.map(m => {
+            const isCurrent = state.spiritRoot === m.id;
+            const canMutate = !isCurrent && rTier >= m.reqRootTier && state.cores >= m.coreCost && (state.crystals || 0) >= m.crystalCost;
+            return `
+                <div class="card" style="border-color: ${isCurrent ? 'var(--jade)' : 'var(--purple)'}; padding: 8px 10px;">
+                    <div class="card-info">
+                        <h4>${m.name} ${isCurrent ? '<span class="lvl-tag">AKTİF</span>' : `<span class="tier-tag">Gereken: ${ROOT_TIERS[m.reqRootTier]} Kök</span>`}</h4>
+                        <p>${m.desc}</p>
+                    </div>
+                    <button type="button" class="btn btn-purple" ${canMutate ? "" : "disabled"} onclick="mutateSpiritRoot('${m.id}')">
+                        ${isCurrent ? "Aktif" : `🧬 Mutasyon (${m.coreCost} Çekirdek + ${m.crystalCost} Kristal)`}
+                    </button>
+                </div>`;
+        }).join("") : "";
+
         rootPanel.innerHTML = `
             <div class="card" style="border-color: var(--gold);">
                 <div class="card-info">
-                    <h4>${root.name} <span class="lvl-tag">Element Rezonansı</span></h4>
-                    <p>${root.synergyDesc} (Nadir <strong>İlkel Kaos Ruh Kökü</strong> şansı: %8)</p>
+                    <h4>${root.name} <span class="lvl-tag">${ROOT_TIERS[rTier]} Kademe (x${getRootTierMult().toFixed(2)})</span></h4>
+                    <p>${root.synergyDesc} | Kök kademesini yükselterek element çarpanlarını katla.</p>
                 </div>
-                <button type="button" class="btn btn-gold" ${state.stones >= 250 ? "" : "disabled"} onclick="rerollSpiritRoot()">🔄 Ruh Kökünü Arındır<br>(250 Taş)</button>
-            </div>`;
+                <div style="display:flex; flex-direction:column; gap:4px;">
+                    ${nextTier ? `<button type="button" class="btn btn-cyan" ${(state.stones >= tierStoneCost && state.cores >= tierCoreCost) ? "" : "disabled"} onclick="upgradeSpiritRootTier()">🌟 ${nextTier} Kademesine Evrimleştir<br>(${formatNum(tierStoneCost)} Taş + ${tierCoreCost} Çekirdek)</button>` : `<span class="lvl-tag">ZİRVE KÖK</span>`}
+                    ${!root.mutant ? `<button type="button" class="btn btn-gold" ${state.stones >= 250 ? "" : "disabled"} onclick="rerollSpiritRoot()">🔄 Kökü Arındır (250 Taş)</button>` : ""}
+                </div>
+            </div>
+            ${mutationsHtml}`;
     }
 
     gridEl.innerHTML = MERIDIAN_POINTS.map(pt => {
@@ -122,9 +146,9 @@ function renderAbode() {
             </div>
             ${!iwCreated ? `
                 <button type="button" class="btn btn-cyan" ${(state.stones >= 500 && state.cores >= 5) ? "" : "disabled"} onclick="createInnerWorld()">🪐 İç Dünya Yarat</button>
-            ` : (dil < 8 ? `
+            ` : (dil < 10 ? `
                 <button type="button" class="btn btn-cyan" ${(state.crystals || 0) >= dilCost ? "" : "disabled"} onclick="upgradeTimeDilation()">⏳ Zamanı Hızlandır (${dil + 1}x)<br>(${dilCost} Kristal)</button>
-            ` : `<span class="lvl-tag">MAKSİMUM (8x)</span>`)}
+            ` : `<span class="lvl-tag">MAKSİMUM (10x)</span>`)}
         </div>
         <div class="card">
             <div class="card-info">
@@ -233,6 +257,17 @@ function renderWorldBoss() {
 function renderDungeon() {
     const dPanel = document.getElementById("dungeon-panel");
     if (!dPanel) return;
+    const nextAbyss = (state.abyssFloor || 0) + 1;
+    const reqAbyssPower = Math.floor(500 * Math.pow(1.42, nextAbyss));
+
+    const abyssHtml = `
+        <div style="border-top: 1px solid rgba(255,255,255,0.08); margin-top: 10px; padding-top: 9px;">
+            <h4 style="color: var(--immortal-cyan); margin-bottom: 4px;">🕳️ Sonsuz Uçurum Zindanı (Derinlik: Kat ${state.abyssFloor || 0})</h4>
+            <p style="margin-bottom: 7px;">Her katta Canavar Çekirdeği, her 5 katta bir Kadim Parşömen + İlahi Kristal düşürür!</p>
+            <button type="button" class="btn btn-cyan" onclick="challengeEndlessAbyss()">⚔️ Uçurum Kat ${nextAbyss}'e İn (Önerilen Güç: ~${formatNum(reqAbyssPower)})</button>
+        </div>
+    `;
+
     if (state.dungeon.active) {
         const stepTitle = state.dungeon.step < 3 ? `Mezar Koridoru — Kat ${state.dungeon.step} / 3` : `⚠️ SON ODA: Diyar Muhafızı!`;
         dPanel.innerHTML = `
@@ -242,13 +277,15 @@ function renderDungeon() {
                     <button type="button" class="btn btn-purple" onclick="chooseDungeonPath(true)">⚠️ Sol Tünel (Riskli / Taş)</button>
                     <button type="button" class="btn btn-action" onclick="chooseDungeonPath(false)">🌿 Sağ Tünel (Güvenli / Bitki)</button>
                 ` : `<button type="button" class="btn btn-gold" onclick="chooseDungeonPath(true)">⚔️ Diyar Muhafızı ile Savaş</button>`}
-            </div>`;
+            </div>
+            ${abyssHtml}`;
     } else {
         const cd = Math.ceil(state.dungeon.cooldown);
         dPanel.innerHTML = `
             <h4 style="color: var(--purple); margin-bottom: 4px;">🏛️ Gizli Diyar: Kadim Ölümsüz Mezarı</h4>
             <p style="margin-bottom: 7px;">Zindanı tamamlayarak teknik sentezinde kullanılan nadir <strong>Kadim Parşömenler</strong> kazan.</p>
-            <button type="button" class="btn btn-purple" ${cd > 0 ? "disabled" : ""} onclick="enterDungeon()">${cd > 0 ? `⏳ Mühür Yenileniyor (${cd} sn)` : "🏛️ Gizli Diyara Gir"}</button>`;
+            <button type="button" class="btn btn-purple" ${cd > 0 ? "disabled" : ""} onclick="enterDungeon()">${cd > 0 ? `⏳ Mühür Yenileniyor (${cd} sn)` : "🏛️ Gizli Diyara Gir"}</button>
+            ${abyssHtml}`;
     }
 }
 
@@ -345,7 +382,7 @@ function renderStars() {
     container.innerHTML = `
         <div class="feature-banner" style="border-color: var(--immortal-cyan);">
             <h3 style="color: var(--immortal-cyan);">🌠 Kadim Yıldız Haritası & Takımyıldızlar</h3>
-            <p>İlahi Kristallerini kullanarak gökyüzündeki 6 kadim takımyıldızı uyandır. Uyandırılan takımyıldızlar <strong>Reenkarnasyon sonrası bile kalıcıdır!</strong></p>
+            <p>İlahi Kristallerini kullanarak gökyüzündeki kadim takımyıldızları uyandır. Uyandırılan takımyıldızlar <strong>Reenkarnasyon sonrası bile kalıcıdır!</strong></p>
         </div>
         ${CONSTELLATIONS_DATA.map(c => {
             const awake = !!state.constellations[c.id];
@@ -506,6 +543,19 @@ function renderLaws() {
     const container = document.getElementById("tab-laws");
     if (!container || typeof DAO_LAWS_DATA === "undefined") return;
     const k = Math.round(state.karma || 0);
+    const domains = getActiveLawDomains();
+
+    const domainsHtml = `
+        <div class="feature-banner" style="border-color: var(--immortal-cyan); margin-top: 4px;">
+            <h3 style="color: var(--immortal-cyan);">💠 Kozmik Dao Alanları (Law Domains)</h3>
+            <p>Yasalarını yüksek seviyelere ulaştırarak savaş ve üretimde mutlak alan etkileri aç:</p>
+            <div style="font-size:0.76rem; margin-top:5px; line-height:1.45;">
+                <div>${domains.swordSpaceDomain ? "✅" : "🔒"} <strong>Kılıç Boyutu Alanı (Kılıç + Uzay Sv.8):</strong> Düşman savunmasının %60'ını yok sayar.</div>
+                <div>${domains.timeLifeDomain ? "✅" : "🔒"} <strong>Ölümsüz Döngü Alanı (Zaman + Yaşam Sv.8):</strong> Ölümcül darbede 60 sn'de bir zamanı geri sarıp %50 canla diriltir.</div>
+                <div>${domains.allLawsDomain ? "✅" : "🔒"} <strong>Kaos Yaratılış Alanı (Tüm Yasalar Sv.12):</strong> Tüm Qi ve Kristal üretimini 2.5x katlar.</div>
+            </div>
+        </div>
+    `;
 
     const karmaPathsHtml = `
         <div class="feature-banner" style="border-color: var(--gold);">
@@ -528,7 +578,7 @@ function renderLaws() {
         </div>
     `;
 
-    container.innerHTML = karmaPathsHtml + `
+    container.innerHTML = karmaPathsHtml + domainsHtml + `
         <div class="feature-banner" style="margin-top:4px;">
             <h3 style="color: var(--purple);">🌌 Evrensel Dao Yasaları</h3>
             <p>Göklerin ve yerin temel kurallarını kavrayarak savaş, zaman ve uzay üzerinde hakimiyet kur.</p>
@@ -666,7 +716,7 @@ function updateUI() {
     document.getElementById("rebirth-count-badge").textContent = `Yaşam #${state.rebirthCount + 1}`;
     document.getElementById("realm-title").textContent = `${(REALMS[state.realmIndex] || REALMS[0]).name} (${state.realmIndex + 1}/${REALMS.length})`;
     document.getElementById("realm-stage").textContent = SUB_STAGES[state.subStageIndex] || SUB_STAGES[0];
-    document.getElementById("spirit-root-badge").textContent = root.name;
+    document.getElementById("spirit-root-badge").textContent = `${root.name} [${ROOT_TIERS[state.spiritRootTier || 0]}]`;
 
     const titleEl = document.getElementById("active-title-display");
     if (state.activeTitle) { titleEl.style.display = "block"; titleEl.textContent = `「${state.activeTitle}」`; }
@@ -727,6 +777,7 @@ function updateUI() {
 
     const buffsDiv = document.getElementById("buffs-list");
     let buffsHtml = "";
+    if ((state.poisonTimer || 0) > 0) buffsHtml += `<span class="buff-badge" style="border-color:var(--demonic); color:var(--demonic);">☣️ Zehir (${Math.ceil(state.poisonTimer)}s)</span>`;
     if ((state.buffs.heavenBlessTimer || 0) > 0) buffsHtml += `<span class="buff-badge" style="border-color:var(--righteous); color:var(--righteous);">😇 Göksel Kutsama (${Math.ceil(state.buffs.heavenBlessTimer)}s)</span>`;
     if ((state.buffs.bloodAltarTimer || 0) > 0) buffsHtml += `<span class="buff-badge" style="border-color:var(--demonic); color:var(--demonic);">😈 Kan Sunağı (${Math.ceil(state.buffs.bloodAltarTimer)}s)</span>`;
     if ((state.bloodSacrificeTimer || 0) > 0) buffsHtml += `<span class="buff-badge" style="border-color:var(--demonic); color:var(--demonic);">🩸 Kan Kurbanı (${Math.ceil(state.bloodSacrificeTimer)}s)</span>`;
@@ -738,7 +789,6 @@ function updateUI() {
     if (state.buffs.qiMultTimer > 0) buffsHtml += `<span class="buff-badge">💠 Qi Çarpanı (${Math.ceil(state.buffs.qiMultTimer)}s)</span>`;
     buffsDiv.innerHTML = buffsHtml || `<span style="color: var(--text-muted); font-style: italic;">Aktif etki yok</span>`;
 
-    // SAVAŞ & KILIÇ NİYETİ
     const c = state.combat;
     const frozenTag = (state.enemyFrozenTimer || 0) > 0 ? ` ⏳[DONDURULDU: ${Math.ceil(state.enemyFrozenTimer)}s]` : "";
     document.getElementById("enemy-name").textContent = c.enemyName + frozenTag;
@@ -775,8 +825,12 @@ function startGameLoop() {
         const planetCrystals = getPlanetCrystalRate();
         if (planetCrystals > 0) state.crystals = (state.crystals || 0) + planetCrystals * dt;
 
+        // OTOMATİK ATILIM & OTOMATİK SINAV KALKANI
         if (state.autoBreakthrough && (state.daoUpgrades.dao_auto_bt || 0) > 0 && !tribulationState.active) {
             if (state.subStageIndex < SUB_STAGES.length - 1 && state.qi >= getRequiredQi()) attemptBreakthrough();
+        }
+        if (tribulationState.active && (state.daoUpgrades.dao_auto_trib || 0) > 0) {
+            tribulationAction('shield');
         }
         if ((state.daoUpgrades.dao_auto_pagoda || 0) > 0 && state.pagodaFloor < 100) climbPagoda(true);
 
@@ -785,8 +839,14 @@ function startGameLoop() {
         if ((state.buffs.bloodAltarTimer || 0) > 0) state.buffs.bloodAltarTimer = Math.max(0, state.buffs.bloodAltarTimer - dt);
         if ((state.enemyFrozenTimer || 0) > 0) state.enemyFrozenTimer = Math.max(0, state.enemyFrozenTimer - dt);
         if ((state.bloodSacrificeTimer || 0) > 0) state.bloodSacrificeTimer = Math.max(0, state.bloodSacrificeTimer - dt);
+        if ((state.rebirthDomainCooldown || 0) > 0) state.rebirthDomainCooldown = Math.max(0, state.rebirthDomainCooldown - dt);
         if (state.dungeon.cooldown > 0) state.dungeon.cooldown = Math.max(0, state.dungeon.cooldown - dt);
         if (state.worldBoss.cooldown > 0) state.worldBoss.cooldown = Math.max(0, state.worldBoss.cooldown - dt);
+
+        if ((state.poisonTimer || 0) > 0) {
+            state.poisonTimer = Math.max(0, state.poisonTimer - dt);
+            state.hp = Math.max(1, state.hp - getPlayerStats().maxHp * 0.015 * dt);
+        }
 
         if (!state.abode.gardenReady) {
             state.abode.gardenTimer = Math.max(0, (state.abode.gardenTimer || 0) - dt * innerWorldSpeed);
