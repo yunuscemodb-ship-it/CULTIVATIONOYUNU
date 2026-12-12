@@ -1,5 +1,5 @@
 /* =====================================================================
-   OYUN MOTORU, SAVAŞ DURUŞLARI, İÇ DÜNYA EKOSİSTEMİ & KITA SAVAŞI (V11.0)
+   OYUN MOTORU, ELEMENTAL KOMBO, STAGGER, İSYAN SAVUNMASI & TAHT (V12.0)
    ===================================================================== */
 
 const SoundFX = {
@@ -46,14 +46,16 @@ function toggleSound() {
 }
 
 const DEFAULT_STATE = {
-    qi: 0, stones: 0, herbs: 0, cores: 0, scrolls: 0, contrib: 0, crystals: 0, daoPoints: 0,
+    qi: 0, stones: 0, herbs: 0, rareHerbs: 0, cores: 0, scrolls: 0, contrib: 0, crystals: 0, daoPoints: 0,
     rebirthCount: 0, ascensionLevel: 0, realmIndex: 0, subStageIndex: 0, heavenlySeals: 0,
     spiritRoot: "fire", spiritRootTier: 0,
     alchemyFlameIndex: 0, cauldronHeat: 50,
+    secretElixirs: { elixir_blood_ginseng: 0, elixir_sky_lotus: 0, elixir_nirvana_pill: 0 },
     combatStance: "balanced", daoHarmonyTimer: 0, warFormation: "spirit_siege",
-    swordIntent: 0, enemyFrozenTimer: 0, bloodSacrificeTimer: 0, poisonTimer: 0, rebirthDomainCooldown: 0,
+    swordIntent: 0, enemyStagger: 0, staggerBrokenTimer: 0, burnTimer: 0,
+    enemyFrozenTimer: 0, bloodSacrificeTimer: 0, poisonTimer: 0, rebirthDomainCooldown: 0,
     karma: 0, soulDevourActive: false, hp: 100, activeTitle: "",
-    stats: { totalClicks: 0, totalKills: 0 },
+    stats: { totalClicks: 0, totalKills: 0, maxCritHit: 0, rebellionsCrushed: 0 },
     achievements: {},
     techniques: { breathing: 0, focus: 0, meridian: 0, body_tempering: 0, void_scripture: 0, chaos_sutra: 0, eternal_dao_canon: 0, origin_scripture: 0 },
     meridians: {}, fusions: {},
@@ -65,15 +67,15 @@ const DEFAULT_STATE = {
     divineForge: { chaos_blade: 0, astral_armor: 0, spacetime_ring: 0 },
     runes: {}, planets: {}, constellations: {}, pagodaFloor: 0, abyssFloor: 0,
     innerWorld: { created: false, timeDilation: 1, buildings: { beast_ranch: 0, sage_academy: 0, divine_mine: 0 }, ecoTimer: 60 },
-    divineDecrees: {},
+    divineDecrees: {}, throneNodes: {},
     relics: {},
     laws: { law_sword: 0, law_time: 0, law_space: 0, law_life: 0 },
-    abode: { veinLevel: 0, gardenPlots: 1, gardenTimer: 45, gardenReady: false },
+    abode: { veinLevel: 0, gardenPlots: 1, gardenTimer: 45, gardenReady: false, fertilized: false },
     daoUpgrades: { dao_qi_root: 0, dao_comprehension: 0, dao_combat_soul: 0, dao_auto_bt: 0, dao_auto_pagoda: 0, dao_auto_trib: 0 },
     bloodlines: { chaos_dragon: 0, spacetime_physique: 0, eternal_star_body: 0 },
     autoBreakthrough: false, sect: null, sectRankIndex: 0, arenaRank: 0, debateWins: 0,
-    sectWars: {}, warTributeTimer: 60,
-    ownSect: { founded: false, disciples: 1, expeditionTimer: 0, expeditionType: null, guildRegions: 0, guildTimer: 60 },
+    sectWars: {}, warTributeTimer: 60, activeRebellion: null,
+    ownSect: { founded: false, disciples: 1, generals: {}, expeditionTimer: 0, expeditionType: null, guildRegions: 0, guildTimer: 60 },
     companion: { bonded: false, affection: 0, dualActive: false },
     dungeon: { active: false, step: 0, cooldown: 0 },
     worldBoss: { level: 1, hp: 15000, maxHp: 15000, cooldown: 0 },
@@ -106,6 +108,20 @@ function formatNum(num) {
 
 function getCurrentRoot() { return SPIRIT_ROOTS.find(r => r.id === state.spiritRoot) || SPIRIT_ROOTS[0]; }
 function getRootTierMult() { return 1 + (state.spiritRootTier || 0) * 0.45; }
+
+function getActiveRuneSets() {
+    const r = state.runes || {};
+    return {
+        crimsonThunder: !!r.rune_vampire && !!r.rune_thunder,
+        cosmicOmniscience: !!r.rune_wisdom && !!r.rune_annihilation
+    };
+}
+
+function getTimerSpeedMult() {
+    const innerWorldSpeed = state.innerWorld.created ? (state.innerWorld.timeDilation || 1) : 1;
+    const throneOverdrive = state.throneNodes?.throne_overdrive ? 2.0 : 1.0;
+    return innerWorldSpeed * throneOverdrive;
+}
 
 function rerollSpiritRoot() {
     if (state.stones < 250) return;
@@ -197,7 +213,8 @@ function getPlanetCrystalRate() {
     const creationStarMult = state.constellations.star_creation ? 3.0 : 1.0;
     const domainMult = getActiveLawDomains().allLawsDomain ? 2.5 : 1.0;
     const timeLordDecree = state.divineDecrees?.decree_timelord ? 4.0 : 1.0;
-    return rate * starBodyMult * achMult * creationStarMult * domainMult * timeLordDecree;
+    const throneSov = state.throneNodes?.throne_sovereign ? 3.5 : 1.0;
+    return rate * starBodyMult * achMult * creationStarMult * domainMult * timeLordDecree * throneSov;
 }
 
 function getAchievementBonuses() {
@@ -241,9 +258,11 @@ function getGlobalQiMultiplier() {
     const domainMult = getActiveLawDomains().allLawsDomain ? 2.5 : 1.0;
     const warEmpireMult = state.sectWars?.sky_sword_empire?.conquered ? 1.25 : 1.0;
     const warChaosMult = state.sectWars?.eternal_chaos_dynasty?.conquered ? 1.35 : 1.0;
+    const lotusElixirMult = 1 + (state.secretElixirs?.elixir_sky_lotus || 0) * 0.30;
+    const throneSov = state.throneNodes?.throne_sovereign ? 3.5 : 1.0;
     const achQiMult = getAchievementBonuses().qi;
 
-    return effectiveRootQi * meridianTechMult * chaosSutraMult * eternalCanonMult * originScriptureMult * primordialArtMult * originArtMult * daoMult * potionMult * heavenBlessMult * realmBonus * sealMult * ascendMult * pagodaMult * ringMult * starOriginMult * starCreationMult * starBodyMult * getPlanetQiMult() * dantianMult * niwanMult * shenqueMult * dualMult * relicMult * veinMult * bloodlineMult * debateMult * domainMult * warEmpireMult * warChaosMult * achQiMult;
+    return effectiveRootQi * meridianTechMult * chaosSutraMult * eternalCanonMult * originScriptureMult * primordialArtMult * originArtMult * daoMult * potionMult * heavenBlessMult * realmBonus * sealMult * ascendMult * pagodaMult * ringMult * starOriginMult * starCreationMult * starBodyMult * getPlanetQiMult() * dantianMult * niwanMult * shenqueMult * dualMult * relicMult * veinMult * bloodlineMult * debateMult * domainMult * warEmpireMult * warChaosMult * lotusElixirMult * throneSov * achQiMult;
 }
 
 function getQiPerSecond() {
@@ -274,6 +293,7 @@ function getPlayerStats() {
     const effectiveAtkRoot = 1 + (root.atkMult - 1) * rTierMult;
     const effectiveDefRoot = 1 + (root.defMult - 1) * rTierMult;
     const stance = COMBAT_STANCES[state.combatStance || "balanced"] || COMBAT_STANCES.balanced;
+    const runeSets = getActiveRuneSets();
 
     const realmObj = REALMS[state.realmIndex] || REALMS[0];
     const realmMult = realmObj.statMult * (1 + state.subStageIndex * 0.22);
@@ -293,6 +313,12 @@ function getPlayerStats() {
     const originArtMult = state.fusions.origin_annihilation_art ? 3.5 : 1.0;
     const achCombatMult = getAchievementBonuses().combat;
     const warGodDecree = state.divineDecrees?.decree_wargod ? 3.0 : 1.0;
+    const throneSov = state.throneNodes?.throne_sovereign ? 3.5 : 1.0;
+
+    const ginsengMult = 1 + (state.secretElixirs?.elixir_blood_ginseng || 0) * 0.25;
+    const nirvanaMult = 1 + (state.secretElixirs?.elixir_nirvana_pill || 0) * 0.35;
+    const crimsonSetAtk = runeSets.crimsonThunder ? 1.45 : 1.0;
+    const genFormDef = state.ownSect?.generals?.gen_formation ? 1.25 : 1.0;
 
     const warCrimsonMult = state.sectWars?.crimson_alliance?.conquered ? 1.20 : 1.0;
     const warChaosMult = state.sectWars?.eternal_chaos_dynasty?.conquered ? 1.35 : 1.0;
@@ -320,13 +346,13 @@ function getPlayerStats() {
 
     const swordTierMult = Math.pow(1.6, state.artifactTiers.spirit_sword || 0);
     const pendantTierMult = Math.pow(1.6, state.artifactTiers.jade_pendant || 0);
-    const commonMult = ascendMult * daoCombatMult * sealMult * pagodaMult * primordialArtMult * originArtMult * eternalCanonMult * originScriptureMult * starOriginMult * starCreationMult * starBodyMult * achCombatMult * niwanMult * shenqueMult * warChaosMult * warGodDecree;
+    const commonMult = ascendMult * daoCombatMult * sealMult * pagodaMult * primordialArtMult * originArtMult * eternalCanonMult * originScriptureMult * starOriginMult * starCreationMult * starBodyMult * achCombatMult * niwanMult * shenqueMult * warChaosMult * warGodDecree * throneSov;
 
-    const maxHp = Math.floor((100 * realmMult + (state.techniques.body_tempering || 0) * 40) * commonMult * effectiveDefRoot * astralArmorMult * starPhoenixMult * mingmenMult * relicBloodMult);
-    const atk = Math.floor((10 * realmMult + (state.artifacts.spirit_sword || 0) * 8 * swordTierMult) * commonMult * effectiveAtkRoot * stance.atkMult * warCrimsonMult * bloodSacrificeMult * bloodAltarMult * chaosBladeMult * swordPlanetMult * starDragonMult * annihRuneAtk * sectAtkMult * laogongMult * relicBloodMult * swordLawMult * dragonBloodMult * arenaMult);
-    const def = Math.floor((5 * realmMult + (state.techniques.body_tempering || 0) * 4 + (state.artifacts.jade_pendant || 0) * 5 * pendantTierMult) * commonMult * effectiveDefRoot * stance.defMult * astralArmorMult * starTortoiseMult * vajraDefMult * swordArrayDefMult);
-    const critChance = Math.max(1, 5 + stance.critBonus + (root.id === "wind" || root.id === "mutant_void" ? 12 : 0) + (state.meridians.yintang ? 12 : 0) + (state.sectRankIndex * 2) + (state.runes.rune_annihilation ? 15 : 0) + (state.constellations.star_reaper ? 20 : 0));
-    const critDmg = 1.8 + (state.laws.law_sword || 0) * 0.25 + (state.meridians.qihai ? 0.20 : 0) + (state.runes.rune_thunder ? 0.60 : 0) + (state.constellations.star_tiger ? 0.80 : 0) + (state.constellations.star_reaper ? 1.20 : 0);
+    const maxHp = Math.floor((100 * realmMult + (state.techniques.body_tempering || 0) * 40) * commonMult * effectiveDefRoot * astralArmorMult * starPhoenixMult * mingmenMult * relicBloodMult * nirvanaMult);
+    const atk = Math.floor((10 * realmMult + (state.artifacts.spirit_sword || 0) * 8 * swordTierMult) * commonMult * effectiveAtkRoot * stance.atkMult * warCrimsonMult * bloodSacrificeMult * bloodAltarMult * chaosBladeMult * swordPlanetMult * starDragonMult * annihRuneAtk * sectAtkMult * laogongMult * relicBloodMult * swordLawMult * dragonBloodMult * arenaMult * ginsengMult * crimsonSetAtk);
+    const def = Math.floor((5 * realmMult + (state.techniques.body_tempering || 0) * 4 + (state.artifacts.jade_pendant || 0) * 5 * pendantTierMult) * commonMult * effectiveDefRoot * stance.defMult * astralArmorMult * starTortoiseMult * vajraDefMult * swordArrayDefMult * nirvanaMult * genFormDef);
+    const critChance = (state.staggerBrokenTimer || 0) > 0 ? 100 : Math.max(1, 5 + stance.critBonus + (root.id === "wind" || root.id === "mutant_void" ? 12 : 0) + (state.meridians.yintang ? 12 : 0) + (state.sectRankIndex * 2) + (state.runes.rune_annihilation ? 15 : 0) + (state.constellations.star_reaper ? 20 : 0));
+    const critDmg = 1.8 + (state.laws.law_sword || 0) * 0.25 + (state.meridians.qihai ? 0.20 : 0) + (state.runes.rune_thunder ? 0.60 : 0) + (state.constellations.star_tiger ? 0.80 : 0) + (state.constellations.star_reaper ? 1.20 : 0) + ((state.secretElixirs?.elixir_nirvana_pill || 0) * 0.40) + (runeSets.cosmicOmniscience ? 1.0 : 0);
     const worldTreeRegen = state.spiritRoot === "mutant_worldtree" ? 2.0 : 1.0;
     const lifeLawRegen = (1 + (state.laws.law_life || 0) * 0.5) * starPhoenixMult * worldTreeRegen * stance.regenMult;
     const hpRegen = ((maxHp * 0.02) + (state.artifacts.jade_pendant || 0) * 1.5 * Math.pow(1.5, state.artifactTiers.jade_pendant || 0)) * lifeLawRegen;
@@ -350,6 +376,42 @@ function setWarFormation(formId) {
     triggerFullRender();
 }
 
+function recruitGeneral(genId) {
+    if (!state.ownSect.founded) return;
+    const gen = SECT_GENERALS_DATA.find(g => g.id === genId);
+    if (!gen || state.ownSect.generals?.[genId] || state.stones < gen.cost) return;
+    state.stones -= gen.cost;
+    if (!state.ownSect.generals) state.ownSect.generals = {};
+    state.ownSect.generals[genId] = true;
+    SoundFX.breakthrough();
+    addLog(`🎖️ <strong>${gen.name}</strong> tarikat ordusuna atandı! (${gen.bonusText})`, "log-break");
+    triggerFullRender(); updateUI();
+}
+
+function defendRebellion() {
+    if (!state.activeRebellion) return;
+    const reb = state.activeRebellion;
+    const pStats = getPlayerStats();
+    const form = WAR_FORMATIONS[state.warFormation || "spirit_siege"] || WAR_FORMATIONS.spirit_siege;
+    const genSwordBonus = state.ownSect?.generals?.gen_sword ? 0.40 : 0;
+    const armyBonus = (1 + (state.ownSect.disciples || 1) * 0.12 + genSwordBonus) * form.powerMult;
+    const totalPower = (pStats.atk + pStats.def) * armyBonus;
+
+    if (totalPower >= reb.reqPower * 0.85) {
+        state.activeRebellion = null;
+        if (!state.stats) state.stats = {};
+        state.stats.rebellionsCrushed = (state.stats.rebellionsCrushed || 0) + 1;
+        state.scrolls += 1; state.crystals = (state.crystals || 0) + 3;
+        SoundFX.breakthrough();
+        addLog(`🛡️🏆 <strong>İSYAN BASTIRILDI!</strong> ${reb.sectName} karşı saldırısı püskürtüldü! (+1 Parşömen, +3 Kristal)`, "log-ascend");
+    } else {
+        state.hp = Math.max(1, state.hp * 0.45);
+        SoundFX.deviation();
+        addLog(`💥 Savunma hattı zorlandı! Daha fazla güç topla (Gereken: ~${formatNum(reb.reqPower * 0.85)})`, "log-danger");
+    }
+    triggerFullRender(); updateUI();
+}
+
 function attackRivalSect(sectId) {
     if (!state.ownSect.founded) return;
     const target = RIVAL_SECTS_WAR.find(x => x.id === sectId);
@@ -361,7 +423,8 @@ function attackRivalSect(sectId) {
     const pStats = getPlayerStats();
     const form = WAR_FORMATIONS[state.warFormation || "spirit_siege"] || WAR_FORMATIONS.spirit_siege;
     const academyBonus = (state.innerWorld?.created && state.innerWorld?.buildings?.sage_academy) ? (state.innerWorld.buildings.sage_academy * 0.15) : 0;
-    const armyBonus = (1 + (state.ownSect.disciples || 1) * 0.12 + academyBonus) * form.powerMult;
+    const genSwordBonus = state.ownSect?.generals?.gen_sword ? 0.40 : 0;
+    const armyBonus = (1 + (state.ownSect.disciples || 1) * 0.12 + academyBonus + genSwordBonus) * form.powerMult;
     const totalPower = (pStats.atk + pStats.def) * armyBonus;
     const reqPower = Math.floor(target.basePower * Math.pow(2.4, prog.stage));
 
@@ -415,6 +478,45 @@ function enactDivineDecree(id) {
         addLog(`🌠👑 <strong>İLAHİ KANUN MÜHÜRLENDİ: ${dec.name}!</strong> (${dec.bonusText})`, "log-ascend");
         triggerFullRender(); updateUI();
     }
+}
+
+function unlockThroneNode(id) {
+    const node = ASCENSION_THRONE_TREE.find(x => x.id === id);
+    if (!node || state.throneNodes?.[id] || (state.ascensionLevel || 0) < node.reqAscend) return;
+    if ((state[node.currency] || 0) >= node.cost) {
+        state[node.currency] -= node.cost;
+        if (!state.throneNodes) state.throneNodes = {};
+        state.throneNodes[id] = true;
+        SoundFX.breakthrough();
+        addLog(`👑🌌 <strong>GÖKSEL TAHT YETENEĞİ AÇILDI: ${node.name}!</strong> (${node.bonusText})`, "log-ascend");
+        triggerFullRender(); updateUI();
+    }
+}
+
+function fertilizeGarden() {
+    if (state.abode.fertilized || state.stones < 150) return;
+    state.stones -= 150;
+    state.abode.fertilized = true;
+    SoundFX.upgrade();
+    addLog(`✨ Bahçe toprağı Ruh Taşı tozuyla gübrelendi! Bu hasatta Mutasyonlu Nadir Bitki yetişecek.`, "log-alchemy");
+    triggerFullRender(); updateUI();
+}
+
+function craftSecretElixir(id) {
+    const el = SECRET_ELIXIRS_DATA.find(x => x.id === id);
+    if (!el || (state.rareHerbs || 0) < el.rareHerbCost) return;
+    if (el.coreCost && state.cores < el.coreCost) return;
+    if (el.crystalCost && (state.crystals || 0) < el.crystalCost) return;
+
+    state.rareHerbs -= el.rareHerbCost;
+    if (el.coreCost) state.cores -= el.coreCost;
+    if (el.crystalCost) state.crystals -= el.crystalCost;
+
+    if (!state.secretElixirs) state.secretElixirs = {};
+    state.secretElixirs[id] = (state.secretElixirs[id] || 0) + 1;
+    SoundFX.breakthrough();
+    addLog(`⚗️👑 <strong>GİZLİ İKSİR DAMITILDI: ${el.name}!</strong> (${el.bonusText} - Kalıcı)`, "log-ascend");
+    triggerFullRender(); updateUI();
 }
 
 function calcBulkPurchase(baseCost, scale, currentLvl, availableCurrency, mode, maxLvl = Infinity) {
@@ -512,7 +614,8 @@ function ascendToUpperRealm() {
     if (state.realmIndex !== REALMS.length - 1 || state.subStageIndex !== SUB_STAGES.length - 1 || state.qi < req) return;
     state.qi -= req;
     state.ascensionLevel = (state.ascensionLevel || 0) + 1;
-    state.realmIndex = 0; state.subStageIndex = 0;
+    state.realmIndex = state.throneNodes?.throne_headstart ? 1 : 0;
+    state.subStageIndex = 0;
     const gainedCrystals = state.ascensionLevel * 15;
     state.crystals = (state.crystals || 0) + gainedCrystals;
     state.hp = getPlayerStats().maxHp;
@@ -628,24 +731,43 @@ function getSkillIntentCost(baseCost) {
 function useCombatSkill(skill) {
     if ((state.swordIntent || 0) <= 0) return;
     const pStats = getPlayerStats();
+    const root = getCurrentRoot();
     const costSlash = getSkillIntentCost(35);
     const costFreeze = getSkillIntentCost(50);
     const costBlood = getSkillIntentCost(40);
 
     if (skill === "slash" && state.swordIntent >= costSlash) {
         state.swordIntent -= costSlash; state.daoHarmonyTimer = 0;
-        const dmg = Math.floor(pStats.atk * 6.0);
+        // Elemental Rezonans: Ateş/Yıldırım kökü veya Hücum duruşu ile ekstra yakma & stagger
+        const isFlameResonance = root.element === "flame" || state.combatStance === "offensive";
+        const mult = isFlameResonance ? 8.0 : 6.0;
+        const dmg = Math.floor(pStats.atk * mult);
         state.combat.enemyHp = Math.max(1, state.combat.enemyHp - dmg);
-        SoundFX.thunder(); addLog(`⚡ <strong>GÖK YARAN KILIÇ DALGASI!</strong> Rakibe <strong>${formatNum(dmg)}</strong> saf kılıç hasarı vurdun!`, "log-ascend");
+        state.enemyStagger = Math.min(100, (state.enemyStagger || 0) + 35);
+        if (isFlameResonance) state.burnTimer = 5;
+        SoundFX.thunder();
+        addLog(`⚡ <strong>GÖK YARAN KILIÇ DALGASI!</strong> ${isFlameResonance ? "[🔥 ELEMENTAL REZONANS]" : ""} Rakibe <strong>${formatNum(dmg)}</strong> hasar vurdun!`, "log-ascend");
     } else if (skill === "freeze" && state.swordIntent >= costFreeze) {
         state.swordIntent -= costFreeze; state.daoHarmonyTimer = 0;
-        state.enemyFrozenTimer = 6;
-        SoundFX.upgrade(); addLog(`⏳ <strong>ZAMAN DONDURMA!</strong> Düşman 6 saniye boyunca hareketsiz kaldı!`, "log-event");
+        const isSpaceResonance = root.element === "spacetime";
+        state.enemyFrozenTimer = isSpaceResonance ? 9 : 6;
+        state.enemyStagger = Math.min(100, (state.enemyStagger || 0) + 25);
+        SoundFX.upgrade();
+        addLog(`⏳ <strong>ZAMAN DONDURMA!</strong> ${isSpaceResonance ? "[🌀 BOYUT REZONANSI]" : ""} Düşman ${state.enemyFrozenTimer} saniye donduruldu!`, "log-event");
     } else if (skill === "blood" && state.swordIntent >= costBlood) {
         state.swordIntent -= costBlood; state.daoHarmonyTimer = 0;
-        state.hp = Math.max(1, state.hp * 0.75);
+        const isLifeResonance = root.element === "life";
+        if (!isLifeResonance) state.hp = Math.max(1, state.hp * 0.75);
+        else state.hp = Math.min(pStats.maxHp, state.hp + pStats.maxHp * 0.25);
         state.bloodSacrificeTimer = 15;
-        SoundFX.deviation(); addLog(`🩸 <strong>KAN KURBANI!</strong> 15 saniye boyunca Saldırı Gücün 2.5x katlandı!`, "log-danger");
+        SoundFX.deviation();
+        addLog(`🩸 <strong>KAN KURBANI!</strong> ${isLifeResonance ? "[🌿 YAŞAM REZONANSI: Can Yenilendi]" : ""} 15 sn Saldırı Gücün 2.5x katlandı!`, "log-danger");
+    }
+
+    if ((state.enemyStagger || 0) >= 100 && (state.staggerBrokenTimer || 0) <= 0) {
+        state.enemyStagger = 0;
+        state.staggerBrokenTimer = 5;
+        addLog(`💥👑 <strong>DENGE KIRILDI (STAGGER BREAK)!</strong> Rakip savunmasız kaldı; 5 sn boyunca tüm vuruşlar %100 KRİTİK!`, "log-break");
     }
     updateUI();
 }
@@ -818,8 +940,15 @@ function harvestGarden() {
     if (!state.abode.gardenReady) return;
     const baseYield = (state.abode.gardenPlots || 1) * 4 + (state.laws.law_life || 0) * 2;
     state.herbs += baseYield; state.abode.gardenReady = false;
+    let rareMsg = "";
+    if (state.abode.fertilized) {
+        state.abode.fertilized = false;
+        const gainedRare = 1 + Math.floor((state.abode.gardenPlots || 1) / 3);
+        state.rareHerbs = (state.rareHerbs || 0) + gainedRare;
+        rareMsg = ` & <strong>+${gainedRare} 🌸 Mutasyonlu Nadir Bitki</strong>`;
+    }
     state.abode.gardenTimer = Math.round(45 * getCooldownMultiplier());
-    SoundFX.upgrade(); addLog(`🌿 Bahçenden <strong>+${baseYield} Ruhani Bitki</strong> hasat ettin!`, "log-alchemy");
+    SoundFX.upgrade(); addLog(`🌿 Bahçenden <strong>+${baseYield} Ruhani Bitki</strong>${rareMsg} hasat ettin!`, "log-alchemy");
     triggerFullRender(); updateUI();
 }
 
@@ -844,6 +973,7 @@ function useLightningTalisman() {
     state.talismans.lightning_talisman--; SoundFX.thunder();
     const dmg = Math.max(100, Math.floor(state.combat.enemyMaxHp * 0.45));
     state.combat.enemyHp = Math.max(1, state.combat.enemyHp - dmg);
+    state.enemyStagger = Math.min(100, (state.enemyStagger || 0) + 40);
     addLog(`⚡ <strong>Yıldırım Tılsımı</strong> patladı! Rakibe <strong>${formatNum(dmg)}</strong> hasar vuruldu!`, "log-combat");
     updateUI();
 }
@@ -852,8 +982,10 @@ function attackWorldBoss() {
     if (state.worldBoss.cooldown > 0) return;
     const pStats = getPlayerStats();
     const wb = state.worldBoss;
-    const dmg = Math.floor(pStats.atk * 3.5);
+    const staggerMult = (state.staggerBrokenTimer || 0) > 0 ? 1.5 : 1.0;
+    const dmg = Math.floor(pStats.atk * 3.5 * staggerMult);
     wb.hp -= dmg; wb.cooldown = Math.round(25 * getCooldownMultiplier());
+    state.enemyStagger = Math.min(100, (state.enemyStagger || 0) + 35);
     SoundFX.thunder();
     if (wb.hp <= 0) {
         const rewardScrolls = wb.level, rewardCores = wb.level * 3, rewardCrystals = wb.level * 2;
@@ -915,7 +1047,7 @@ function awakenBloodline(id) {
 function foundOwnSect() {
     if (state.ownSect.founded || state.sectRankIndex < 4 || state.stones < 1000) return;
     state.stones -= 1000; state.ownSect.founded = true; state.ownSect.disciples = 2;
-    SoundFX.breakthrough(); addLog(`👑 <strong>GÖKSEL DAO TARİKATI KURULDU!</strong> Kıta Savaşı Cephesi açıldı.`, "log-break");
+    SoundFX.breakthrough(); addLog(`👑 <strong>GÖKSEL DAO TARİKATI KURULDU!</strong> Kıta Savaşı & General Atama açıldı.`, "log-break");
     triggerFullRender(); updateUI();
 }
 function recruitDisciple() {
@@ -980,7 +1112,8 @@ function craftPotion(id) {
     const rootAlchemy = getCurrentRoot().alchemyBonus;
     const karmaAlchemyBonus = state.karma > 0 ? (1 + state.karma / 400) : 1.0;
     const decreeMult = hasAlchemyDecree ? 2.5 : 1.0;
-    const totalAlchemyMult = (state.sect === "jade_alchemy" ? 1.4 : 1.0) * karmaAlchemyBonus * flame.mult * qualityMult * rootAlchemy * decreeMult;
+    const genAlchMult = state.ownSect?.generals?.gen_alchemy ? 1.35 : 1.0;
+    const totalAlchemyMult = (state.sect === "jade_alchemy" ? 1.4 : 1.0) * karmaAlchemyBonus * flame.mult * qualityMult * rootAlchemy * decreeMult * genAlchMult;
     SoundFX.upgrade();
 
     if (pot.type === "breakthrough_boost") {
@@ -1110,6 +1243,10 @@ function spawnEnemy() {
         ? ENEMY_AFFIXES[1 + Math.floor(Math.random() * (ENEMY_AFFIXES.length - 1))]
         : ENEMY_AFFIXES[0];
 
+    state.enemyStagger = 0;
+    state.staggerBrokenTimer = 0;
+    state.burnTimer = 0;
+
     const maxHp = Math.floor(t.hp * affix.hpMult);
     Object.assign(state.combat, {
         affixId: affix.id,
@@ -1129,6 +1266,7 @@ function processCombatTick() {
     const pStats = getPlayerStats();
     const c = state.combat;
     const domains = getActiveLawDomains();
+    const runeSets = getActiveRuneSets();
     const stance = state.combatStance || "balanced";
     c.strikeCount = (c.strikeCount || 0) + 1;
 
@@ -1136,9 +1274,18 @@ function processCombatTick() {
     const isCrit = Math.random() * 100 < pStats.critChance;
     const critMult = isCrit ? pStats.critDmg : 1.0;
 
-    // Hücum Duruşu kritiklerde +8 ekstra Kılıç Niyeti kazandırır
     const intentGain = 12 + (stance === "offensive" && isCrit ? 8 : 0);
     state.swordIntent = Math.min(100, (state.swordIntent || 0) + intentGain);
+
+    // Denge (Stagger) birikimi
+    if ((state.staggerBrokenTimer || 0) <= 0) {
+        state.enemyStagger = Math.min(100, (state.enemyStagger || 0) + (isCrit ? 18 : 8));
+        if (state.enemyStagger >= 100) {
+            state.enemyStagger = 0;
+            state.staggerBrokenTimer = 5;
+            addLog(`💥 <strong>DENGE KIRILDI!</strong> Rakip 5 sn savunmasız (%100 Kritik)!`, "log-break");
+        }
+    }
 
     let dragonBreathDmg = 0;
     let extraMsg = isCrit ? " [KRİTİK]" : "";
@@ -1149,11 +1296,28 @@ function processCombatTick() {
 
     const effectiveEnemyDef = domains.swordSpaceDomain ? Math.floor(c.enemyDef * 0.4) : c.enemyDef;
     const ironhideFactor = c.affixId === "ironhide" ? 0.65 : 1.0;
-    const totalDealt = Math.max(1, Math.floor((((pStats.atk + beastDmg) * critMult) + dragonBreathDmg - effectiveEnemyDef) * ironhideFactor));
+    const staggerBonus = (state.staggerBrokenTimer || 0) > 0 ? 1.35 : 1.0;
+    const totalDealt = Math.max(1, Math.floor(((((pStats.atk + beastDmg) * critMult) + dragonBreathDmg - effectiveEnemyDef) * ironhideFactor) * staggerBonus));
     c.enemyHp -= totalDealt;
 
-    if (state.runes.rune_vampire) state.hp = Math.min(pStats.maxHp, state.hp + totalDealt * 0.08);
-    if (state.runes.rune_wisdom) state.qi += getClickQi();
+    if (isCrit && totalDealt > (state.stats?.maxCritHit || 0)) {
+        if (!state.stats) state.stats = {};
+        state.stats.maxCritHit = totalDealt;
+    }
+
+    if ((state.burnTimer || 0) > 0) {
+        const burnDmg = Math.max(1, Math.floor(pStats.atk * 0.6));
+        c.enemyHp -= burnDmg;
+    }
+
+    if (state.runes.rune_vampire) {
+        const vampRatio = runeSets.crimsonThunder ? 0.15 : 0.08;
+        state.hp = Math.min(pStats.maxHp, state.hp + totalDealt * vampRatio);
+    }
+    if (state.runes.rune_wisdom) {
+        const wisdomMult = runeSets.cosmicOmniscience ? 3 : 1;
+        state.qi += getClickQi() * wisdomMult;
+    }
 
     if (c.enemyHp <= 0) {
         if (!state.stats) state.stats = { totalClicks: 0, totalKills: 0 };
@@ -1185,13 +1349,12 @@ function processCombatTick() {
         checkAchievements(); spawnEnemy(); return;
     }
 
-    if ((state.enemyFrozenTimer || 0) <= 0) {
+    if ((state.enemyFrozenTimer || 0) <= 0 && (state.staggerBrokenTimer || 0) <= 0) {
         const berserkMult = (c.affixId === "berserk" && c.enemyHp < c.enemyMaxHp * 0.35) ? 1.75 : 1.0;
         const vulnMult = (stance === "offensive" && state.hp < pStats.maxHp * 0.30) ? 1.25 : 1.0;
         const incomingDmg = Math.max(1, Math.floor((c.enemyAtk * berserkMult * vulnMult) - pStats.def));
         state.hp -= incomingDmg;
 
-        // Savunma Duruşu hasarın %20'sini geri yansıtır
         if (stance === "defensive") {
             const reflectDmg = Math.max(1, Math.floor(incomingDmg * 0.20));
             c.enemyHp = Math.max(1, c.enemyHp - reflectDmg);
@@ -1262,14 +1425,17 @@ function doRebirth() {
         rebirthCount: state.rebirthCount + 1,
         heavenlySeals: state.heavenlySeals,
         ascensionLevel: state.ascensionLevel,
+        realmIndex: state.throneNodes?.throne_headstart ? 1 : 0,
         spiritRoot: state.spiritRoot,
         spiritRootTier: state.spiritRootTier,
         alchemyFlameIndex: state.alchemyFlameIndex,
+        secretElixirs: { ...state.secretElixirs },
         crystals: state.crystals,
         relics: { ...state.relics },
         planets: { ...state.planets },
         constellations: { ...state.constellations },
         divineDecrees: { ...state.divineDecrees },
+        throneNodes: { ...state.throneNodes },
         pagodaFloor: state.pagodaFloor,
         abyssFloor: state.abyssFloor,
         debateWins: state.debateWins,
@@ -1313,7 +1479,7 @@ function triggerRandomEvent() {
     setTimeout(() => { toast.style.display = "none"; }, 25000);
 }
 
-const SAVE_KEY = "xianxia_cultivation_save_v11";
+const SAVE_KEY = "xianxia_cultivation_save_v12";
 
 function saveGame(manual = false) {
     state.lastSaveTime = Date.now();
@@ -1325,8 +1491,26 @@ function saveGame(manual = false) {
 
 function closeOfflineModal() { document.getElementById("offline-modal").classList.remove("open"); }
 
+function openStatsModal() {
+    const pStats = getPlayerStats();
+    const qps = getQiPerSecond();
+    const crystalRate = getPlanetCrystalRate();
+    const s = state.stats || {};
+    document.getElementById("stats-modal-content").innerHTML = `
+        <div>💠 Toplam Qi Çarpanı: <strong style="color:var(--jade);">x${formatNum(getGlobalQiMultiplier())}</strong></div>
+        <div>⚡ Saniyelik Qi Akışı: <strong style="color:var(--jade);">+${formatNum(qps)}/sn</strong></div>
+        <div>🌠 İlahi Kristal Hızı: <strong style="color:var(--immortal-cyan);">+${crystalRate.toFixed(2)}/sn</strong></div>
+        <div>⚔️ Toplam Savaş Gücü: <strong style="color:var(--gold-bright);">${formatNum(pStats.atk + pStats.def)}</strong></div>
+        <div>💥 En Yüksek Kritik Vuruş: <strong style="color:#ff9f9e;">${formatNum(s.maxCritHit || 0)}</strong></div>
+        <div>🧘 Toplam Meditasyon: <strong>${s.totalClicks || 0}</strong> | 🗡️ Zafer: <strong>${s.totalKills || 0}</strong></div>
+        <div>🛡️ Bastırılan İsyan: <strong>${s.rebellionsCrushed || 0}</strong> | ☯️ Reenkarnasyon: <strong>${state.rebirthCount || 0}</strong></div>
+    `;
+    document.getElementById("stats-modal").classList.add("open");
+}
+function closeStatsModal() { document.getElementById("stats-modal").classList.remove("open"); }
+
 function loadGame() {
-    const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem("xianxia_cultivation_save_v10") || localStorage.getItem("xianxia_cultivation_save_v9") || localStorage.getItem("xianxia_cultivation_save_v8");
+    const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem("xianxia_cultivation_save_v11") || localStorage.getItem("xianxia_cultivation_save_v10") || localStorage.getItem("xianxia_cultivation_save_v9");
     if (!raw) {
         addLog("🌌 Ölümsüzlük yolundaki ilk adımını attın. Meditasyon yaparak evrendeki Qi'yi hisset.", "log-qi");
         return;
@@ -1337,6 +1521,7 @@ function loadGame() {
             ...DEFAULT_STATE, ...parsed,
             stats: { ...DEFAULT_STATE.stats, ...(parsed.stats || {}) },
             achievements: { ...(parsed.achievements || {}) },
+            secretElixirs: { ...DEFAULT_STATE.secretElixirs, ...(parsed.secretElixirs || {}) },
             techniques: { ...DEFAULT_STATE.techniques, ...(parsed.techniques || {}) },
             meridians: { ...(parsed.meridians || {}) },
             fusions: { ...(parsed.fusions || {}) },
@@ -1350,13 +1535,14 @@ function loadGame() {
             constellations: { ...(parsed.constellations || {}) },
             innerWorld: { ...DEFAULT_STATE.innerWorld, ...(parsed.innerWorld || {}), buildings: { ...DEFAULT_STATE.innerWorld.buildings, ...(parsed.innerWorld?.buildings || {}) } },
             divineDecrees: { ...(parsed.divineDecrees || {}) },
+            throneNodes: { ...(parsed.throneNodes || {}) },
             relics: { ...(parsed.relics || {}) },
             laws: { ...DEFAULT_STATE.laws, ...(parsed.laws || {}) },
             abode: { ...DEFAULT_STATE.abode, ...(parsed.abode || {}) },
             daoUpgrades: { ...DEFAULT_STATE.daoUpgrades, ...(parsed.daoUpgrades || {}) },
             bloodlines: { ...DEFAULT_STATE.bloodlines, ...(parsed.bloodlines || {}) },
             sectWars: { ...(parsed.sectWars || {}) },
-            ownSect: { ...DEFAULT_STATE.ownSect, ...(parsed.ownSect || {}) },
+            ownSect: { ...DEFAULT_STATE.ownSect, ...(parsed.ownSect || {}), generals: { ...(parsed.ownSect?.generals || {}) } },
             companion: { ...DEFAULT_STATE.companion, ...(parsed.companion || {}) },
             dungeon: { ...DEFAULT_STATE.dungeon, ...(parsed.dungeon || {}), active: false },
             worldBoss: { ...DEFAULT_STATE.worldBoss, ...(parsed.worldBoss || {}) },
@@ -1403,7 +1589,7 @@ function importSaveCode() {
 }
 function hardReset() {
     if (confirm("Tüm ruhani ilerlemen silinecek. Emin misin?")) {
-        localStorage.removeItem(SAVE_KEY); localStorage.removeItem("xianxia_cultivation_save_v10"); localStorage.removeItem("xianxia_cultivation_save_v9");
+        localStorage.removeItem(SAVE_KEY); localStorage.removeItem("xianxia_cultivation_save_v11"); localStorage.removeItem("xianxia_cultivation_save_v10");
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
         clearLog(); addLog("🔄 Evren yeniden yaratıldı. Yolculuğuna sıfırdan başlıyorsun.", "log-danger");
         triggerFullRender(); updateUI();

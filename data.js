@@ -1,5 +1,5 @@
 /* =====================================================================
-   OYUN VERİLERİ, 16 GELİŞİM AŞAMASI, İÇ DÜNYA EKOSİSTEMİ & SAVAŞ (V11.0)
+   OYUN VERİLERİ, KAN SOYLARI, GENERALLER, RÜN SETLERİ & TAHT AĞACI (V12.0)
    ===================================================================== */
 
 const SUB_STAGES = [
@@ -31,15 +31,15 @@ const REALMS = [
 const ROOT_TIERS = ["Ölümlü", "Yeryüzü", "Göksel", "İlahi", "Ebedi"];
 
 const SPIRIT_ROOTS = [
-    { id: "fire",      name: "🔥 Kızıl Alev Ruh Kökü",       qiMult: 1.15, atkMult: 1.35, defMult: 1.00, alchemyBonus: 1.35, synergyDesc: "+%35 Saldırı & Simya Ateşi Gücü" },
-    { id: "water",     name: "💧 Derin Okyanus Ruh Kökü",    qiMult: 1.25, atkMult: 1.00, defMult: 1.30, alchemyBonus: 1.15, synergyDesc: "+%25 Qi Üretimi & +%30 Savunma" },
-    { id: "earth",     name: "⛰️ Kadim Toprak Ruh Kökü",     qiMult: 1.10, atkMult: 1.10, defMult: 1.45, alchemyBonus: 1.00, synergyDesc: "+%45 Savunma & Maksimum Can" },
-    { id: "wind",      name: "🌪️ Gök Rüzgarı Ruh Kökü",      qiMult: 1.30, atkMult: 1.20, defMult: 1.05, alchemyBonus: 1.00, synergyDesc: "+%30 Pasif Qi & +%10 Kritik Şansı" },
-    { id: "lightning", name: "⚡ Mor Yıldırım Ruh Kökü",     qiMult: 1.25, atkMult: 1.40, defMult: 1.10, alchemyBonus: 1.10, synergyDesc: "+%40 Saldırı & Sınav Direnci" },
-    { id: "chaos",     name: "🌀 İlkel Kaos Ruh Kökü",       qiMult: 1.65, atkMult: 1.55, defMult: 1.55, alchemyBonus: 1.50, synergyDesc: "EFSANEVİ: Tüm Güçler & Qi +%55+" },
-    { id: "mutant_annihilation", name: "⚡🔥 İlahi Yıkım Ruh Kökü",    mutant: true, qiMult: 1.85, atkMult: 2.25, defMult: 1.45, alchemyBonus: 1.60, synergyDesc: "MUTANT: +125% Saldırı, +85% Qi & Sınav Koruması" },
-    { id: "mutant_worldtree",    name: "🌿💧 Kadim Yaşam Ağacı Kökü",  mutant: true, qiMult: 2.15, atkMult: 1.55, defMult: 2.20, alchemyBonus: 2.25, synergyDesc: "MUTANT: +115% Qi, +120% Can/Savunma & +125% Simya" },
-    { id: "mutant_void",         name: "🌀🌪️ Boşluk Yırtan Ruh Kökü",  mutant: true, qiMult: 2.45, atkMult: 1.95, defMult: 1.80, alchemyBonus: 1.75, synergyDesc: "MUTANT: +145% Qi, +15% Kritik & Hızlı Bekleme" }
+    { id: "fire",      element: "flame",     name: "🔥 Kızıl Alev Ruh Kökü",       qiMult: 1.15, atkMult: 1.35, defMult: 1.00, alchemyBonus: 1.35, synergyDesc: "+%35 Saldırı & Simya Ateşi Gücü" },
+    { id: "water",     element: "life",      name: "💧 Derin Okyanus Ruh Kökü",    qiMult: 1.25, atkMult: 1.00, defMult: 1.30, alchemyBonus: 1.15, synergyDesc: "+%25 Qi Üretimi & +%30 Savunma" },
+    { id: "earth",     element: "life",      name: "⛰️ Kadim Toprak Ruh Kökü",     qiMult: 1.10, atkMult: 1.10, defMult: 1.45, alchemyBonus: 1.00, synergyDesc: "+%45 Savunma & Maksimum Can" },
+    { id: "wind",      element: "spacetime", name: "🌪️ Gök Rüzgarı Ruh Kökü",      qiMult: 1.30, atkMult: 1.20, defMult: 1.05, alchemyBonus: 1.00, synergyDesc: "+%30 Pasif Qi & +%12 Kritik Şansı" },
+    { id: "lightning", element: "flame",     name: "⚡ Mor Yıldırım Ruh Kökü",     qiMult: 1.25, atkMult: 1.40, defMult: 1.10, alchemyBonus: 1.10, synergyDesc: "+%40 Saldırı & Sınav Direnci" },
+    { id: "chaos",     element: "spacetime", name: "🌀 İlkel Kaos Ruh Kökü",       qiMult: 1.65, atkMult: 1.55, defMult: 1.55, alchemyBonus: 1.50, synergyDesc: "EFSANEVİ: Tüm Güçler & Qi +%55+" },
+    { id: "mutant_annihilation", element: "flame",     name: "⚡🔥 İlahi Yıkım Ruh Kökü",    mutant: true, qiMult: 1.85, atkMult: 2.25, defMult: 1.45, alchemyBonus: 1.60, synergyDesc: "MUTANT: +125% Saldırı, +85% Qi & Sınav Koruması" },
+    { id: "mutant_worldtree",    element: "life",      name: "🌿💧 Kadim Yaşam Ağacı Kökü",  mutant: true, qiMult: 2.15, atkMult: 1.55, defMult: 2.20, alchemyBonus: 2.25, synergyDesc: "MUTANT: +115% Qi, +120% Can/Savunma & +125% Simya" },
+    { id: "mutant_void",         element: "spacetime", name: "🌀🌪️ Boşluk Yırtan Ruh Kökü",  mutant: true, qiMult: 2.45, atkMult: 1.95, defMult: 1.80, alchemyBonus: 1.75, synergyDesc: "MUTANT: +145% Qi, +15% Kritik & Hızlı Bekleme" }
 ];
 
 const ROOT_MUTATIONS = [
@@ -65,6 +65,13 @@ const SECTS_DATA = [
 const SECT_RANKS = ["Dış Öğrenci", "İç Öğrenci", "Çekirdek Öğrenci", "Tarikat Yaşlısı", "Büyük Üstat"];
 const ARENA_TITLES = ["Kıta Şampiyonu", "İlahi Yıldız Lordu", "Göksel İmparator", "Kaos Hükümdarı", "Ebedi Dao Atası"];
 const ARTIFACT_TIERS = ["Ölümlü", "Ruhani", "Göksel", "İlahi", "Kaos", "Ebedi"];
+
+// V12.0 TARİKAT GENERALLERİ
+const SECT_GENERALS_DATA = [
+    { id: "gen_sword", name: "⚔️ General Kılıç Ustası Zhao", cost: 3500, desc: "Kıta savaşı ordusunun saldırı gücünü +%40 artırır ve isyan bastırma süresini uzatır.", bonusText: "Ordu Gücü +%40 & +15 sn Savunma Süresi" },
+    { id: "gen_alchemy", name: "⚗️ Başhekim Simyacı Yun", cost: 4500, desc: "Kazan sıcaklığını dengelemeye yardımcı olur ve simya verimini +%35 artırır.", bonusText: "Simya Gücü +%35 & Otomatik Isı Dengesi" },
+    { id: "gen_formation", name: "🔯 Formasyon Mimarı Mo", cost: 6000, desc: "Fethedilen bölgelerin haraç gelirini %50 artırır ve savunmayı güçlendirir.", bonusText: "Kıtasal Haraç x1.5 & Savunma +%25" }
+];
 
 const TECHNIQUES_DATA = [
     { id: "breathing", name: "Göksel Nefes Tekniği", desc: "Doğadaki ruhani enerjiyi pasif olarak emmeni sağlar.", baseCost: 12, costScale: 1.32, currency: "qi", effectText: lvl => `+${formatNum(lvl * 1.5)} Temel Qi/sn` },
@@ -102,7 +109,6 @@ const FORMATIONS_DATA = [
     { id: "sword_array", name: "⚔️ On Bin Kılıç Koruma Dizilimi", desc: "Göksel Sınav yıldırımlarını saptırır ve savunmanı artırır.", baseCost: 220, costScale: 1.85, currency: "stones", effectText: lvl => `Sınav Direnci: -%${Math.min(50, lvl * 6)} Hasar | Savunma x${(1 + lvl * 0.25).toFixed(2)}` }
 ];
 
-// V11.0 DANTİAN İÇ DÜNYA EKOSİSTEMİ YAPILARI
 const INNER_WORLD_BUILDINGS = [
     { id: "beast_ranch", name: "🐉 İç Dünya Ruhani Canavar Çiftliği", desc: "İç dünyanda nadir ruhani canavarlar yetiştirerek her dakika Canavar Çekirdeği üretir.", baseCost: 3, costScale: 1.8, currency: "crystals", effectText: lvl => lvl > 0 ? `+${lvl * 2} Çekirdek / dk` : "İnşa Edilmedi" },
     { id: "sage_academy", name: "🏛️ Ölümsüz Bilge Akademisi", desc: "Tarikat öğrencilerini zaman hızlandırmalı alanda eğitir ve Katkı üretir.", baseCost: 4, costScale: 1.85, currency: "crystals", effectText: lvl => lvl > 0 ? `+${lvl * 15} Katkı / dk & Ordu Gücü +%${lvl * 15}` : "İnşa Edilmedi" },
@@ -122,6 +128,13 @@ const POTIONS_DATA = [
     { id: "immortal_origin_pill", name: "🌌 Ebedi Kaynak İlahi İksiri", desc: "Atılım şansını +%40 artırır, anında +35% Qi verir ve Canı tamamen doldurur.", cost: { herbs: 120, cores: 8, crystals: 2 }, type: "origin_pill" }
 ];
 
+// V12.0 GİZLİ SİMYA TARİFLERİ (MUTASYONLU BİTKİLERLE KALICI STAT)
+const SECRET_ELIXIRS_DATA = [
+    { id: "elixir_blood_ginseng", name: "🩸 Bin Yıllık Kan Ginsengi Özü", desc: "Mutasyonlu Kan Ginsengi ile damıtılır; kalıcı Saldırı Gücünü +%25 artırır.", rareHerbCost: 2, coreCost: 3, bonusText: "+%25 Kalıcı Saldırı Gücü" },
+    { id: "elixir_sky_lotus", name: "🌸 Gök Ruhu Lotusu İksiri", desc: "Mutasyonlu Gök Lotusu ile damıtılır; tüm Qi üretimini kalıcı +%30 artırır.", rareHerbCost: 2, crystalCost: 2, bonusText: "+%30 Kalıcı Qi Üretimi" },
+    { id: "elixir_nirvana_pill", name: "👑 Dokuz Gök Nirvana Hapı", desc: "Nadir özlerin zirvesi; Can, Savunma ve Kritik Hasarı kalıcı artırır.", rareHerbCost: 4, crystalCost: 5, bonusText: "+%35 Can/Savunma & +%40 Kritik Hasar" }
+];
+
 const ARTIFACTS_DATA = [
     { id: "spirit_sword", name: "Uçan Ruh Kılıcı", desc: "Savaşta düşmanlara verilen saldırı gücünü artırır.", baseCost: 15, costScale: 1.55, currency: "stones", effectText: (lvl, tier) => `+${formatNum(Math.floor(lvl * 8 * Math.pow(1.6, tier)))} Saldırı Gücü` },
     { id: "jade_pendant", name: "Koruyucu Yeşim Kolye", desc: "Savunmayı ve can yenilenme hızını artırır.", baseCost: 25, costScale: 1.6, currency: "stones", effectText: (lvl, tier) => `+${formatNum(Math.floor(lvl * 5 * Math.pow(1.6, tier)))} Savunma & Yenilenme` },
@@ -139,6 +152,12 @@ const RUNES_DATA = [
     { id: "rune_thunder", name: "⚡ Gök Gürültüsü Rünü", desc: "Kritik vuruş hasarını kalıcı olarak artırır.", cost: 6, currency: "cores", bonusText: "+%60 Kritik Hasar" },
     { id: "rune_wisdom", name: "💠 Aydınlanma Rünü", desc: "Savaşta her vuruşta Meditasyon gücün kadar Qi kazanırsın.", cost: 3, currency: "scrolls", bonusText: "Vuruş Başına +1x Tıklama Qi" },
     { id: "rune_annihilation", name: "☄️ Yıldız Yıkımı Rünü", desc: "Kritik şansını ve saldırı gücünü artırır.", cost: 5, currency: "crystals", bonusText: "+%15 Kritik Şansı & +%25 Saldırı" }
+];
+
+// V12.0 RÜN SET BONUSLARI
+const RUNE_SETS_DATA = [
+    { id: "set_crimson_thunder", name: "⚡🩸 Kızıl Yıldırım Rün Seti", req: ["rune_vampire", "rune_thunder"], bonusText: "Can Çalma %15'e çıkar & Saldırı +%45" },
+    { id: "set_cosmic_omniscience", name: "💠☄️ Kozmik Yıkım Rün Seti", req: ["rune_wisdom", "rune_annihilation"], bonusText: "Vuruş Başına Qi 3x & Kritik Hasar +%100" }
 ];
 
 const PLANETS_DATA = [
@@ -205,11 +224,17 @@ const DAO_LAWS_DATA = [
     { id: "law_life", name: "🌿 Yaşam & Rejenerasyon Yasası", desc: "Can yenilenmesini ve bahçe verimini artırır.", baseCost: 3, costScale: 2.1, currency: "scrolls", effectText: lvl => `Can Yenilenmesi: x${(1 + lvl * 0.50).toFixed(2)} | Bahçe: +${lvl * 2} Bitki` }
 ];
 
-// V11.0 ÜST İLAHİ DİYAR KANUN MÜHÜRLERİ (ascensionLevel >= 1)
 const DIVINE_DECREES_DATA = [
     { id: "decree_alchemy", name: "⚗️ Sonsuz Simya Kanun Mührü", reqAscend: 1, cost: 20, currency: "crystals", desc: "İksir sürelerini 2.5x katlar ve kazan ısısı daima Göksel Damarlı olur.", bonusText: "Simya Gücü & Süresi x2.5" },
     { id: "decree_wargod", name: "⚔️ Savaş Tanrısı Reenkarnasyonu", reqAscend: 1, cost: 35, currency: "crystals", desc: "Her zaferde kalıcı savaş içgüdüsü biriktirir ve tüm saldırı/savunmayı 3x katlar.", bonusText: "Saldırı & Savunma x3.0" },
     { id: "decree_timelord", name: "⏳ Zaman Lordu Ebedi Mührü", reqAscend: 2, cost: 60, currency: "crystals", desc: "Evrenin zaman akışını bükerek tüm pasif Qi ve kristal üretimini 4x katlar.", bonusText: "Pasif Qi & Kristal x4.0" }
+];
+
+// V12.0 ÜST İLAHİ DİYAR TAHT YETENEK AĞACI (ascensionLevel puanlarıyla açılır)
+const ASCENSION_THRONE_TREE = [
+    { id: "throne_headstart", name: "👑 İlahi Reenkarnasyon Tahtı", reqAscend: 1, cost: 10, currency: "crystals", desc: "Reenkarnasyon sonrası yolculuğuna doğrudan Temel İnşası (2. Alem) seviyesinde başlarsın!", bonusText: "Başlangıç Alemi: Temel İnşası" },
+    { id: "throne_overdrive", name: "⚡ Ebedi Zaman Hızlandırıcı", reqAscend: 1, cost: 25, currency: "crystals", desc: "İç Dünya, Bahçe ve Tarikat seferlerinin akış hızını kalıcı olarak 2x katlar.", bonusText: "Tüm Zamanlayıcı Akışı x2.0" },
+    { id: "throne_sovereign", name: "🌌 Kaynak Evren Hükümdarlığı", reqAscend: 2, cost: 50, currency: "crystals", desc: "Tüm Qi, Savaş Gücü ve Kristal üretimini kalıcı 3.5x çarpanla mühürler.", bonusText: "Evrensel Güç & Üretim x3.5" }
 ];
 
 const DAO_UPGRADES_DATA = [
