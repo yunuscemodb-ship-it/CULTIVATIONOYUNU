@@ -325,3 +325,101 @@ const SOUL_IMPRINTS_DATA = [
     { id: "imprint_war_sovereign", name: "⚔️ Mutlak Savaş Hükümdarı Mührü", desc: "Saldırı, Savunma ve Can değerlerini kalıcı olarak katlar.", baseCost: 15, costScale: 2.1, effectText: lvl => `Savaş Gücü & Can: x${(1 + lvl * 0.85).toFixed(2)}` },
     { id: "imprint_crystal_core", name: "🌠 Yıldız Kristali Rezonans Mührü", desc: "Gezegenlerin ve madenlerin İlahi Kristal üretimini katlar.", baseCost: 25, costScale: 2.3, effectText: lvl => `Kristal Üretimi: x${(1 + lvl * 0.75).toFixed(2)}` }
 ];
+
+
+/* =====================================================================
+   V14.0 DERİNLEŞTİRME VERİ HAVUZU
+   ===================================================================== */
+
+const MULTIVERSE_GATES_DATA = [
+    {
+        id: "gate_inverse_qi",
+        name: "🌀 Ters Qi Evreni Geçidi",
+        ruleTag: "Evren Kuralı: Fiziksel Saldırı -%40 | Ruhani Qi Rezonansı x2.5",
+        desc: "Qi akışının tersine aktığı bu evrende yalnızca saf Qi yoğunluğu yüksek olanlar hayatta kalabilir.",
+        reqPower: 180000,
+        relicName: "🔮 Ters Evren Aynası",
+        relicBonusText: "Tüm Qi Kazancı x2.2 & Tıklama Gücü +%100",
+        crystalReward: 18
+    },
+    {
+        id: "gate_chaos_storm",
+        name: "⛈️ Kaos Fırtınası Boyutu",
+        ruleTag: "Evren Kuralı: Yıldırım & Ejderha Hasarı x3 | Savunma Sınavı",
+        desc: "Hiç dinmeyen mor kaos yıldırımlarının hüküm sürdüğü kadim savaş alanı.",
+        reqPower: 2500000,
+        relicName: "⚡ Kaos Çekirdeği Mührü",
+        relicBonusText: "Saldırı & Kritik Hasar +%120 & Göksel Sınav Hasarı -%20",
+        crystalReward: 45
+    },
+    {
+        id: "gate_eternal_wheel",
+        name: "⏳ Ebedi Zaman Çarkı Evreni",
+        ruleTag: "Evren Kuralı: Zaman Hızı x4 | Mutlak Reenkarnasyon Yankısı",
+        desc: "Milyonlarca yılın tek bir nefeste aktığı çoklu evren merkezi.",
+        reqPower: 35000000,
+        relicName: "👑 Ebediyet Çarkı Kalıntısı",
+        relicBonusText: "Tüm Üretim, Kristal & Savaş Gücü Kalıcı x3.0",
+        crystalReward: 120
+    }
+];
+
+const CAULDRON_COMBOS_DATA = [
+    {
+        id: "combo_blazing_blood",
+        name: "🔥🩸 Alevli Kan Özütü",
+        reqElement: "flame",
+        desc: "Ateş Ruh Kökü veya yüksek kazan ısısıyla damıtılan öfke iksiri. (Gereken: 25 Bitki + 2 Çekirdek)",
+        herbCost: 25, coreCost: 2,
+        bonusText: "180 sn boyunca Saldırı Gücü x2.4 & +20 Kılıç Niyeti"
+    },
+    {
+        id: "combo_emerald_dew",
+        name: "🌿💧 Zümrüt Yaşam Çiyi",
+        reqElement: "life",
+        desc: "Doğa ve su özlerinin birleşimiyle oluşan saf canlandırıcı. (Gereken: 30 Bitki + 200 Taş)",
+        herbCost: 30, stoneCost: 200,
+        bonusText: "Tam Can Yenileme + 180 sn boyunca Can Yenilenmesi x4.0"
+    },
+    {
+        id: "combo_void_star_pill",
+        name: "🌌✨ Boşluk Yıldızı Hapı",
+        reqElement: "spacetime",
+        desc: "Yıldız kristali tozuyla mühürlenen aydınlanma hapı. (Gereken: 60 Bitki + 1 Kristal)",
+        herbCost: 60, crystalCost: 1,
+        bonusText: "180 sn Qi Üretimi x3.5 & Atılım Şansı +%20"
+    }
+];
+
+const DISCIPLE_BRANCHES_DATA = [
+    { id: "sword_branch", name: "⚔️ Kılıç Ustalığı Dalı", desc: "Her Kılıç öğrencisi tarikat savaş gücünü +%8 artırır.", bonusPerDisciple: 0.08 },
+    { id: "alchemy_branch", name: "⚗️ Simya Ustalığı Dalı", desc: "Her Simya öğrencisi kazan iksir verimini +%6 artırır.", bonusPerDisciple: 0.06 },
+    { id: "array_branch", name: "🔯 Dizilim Ustalığı Dalı", desc: "Her Dizilim öğrencisi tüm pasif Qi üretimini +%7 artırır.", bonusPerDisciple: 0.07 }
+];
+
+const SECT_DIPLOMACY_DATA = [
+    { id: "crimson_alliance", name: "Kızıl Alev İttifakı", spyCost: 800, allianceCost: 2500, bonusText: "İttifak: Saldırı +%25 & Bitki Akışı +%30" },
+    { id: "sky_sword_empire", name: "Gök Kılıcı İmparatorluğu", spyCost: 3500, allianceCost: 12000, bonusText: "İttifak: Kritik Hasar +%60 & Parşömen Şansı" },
+    { id: "eternal_chaos_dynasty", name: "Ebedi Kaos Hanedanı", spyCost: 18000, allianceCost: 60000, bonusText: "İttifak: Tüm Qi & Kristal Üretimi +%50" }
+];
+
+const ARTIFACT_AWAKENINGS_DATA = [
+    {
+        id: "spirit_sword",
+        awakenedName: "🗡️ Gökleri Yaran İlahi Ruh Kılıcı",
+        reqTier: 3, coreCost: 15, crystalCost: 5,
+        bonusText: "Ruhani Bilinç: Her vuruşta +10 Kılıç Niyeti & Kılıç Saldırısı x2.5"
+    },
+    {
+        id: "jade_pendant",
+        awakenedName: "🧿 Ebedi Dao Koruyucu Yeşim",
+        reqTier: 3, coreCost: 15, crystalCost: 5,
+        bonusText: "Ruhani Bilinç: Savunma x2.5 & Savaşta Hasar Azaltma +%20"
+    },
+    {
+        id: "harvest_bag",
+        awakenedName: "🎒 Evren Yutan Kadim Hazine Kesesi",
+        reqTier: 3, coreCost: 15, crystalCost: 5,
+        bonusText: "Ruhani Bilinç: Tüm Ganimet (Taş/Bitki/Çekirdek) x2.2"
+    }
+];

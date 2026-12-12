@@ -1,4 +1,4 @@
-const CACHE_NAME = "olumsuzluk-yolu-v13";
+const CACHE_NAME = "olumsuzluk-yolu-v14-0";
 const ASSETS = ["./", "./index.html", "./style.css", "./data.js", "./engine.js", "./ui.js", "./manifest.json"];
 
 self.addEventListener("install", e => {

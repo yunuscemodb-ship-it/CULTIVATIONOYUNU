@@ -266,13 +266,44 @@ function renderAlchemy() {
         }).join("")}
     ` : "";
 
+    const cauldronCombosHtml = (typeof CAULDRON_COMBOS_DATA !== "undefined") ? `
+        <div class="feature-banner" style="padding:7px; margin-top:4px; border-color:#ff7675;">
+            <h4 style="color:#ff9f9e;">🔥⚗️ Usta Simyacı Sinerji Komboları & Savaş Kemeri</h4>
+            <div style="margin-top:5px;">
+                <button type="button" class="btn btn-small ${state.combatBeltAuto !== false ? 'btn-action' : ''}" onclick="toggleCombatBeltAuto()">
+                    🎒 Otomatik Savaş İksiri Kemeri: ${state.combatBeltAuto !== false ? 'AÇIK' : 'KAPALI'}
+                </button>
+            </div>
+        </div>
+        ${CAULDRON_COMBOS_DATA.map(c => {
+            const rem = Math.ceil(state.cauldronCombos?.[c.id] || 0);
+            const costText = `${c.herbCost} Bitki` + (c.coreCost ? ` + ${c.coreCost} Çekirdek` : "") + (c.stoneCost ? ` + ${c.stoneCost} Taş` : "") + (c.crystalCost ? ` + ${c.crystalCost} Kristal` : "");
+            const canBrew = state.herbs >= c.herbCost && (!c.coreCost || state.cores >= c.coreCost) && (!c.stoneCost || state.stones >= c.stoneCost) && (!c.crystalCost || (state.crystals || 0) >= c.crystalCost);
+            return `
+                <div class="card" style="border-color: ${rem > 0 ? 'var(--jade)' : '#ff7675'};">
+                    <div class="card-info">
+                        <h4>${c.name} ${rem > 0 ? `<span class="lvl-tag">AKTİF (${rem}s)</span>` : ''}</h4>
+                        <p>${c.desc}</p>
+                        <div class="card-effect" style="color:var(--gold);">${c.bonusText} | ${costText}</div>
+                    </div>
+                    <button type="button" class="btn btn-crimson" ${canBrew ? "" : "disabled"} onclick="brewCauldronCombo('${c.id}')">🔥 Sinerji Damıt</button>
+                </div>`;
+        }).join("")}
+    ` : "";
+
     const potionsHtml = POTIONS_DATA.map(p => {
         const costParts = Object.entries(p.cost).map(([res, amt]) => `${formatNum(amt)} ${getCurrencyLabel(res)}`);
         const canCraft = Object.entries(p.cost).every(([res, amt]) => (state[res] || 0) >= amt);
         return `
             <div class="card">
                 <div class="card-info"><h4>${p.name}</h4><p>${p.desc}</p><div class="card-effect" style="color: #d29bfd;">Gereken: ${costParts.join(" + ")}</div></div>
-                <button type="button" class="btn btn-gold" ${canCraft ? "" : "disabled"} onclick="craftPotion('${p.id}')">⚗️ Damıt</button>
+                <div style="display:flex; flex-direction:column; gap:4px;">
+                    <button type="button" class="btn btn-gold" ${canCraft ? "" : "disabled"} onclick="craftPotion('${p.id}')">⚗️ Damıt (x1)</button>
+                    <div style="display:flex; gap:4px;">
+                        <button type="button" class="btn btn-small" ${canCraft ? "" : "disabled"} onclick="craftBulkPotions('${p.id}', 10)">x10</button>
+                        <button type="button" class="btn btn-small" ${canCraft ? "" : "disabled"} onclick="craftBulkPotions('${p.id}', 'max')">Max</button>
+                    </div>
+                </div>
             </div>`;
     }).join("");
 
@@ -290,7 +321,7 @@ function renderAlchemy() {
             </div>`;
     }).join("") : "";
 
-    container.innerHTML = cauldronHtml + secretElixirsHtml + potionsHtml + `<div class="feature-banner" style="padding:7px; margin-top:4px;"><h4 style="color:var(--qi-blue);">📜 Savaş & Göksel Sınav Tılsımları</h4></div>` + talismansHtml;
+    container.innerHTML = cauldronHtml + cauldronCombosHtml + secretElixirsHtml + potionsHtml + `<div class="feature-banner" style="padding:7px; margin-top:4px;"><h4 style="color:var(--qi-blue);">📜 Savaş & Göksel Sınav Tılsımları</h4></div>` + talismansHtml;
 }
 
 function renderZones() {
@@ -380,12 +411,20 @@ function renderArtifacts() {
         const reqEvolveLvl = (tier + 1) * 10;
         const evolveCoreCost = (tier + 1) * 3;
         const canEvolve = lvl >= reqEvolveLvl && state.cores >= evolveCoreCost && tier < ARTIFACT_TIERS.length - 1;
+        const awk = (typeof ARTIFACT_AWAKENINGS_DATA !== "undefined") ? ARTIFACT_AWAKENINGS_DATA.find(x => x.id === a.id) : null;
+        const isAwakened = !!state.artifactAwakened?.[a.id];
+        const canAwaken = awk && !isAwakened && tier >= awk.reqTier && state.cores >= awk.coreCost && (state.crystals || 0) >= awk.crystalCost;
         return `
-            <div class="card">
-                <div class="card-info"><h4>${a.name} <span class="lvl-tag">Sv. ${lvl}</span> <span class="tier-tag">${ARTIFACT_TIERS[tier]}</span></h4><p>${a.desc}</p><div class="card-effect">${a.effectText(lvl, tier)}</div></div>
+            <div class="card" style="border-color: ${isAwakened ? 'var(--gold-bright)' : 'rgba(255,255,255,0.08)'};">
+                <div class="card-info">
+                    <h4>${isAwakened && awk ? awk.awakenedName : a.name} <span class="lvl-tag">Sv. ${lvl}</span> <span class="tier-tag">${ARTIFACT_TIERS[tier]}</span> ${isAwakened ? '<span class="lvl-tag">RUHU UYANDI</span>' : ''}</h4>
+                    <p>${a.desc}</p>
+                    <div class="card-effect">${a.effectText(lvl, tier)}${isAwakened && awk ? ` | ${awk.bonusText}` : ""}</div>
+                </div>
                 <div style="display:flex; flex-direction:column; gap:4px;">
                     <button type="button" class="btn btn-action" ${bulk.canBuy ? "" : "disabled"} onclick="buyArtifact('${a.id}')">+${bulk.count} Arındır (${formatNum(bulk.totalCost)} ${getCurrencyLabel(a.currency)})</button>
                     ${tier < ARTIFACT_TIERS.length - 1 ? `<button type="button" class="btn btn-purple" ${canEvolve ? "" : "disabled"} onclick="evolveArtifact('${a.id}')">✨ Aşıla (Sv.${reqEvolveLvl} + ${evolveCoreCost} Çekirdek)</button>` : ""}
+                    ${(awk && !isAwakened) ? `<button type="button" class="btn btn-gold" ${canAwaken ? "" : "disabled"} onclick="awakenArtifactSoul('${a.id}')">👑 Ruhlandır (${ARTIFACT_TIERS[awk.reqTier]} + ${awk.coreCost} Çekirdek + ${awk.crystalCost} Kristal)</button>` : ""}
                 </div>
             </div>`;
     }).join("");
@@ -402,10 +441,12 @@ function renderArtifacts() {
 
     const runeSetsBanner = `
         <div class="feature-banner" style="padding:7px; margin-top:4px; border-color:var(--gold);">
-            <h4 style="color:var(--gold-bright);">💠 Kadim Rün Seti Rezonansları</h4>
+            <h4 style="color:var(--gold-bright);">💠 Kadim Rün Seti & Çoklu Rezonans Ağacı</h4>
             <div style="font-size:0.74rem; margin-top:4px;">
-                <div>${runeSets.crimsonThunder ? "✅" : "🔒"} <strong>Kızıl Yıldırım Seti (Kan Emici + Gök Gürültüsü):</strong> Can Çalma %15 & Saldırı +%45</div>
-                <div>${runeSets.cosmicOmniscience ? "✅" : "🔒"} <strong>Kozmik Yıkım Seti (Aydınlanma + Yıldız Yıkımı):</strong> Vuruş Başına Qi 3x & Kritik Hasar +%100</div>
+                <div>${runeSets.crimsonThunder ? "✅" : "🔒"} <strong>2'li Kızıl Yıldırım Seti:</strong> Can Çalma %15 & Saldırı +%45</div>
+                <div>${runeSets.cosmicOmniscience ? "✅" : "🔒"} <strong>2'li Kozmik Yıkım Seti:</strong> Vuruş Başına Qi 3x & Kritik Hasar +%100</div>
+                <div>${runeSets.trinityResonance ? "✅" : "🔒"} <strong>3'lü Üçlü Denge Rezonansı:</strong> Tüm Qi & Savaş Gücü +%45</div>
+                <div>${runeSets.quadSovereign ? "✅" : "🔒"} <strong>4'lü Mutlak Rün Hükümdarı Seti:</strong> Tüm Qi, Kristal & Savaş Gücü x2.0</div>
             </div>
         </div>
     `;
@@ -464,6 +505,25 @@ function renderCosmos() {
                     <button type="button" class="btn btn-cyan" ${conquered ? "disabled" : ""} onclick="conquerPlanet('${p.id}')">${conquered ? "Bağlı" : "🚀 Sefer Düzenle"}</button>
                 </div>`;
         }).join("")}
+        ${(typeof MULTIVERSE_GATES_DATA !== "undefined") ? `
+            <div class="feature-banner" style="border-color: var(--purple); margin-top: 6px;">
+                <h3 style="color: #d29bfd;">🌌 Kozmik Geçit & Çoklu Evren Savaşları</h3>
+                <p>Farklı fizik ve Dao kurallarına sahip paralel evrenleri fethederek kalıcı <strong>Evren Kalıntıları</strong> mühürle.</p>
+            </div>
+            ${MULTIVERSE_GATES_DATA.map(g => {
+                const cleared = !!state.multiverseGates?.[g.id];
+                return `
+                    <div class="card" style="border-color: ${cleared ? 'var(--gold-bright)' : 'var(--purple)'};">
+                        <div class="card-info">
+                            <h4>${g.name} ${cleared ? `<span class="lvl-tag">KALINTI: ${g.relicName}</span>` : ''}</h4>
+                            <p>${g.desc}</p>
+                            <div style="font-size:0.72rem; color:#ff9f9e; margin-top:2px;">${g.ruleTag}</div>
+                            <div class="card-effect" style="color:var(--gold);">${g.relicBonusText} | Gereken Güç: ~${formatNum(g.reqPower)}</div>
+                        </div>
+                        <button type="button" class="btn btn-purple" ${cleared ? "disabled" : ""} onclick="challengeMultiverseGate('${g.id}')">${cleared ? "👑 Fethedildi" : "🌌 Geçide Gir"}</button>
+                    </div>`;
+            }).join("")}
+        ` : ""}
     `;
 }
 
@@ -647,6 +707,47 @@ function renderSect() {
                 </div>
             </div>
             ${generalsHtml}
+            ${(state.ownSect.founded && typeof DISCIPLE_BRANCHES_DATA !== "undefined") ? `
+                <div class="feature-banner" style="border-color: var(--jade); margin-top: 4px;">
+                    <h4 style="color: var(--jade);">🎓 Öğrenci Ustalık Dalları (Boşta Öğrenci: ${Math.max(0, (state.ownSect.disciples || 1) - Object.values(state.discipleBranches || {}).reduce((a, b) => a + b, 0))})</h4>
+                </div>
+                ${DISCIPLE_BRANCHES_DATA.map(br => {
+                    const cnt = state.discipleBranches?.[br.id] || 0;
+                    const freeDisciples = Math.max(0, (state.ownSect.disciples || 1) - Object.values(state.discipleBranches || {}).reduce((a, b) => a + b, 0));
+                    return `
+                        <div class="card">
+                            <div class="card-info">
+                                <h4>${br.name} <span class="lvl-tag">${cnt} Uzman</span></h4>
+                                <p>${br.desc}</p>
+                            </div>
+                            <button type="button" class="btn btn-action" ${freeDisciples > 0 ? "" : "disabled"} onclick="assignDiscipleBranch('${br.id}')">+1 Uzman Ata</button>
+                        </div>`;
+                }).join("")}
+            ` : ""}
+            ${(state.ownSect.founded && typeof SECT_DIPLOMACY_DATA !== "undefined") ? `
+                <div class="feature-banner" style="border-color: var(--immortal-cyan); margin-top: 4px;">
+                    <h4 style="color: var(--immortal-cyan);">🕵️ Tarikat Diplomasisi, Casusluk & Büyük Turnuva</h4>
+                    <div style="margin-top:6px;">
+                        <button type="button" class="btn btn-gold" ${(state.tournamentCooldown || 0) > 0 ? "disabled" : ""} onclick="enterGrandTournament()">
+                            ${(state.tournamentCooldown || 0) > 0 ? `⏳ Büyük Kıta Turnuvası (${Math.ceil(state.tournamentCooldown)}s)` : `🏆 Büyük Kıta Turnuvasına Katıl (Şampiyonluk: ${state.tournamentWins || 0})`}
+                        </button>
+                    </div>
+                </div>
+                ${SECT_DIPLOMACY_DATA.map(dip => {
+                    const st = state.sectDiplomacy?.[dip.id] || { intel: 0, allied: false };
+                    return `
+                        <div class="card" style="border-color: ${st.allied ? 'var(--jade)' : 'var(--immortal-cyan)'};">
+                            <div class="card-info">
+                                <h4>🤝 ${dip.name} <span class="lvl-tag">${st.allied ? "MÜTTEFİK" : `İstihbarat: %${st.intel || 0}`}</span></h4>
+                                <p>${dip.bonusText}</p>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:4px;">
+                                <button type="button" class="btn btn-small" ${(st.allied || (st.intel || 0) >= 100 || state.stones < dip.spyCost) ? "disabled" : ""} onclick="spyRivalSect('${dip.id}')">🕵️ Casus Gönder (${formatNum(dip.spyCost)} Taş)</button>
+                                <button type="button" class="btn btn-cyan" ${(st.allied || (st.intel || 0) < 70 || state.stones < dip.allianceCost) ? "disabled" : ""} onclick="formSectAlliance('${dip.id}')">${st.allied ? "İttifak Aktif" : `🤝 İttifak Kur (%70 İstihbarat + ${formatNum(dip.allianceCost)} Taş)`}</button>
+                            </div>
+                        </div>`;
+                }).join("")}
+            ` : ""}
             ${sectWarHtml}
             ${state.ownSect.founded ? `
             <div class="card" style="border-color: var(--immortal-cyan);">
@@ -1145,6 +1246,12 @@ function gameLoop() {
     if ((state.staggerBrokenTimer || 0) > 0) state.staggerBrokenTimer = Math.max(0, state.staggerBrokenTimer - dt);
     if ((state.burnTimer || 0) > 0) state.burnTimer = Math.max(0, state.burnTimer - dt);
     if ((state.rebirthDomainCooldown || 0) > 0) state.rebirthDomainCooldown = Math.max(0, state.rebirthDomainCooldown - dt);
+    if ((state.tournamentCooldown || 0) > 0) state.tournamentCooldown = Math.max(0, state.tournamentCooldown - dt);
+    if (state.cauldronCombos) {
+        for (const k of Object.keys(state.cauldronCombos)) {
+            if (state.cauldronCombos[k] > 0) state.cauldronCombos[k] = Math.max(0, state.cauldronCombos[k] - dt);
+        }
+    }
 
     if (!state.abode.gardenReady) {
         state.abode.gardenTimer -= dt * timerSpeed;
@@ -1184,7 +1291,7 @@ function gameLoop() {
     }
 
     if (state.combat.active) {
-        if (state.autoHealEnabled && state.hp < pStats.maxHp * 0.35 && state.herbs >= 4) {
+        if ((state.autoHealEnabled || state.combatBeltAuto !== false) && state.hp < pStats.maxHp * 0.35 && state.herbs >= 4) {
             craftPotion("vitality_paste");
         }
         combatAccum += dt;
