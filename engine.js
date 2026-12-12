@@ -1,14 +1,16 @@
-const SAVE_KEY = "xianxia_dao_multi_v1";
+const SAVE_KEY = "xianxia_dao_v12_multi";
 
 function createDefaultState() {
     return {
-        qi: 0, stones: 25, herbs: 10, essence: 0, stardust: 0, dao: 0,
+        qi: 0, stones: 25, herbs: 10, essence: 0, stardust: 0, origin: 0, dao: 0,
         totalQiEarned: 0, totalKills: 0, pillsBrewed: 0, rebirthCount: 0,
         realmIdx: 0, stage: 1, btPillBonus: 0,
+        element: "fire", stance: "balanced",
         permClickMult: 1, permQiMult: 1, permPowerMult: 1, permBtBonus: 0,
         beastLevel: 0, autoBattleIdx: -1,
-        techniques: {}, meridians: {}, abode: {}, artifacts: {},
-        sect: {}, auctionBought: {}, stars: {}, laws: {},
+        techniques: {}, meridians: {}, bloodlines: {}, abode: {}, artifacts: {},
+        sect: {}, conqueredContinents: {}, innerWorld: {},
+        auctionBought: {}, stars: {}, laws: {},
         unlockedAchievements: {}, logs: [], lastTick: Date.now()
     };
 }
@@ -18,7 +20,7 @@ let state = createDefaultState();
 function formatNum(n) {
     if (!isFinite(n) || isNaN(n)) return "0";
     if (n < 1000) return Math.floor(n).toString();
-    const suffixes = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd"];
+    const suffixes = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd", "Td"];
     const tier = Math.floor(Math.log10(n) / 3);
     if (tier < suffixes.length) {
         return (n / Math.pow(10, tier * 3)).toFixed(2) + suffixes[tier];
@@ -29,8 +31,12 @@ function formatNum(n) {
 function addLog(msg, type = "") {
     const time = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     state.logs.unshift({ time, msg, type });
-    if (state.logs.length > 50) state.logs.pop();
+    if (state.logs.length > 60) state.logs.pop();
     if (typeof renderLogs === "function") renderLogs();
+}
+
+function getStanceObj() {
+    return GAME_DATA.stances.find(s => s.id === state.stance) || GAME_DATA.stances[0];
 }
 
 function getReqQi() {
@@ -38,16 +44,32 @@ function getReqQi() {
     return Math.floor(r.baseReq * Math.pow(r.reqMult, state.stage - 1));
 }
 
+function getBloodlineBonuses() {
+    let qi = 0, pwr = 0, bt = 0;
+    const l5 = 1 + (state.laws["l5"] || 0) * 0.30;
+    GAME_DATA.bloodlines.forEach(b => {
+        if (state.bloodlines[b.id]) {
+            qi += (b.qi || 0) * l5;
+            pwr += (b.pwr || 0) * l5;
+            bt += (b.bt || 0);
+        }
+    });
+    return { qiMult: 1 + qi, pwrMult: 1 + pwr, btAdd: bt };
+}
+
 function getBreakthroughChance() {
     const r = GAME_DATA.realms[state.realmIdx] || GAME_DATA.realms[GAME_DATA.realms.length - 1];
     const m3 = state.meridians["m3"] || 0;
     const l4 = state.laws["l4"] || 0;
-    let chance = r.baseChance - (state.stage - 1) * 0.025 + (m3 * 0.015) + (l4 * 0.025) + state.btPillBonus + state.permBtBonus;
+    const bl = getBloodlineBonuses();
+    const elemBt = state.element === "earth" ? 0.04 : 0;
+    const stanceBt = getStanceObj().btAdd || 0;
+    let chance = r.baseChance - (state.stage - 1) * 0.025 + (m3 * 0.015) + (l4 * 0.025) + bl.btAdd + elemBt + stanceBt + state.btPillBonus + state.permBtBonus;
     return Math.max(0.05, Math.min(1, chance));
 }
 
 function getDaoMultiplier() { return 1 + state.dao * 0.30; }
-function getBeastMultiplier() { return 1 + ([0, 0.10, 0.30, 0.75, 1.50, 3.00][state.beastLevel] || 0); }
+function getBeastMultiplier() { return 1 + ([0, 0.15, 0.40, 0.90, 1.80, 3.50][state.beastLevel] || 0); }
 function getAchMultiplier() { return 1 + Object.keys(state.unlockedAchievements).length * 0.05; }
 
 function getQiPerSec() {
@@ -57,9 +79,13 @@ function getQiPerSec() {
     const m1 = 1 + (state.meridians["m1"] || 0) * 0.20;
     const ab1 = 1 + (state.abode["ab1"] || 0) * 0.25;
     const st1 = 1 + (state.stars["st1"] || 0) * 0.25;
+    const iw1 = 1 + (state.innerWorld["iw1"] || 0) * 0.35 * (1 + (state.laws["l5"] || 0) * 0.30);
+    const iw3 = 1 + (state.innerWorld["iw3"] || 0) * 0.30;
     const art = state.artifacts["a4"] ? 2.5 : 1;
     const l2 = 1 + (state.laws["l2"] || 0) * 0.35;
-    return base * r.qiMult * m1 * ab1 * st1 * art * l2 * state.permQiMult * getBeastMultiplier() * getAchMultiplier() * getDaoMultiplier();
+    const elemQi = state.element === "water" ? 1.25 : 1;
+    const bl = getBloodlineBonuses();
+    return base * r.qiMult * m1 * ab1 * st1 * iw1 * iw3 * art * l2 * elemQi * bl.qiMult * getStanceObj().qiMult * state.permQiMult * getBeastMultiplier() * getAchMultiplier() * getDaoMultiplier();
 }
 
 function getClickQi() {
@@ -75,33 +101,50 @@ function getCombatPower() {
     const techLvl = Object.values(state.techniques).reduce((a, b) => a + b, 0);
     const m4 = 1 + (state.meridians["m4"] || 0) * 0.30;
     const st2 = 1 + (state.stars["st2"] || 0) * 0.30;
+    const iw4 = 1 + (state.innerWorld["iw4"] || 0) * 0.50;
     const art = state.artifacts["a1"] ? 2 : 1;
     const l1 = 1 + (state.laws["l1"] || 0) * 0.40;
-    return Math.floor((realmP + techLvl * 10) * m4 * st2 * art * l1 * state.permPowerMult * getBeastMultiplier() * getAchMultiplier() * getDaoMultiplier());
+    const elemPwr = state.element === "fire" ? 1.25 : 1;
+    const bl = getBloodlineBonuses();
+    return Math.floor((realmP + techLvl * 10) * m4 * st2 * iw4 * art * l1 * elemPwr * bl.pwrMult * getStanceObj().pwrMult * state.permPowerMult * getBeastMultiplier() * getAchMultiplier() * getDaoMultiplier());
 }
 
 function getPassiveRates() {
-    let stoneSec = 0, herbSec = 0, starSec = 0;
+    let stoneSec = 0, herbSec = 0, starSec = 0, originSec = 0;
+    const lineageMult = 1 + (state.sect["s5"] || 0) * 0.20;
     GAME_DATA.sectUpgrades.forEach(s => {
         const lvl = state.sect[s.id] || 0;
-        stoneSec += lvl * s.stoneSec;
-        herbSec += lvl * s.herbSec;
+        stoneSec += lvl * s.stoneSec * lineageMult;
+        herbSec += lvl * s.herbSec * lineageMult;
     });
-    stoneSec += (state.abode["ab3"] || 0) * 4;
-    herbSec += (state.abode["ab3"] || 0) * 2;
-    starSec += (state.abode["ab4"] || 0) * 1;
+    const contMult = (state.artifacts["a5"] ? 2 : 1) * (1 + (state.innerWorld["iw4"] || 0) * 0.50);
+    GAME_DATA.continents.forEach(c => {
+        if (state.conqueredContinents[c.id]) {
+            stoneSec += c.stoneSec * contMult;
+            herbSec += c.herbSec * contMult;
+            originSec += c.originSec * contMult;
+        }
+    });
+    stoneSec += (state.abode["ab3"] || 0) * 5;
+    herbSec += (state.abode["ab3"] || 0) * 2.5;
+    starSec += (state.abode["ab4"] || 0) * 1.2 + (state.innerWorld["iw2"] || 0) * 15;
+    originSec += (state.innerWorld["iw2"] || 0) * 1;
 
     const m2 = 1 + (state.meridians["m2"] || 0) * 0.25;
     const m4 = 1 + (state.meridians["m4"] || 0) * 0.30;
     const m5 = 1 + (state.meridians["m5"] || 0) * 0.25;
     const st3 = 1 + (state.stars["st3"] || 0) * 0.25;
+    const iw3 = 1 + (state.innerWorld["iw3"] || 0) * 0.30;
     const artH = state.artifacts["a2"] ? 2 : 1;
     const l3 = 1 + (state.laws["l3"] || 0) * 0.35;
-    const common = st3 * l3 * getAchMultiplier() * getDaoMultiplier();
+    const elemS = state.element === "metal" ? 1.30 : 1;
+    const elemH = state.element === "wood" ? 1.30 : 1;
+    const common = st3 * iw3 * l3 * getAchMultiplier() * getDaoMultiplier();
     return {
-        stoneSec: stoneSec * m4 * common,
-        herbSec: herbSec * m2 * artH * common,
-        starSec: starSec * m5 * common
+        stoneSec: stoneSec * m4 * elemS * common,
+        herbSec: herbSec * m2 * artH * elemH * common,
+        starSec: starSec * m5 * common,
+        originSec: originSec * common
     };
 }
 
@@ -109,6 +152,18 @@ function manualCultivate() {
     const gain = getClickQi();
     state.qi += gain;
     state.totalQiEarned += gain;
+}
+
+function setElement(el) {
+    state.element = el;
+    const obj = GAME_DATA.elements.find(x => x.id === el);
+    addLog(`Elementel Rezonans değiştirildi: ${obj.name}`, "gold");
+}
+
+function setStance(st) {
+    state.stance = st;
+    const obj = getStanceObj();
+    addLog(`Savaş Duruşu seçildi: ${obj.name}`, "gold");
 }
 
 function attemptBreakthrough() {
@@ -163,6 +218,17 @@ function upgradeMeridian(id) {
     }
 }
 
+function awakenBloodline(id) {
+    if (state.bloodlines[id]) return;
+    const b = GAME_DATA.bloodlines.find(x => x.id === id);
+    if (state.essence >= b.essenceCost && state.stones >= b.stoneCost) {
+        state.essence -= b.essenceCost;
+        state.stones -= b.stoneCost;
+        state.bloodlines[id] = true;
+        addLog(`🩸 Kadim Kan Soyu Uyandı: ${b.name}!`, "gold");
+    }
+}
+
 function upgradeAbode(id) {
     const a = GAME_DATA.abodeUpgrades.find(x => x.id === id);
     const lvl = state.abode[id] || 0;
@@ -191,8 +257,7 @@ function brewPill(id) {
 
     if (p.type === "instantQi") {
         const gain = Math.floor(getReqQi() * p.val);
-        state.qi += gain;
-        state.totalQiEarned += gain;
+        state.qi += gain; state.totalQiEarned += gain;
         addLog(`${p.name} tüketildi: +${formatNum(gain)} Qi!`, "good");
     } else if (p.type === "btBoost") {
         state.btPillBonus = Math.min(0.45, state.btPillBonus + p.val);
@@ -215,7 +280,7 @@ function fightEnemy(idx, silent = false) {
     if (getCombatPower() >= e.powerReq) {
         const m4 = 1 + (state.meridians["m4"] || 0) * 0.30;
         const m5 = 1 + (state.meridians["m5"] || 0) * 0.25;
-        const loot = state.artifacts["a5"] ? 2 : 1;
+        const loot = (state.artifacts["a5"] ? 2 : 1) * getStanceObj().lootMult;
         const sGain = Math.floor(e.stoneReward * m4 * loot * getDaoMultiplier());
         const hGain = Math.floor(e.herbReward * loot * getDaoMultiplier());
         const eGain = Math.max(1, Math.floor(e.essenceReward * m5 * loot));
@@ -232,6 +297,29 @@ function fightEnemy(idx, silent = false) {
 function toggleAutoBattle(idx) {
     state.autoBattleIdx = state.autoBattleIdx === idx ? -1 : idx;
     addLog(state.autoBattleIdx >= 0 ? `${GAME_DATA.enemies[idx].name} için oto av başladı!` : "Oto av durduruldu.", "gold");
+}
+
+function conquerContinent(id) {
+    if (state.conqueredContinents[id]) return;
+    const c = GAME_DATA.continents.find(x => x.id === id);
+    if (getCombatPower() >= c.powerReq) {
+        state.conqueredContinents[id] = true;
+        addLog(`🗺️ Kıta Fethedildi: ${c.name}! Tarikatına sürekli haraç akıyor.`, "gold");
+    } else {
+        addLog(`${c.name} fethi için savaş gücün yetersiz!`, "bad");
+    }
+}
+
+function upgradeInnerWorld(id) {
+    const iw = GAME_DATA.innerWorldUpgrades.find(x => x.id === id);
+    const lvl = state.innerWorld[id] || 0;
+    if (lvl >= iw.max) return;
+    const cost = Math.floor(iw.originCost * Math.pow(1.5, lvl));
+    if (state.origin >= cost) {
+        state.origin -= cost;
+        state.innerWorld[id] = lvl + 1;
+        addLog(`🌍 İç Dünya Evrimleşti: ${iw.name} (${lvl + 1}/${iw.max}).`, "gold");
+    }
 }
 
 function buyArtifact(id) {
@@ -347,6 +435,7 @@ function loadGame() {
             state.stones += r.stoneSec * offSec;
             state.herbs += r.herbSec * offSec;
             state.stardust += r.starSec * offSec;
+            state.origin += r.originSec * offSec;
             addLog(`Çevrimdışı gelişim (${Math.floor(offSec)} sn): +${formatNum(qGain)} Qi.`, "gold");
         }
     } catch (e) {}

@@ -17,6 +17,19 @@ const GAME_DATA = {
         { name: "Kadim Aziz (Primordial Saint)", stages: 9, baseReq: 8e32, reqMult: 4.5, baseChance: 0.10, qiMult: 1.6e11 },
         { name: "Ebedi Dao Yaratıcısı", stages: 9, baseReq: 8e35, reqMult: 4.8, baseChance: 0.08, qiMult: 2.2e12 }
     ],
+    elements: [
+        { id: "fire", name: "🔥 Ateş Rezonansı", desc: "Savaş gücünü +%25 artırır." },
+        { id: "water", name: "💧 Su Rezonansı", desc: "Pasif Qi üretimini +%25 artırır." },
+        { id: "wood", name: "🌿 Ahşap Rezonansı", desc: "Ruh Otu ve İç Dünya üretimini +%30 artırır." },
+        { id: "metal", name: "⚔️ Metal Rezonansı", desc: "Ruh Taşı ve Kıta yağması ganimetini +%30 artırır." },
+        { id: "earth", name: "⛰️ Toprak Rezonansı", desc: "Atılım başarı şansını +%4 artırır." }
+    ],
+    stances: [
+        { id: "balanced", name: "⚖️ Dengeli Duruş", desc: "Tüm statlar dengeli (+%10 Savaş, +%10 Qi).", pwrMult: 1.1, qiMult: 1.1, lootMult: 1.0 },
+        { id: "slaughter", name: "🩸 Katliam Kılıcı Duruşu", desc: "Savaş Gücü +%45, ancak Pasif Qi -%15.", pwrMult: 1.45, qiMult: 0.85, lootMult: 1.15 },
+        { id: "turtle", name: "🐢 Kara Kaplumbağa Savunması", desc: "Atılım Şansı +%5, Savaş Gücü +%15.", pwrMult: 1.15, qiMult: 1.0, lootMult: 1.0, btAdd: 0.05 },
+        { id: "void", name: "🌌 Hiçlik Meditasyon Duruşu", desc: "Pasif Qi +%40, Savaş Gücü -%15.", pwrMult: 0.85, qiMult: 1.40, lootMult: 1.0 }
+    ],
     techniques: [
         { id: "t1", name: "Temel Nefes Tekniği", desc: "Doğadaki ruhsal Qi'yi ciğerlere çeker.", baseCost: 15, costMult: 1.32, qiPerSec: 3, clickBonus: 1 },
         { id: "t2", name: "Yeşim Kemik Sutrası", desc: "Kemikleri arıtarak Qi kapasitesini ve akışını hızlandırır.", baseCost: 110, costMult: 1.40, qiPerSec: 18, clickBonus: 4 },
@@ -33,11 +46,17 @@ const GAME_DATA = {
         { id: "m4", name: "Du (Vali) Damarı", desc: "Savaş gücünü ve Ruh Taşı kazancını kademe başına %30 artırır.", costQi: 12000, costStones: 950, max: 25 },
         { id: "m5", name: "Chong (Deniz) Damarı", desc: "Canavar Özü ve Yıldız Tozu kazancını kademe başına %25 artırır.", costQi: 60000, costStones: 4500, max: 20 }
     ],
+    bloodlines: [
+        { id: "b1", name: "Kadim Ateş Ejderhası Soyu", desc: "Savaş gücünü %60 ve Ateş/Qi akışını %30 artırır.", essenceCost: 40, stoneCost: 2500, pwr: 0.60, qi: 0.30 },
+        { id: "b2", name: "Gök Kubbe Anka Soyu", desc: "Pasif Qi üretimini %75 artırır ve atılım şansına +%3 ekler.", essenceCost: 120, stoneCost: 12000, pwr: 0.35, qi: 0.75, bt: 0.03 },
+        { id: "b3", name: "Kaos Yıldız Devi Soyu", desc: "Savaş gücünü %120, Yıldız Tozu ve Köken Özü üretimini %50 artırır.", essenceCost: 350, stoneCost: 65000, pwr: 1.20, qi: 0.50 },
+        { id: "b4", name: "Ebedi Dao Hükümdarı Soyu", desc: "Tüm üretimi ve Savaş Gücünü %200 katlar.", essenceCost: 1000, stoneCost: 400000, pwr: 2.00, qi: 2.00, bt: 0.05 }
+    ],
     abodeUpgrades: [
         { id: "ab1", name: "Ruh Toplama Dizilimi", desc: "Mağara içindeki Qi yoğunluğunu kademe başına %25 artırır.", baseCost: 80, costMult: 1.55, max: 20 },
-        { id: "ab2", name: "Kadim Meditasyon Minderi", desc: "Manuel meditasyon (tıklama) Qi kazancını kademe başına %40 artırır.", baseCost: 150, costMult: 1.60, max: 20 },
-        { id: "ab3", name: "Yeraltı Ruh Damarı", desc: "Saniyede pasif +4 Ruh Taşı ve +2 Ruh Otu üretir.", baseCost: 450, costMult: 1.65, max: 25 },
-        { id: "ab4", name: "Yıldız Gözlem Kulesi", desc: "Gökyüzünden pasif +1/sn Yıldız Tozu toplar.", baseCost: 2500, costMult: 1.75, max: 20 }
+        { id: "ab2", name: "Kadim Meditasyon Minderi", desc: "Manuel meditasyon Qi kazancını kademe başına %40 artırır.", baseCost: 150, costMult: 1.60, max: 20 },
+        { id: "ab3", name: "Yeraltı Ruh Damarı", desc: "Saniyede pasif +5 Ruh Taşı ve +2.5 Ruh Otu üretir.", baseCost: 450, costMult: 1.65, max: 25 },
+        { id: "ab4", name: "Yıldız Gözlem Kulesi", desc: "Gökyüzünden pasif +1.2/sn Yıldız Tozu toplar.", baseCost: 2500, costMult: 1.75, max: 20 }
     ],
     pills: [
         { id: "p1", name: "Qi Toplama Hapı", desc: "Anında mevcut aşama gereksiniminin %30'u kadar Qi verir.", herbCost: 20, stoneCost: 10, type: "instantQi", val: 0.30 },
@@ -47,39 +66,53 @@ const GAME_DATA = {
         { id: "p5", name: "Ejderha Kanı Hapı", desc: "Kalıcı olarak Savaş Gücünü %15 artırır.", herbCost: 1500, stoneCost: 1000, type: "permPower", val: 0.15 }
     ],
     enemies: [
-        { id: "e1", name: "Vahşi Ruh Tilkisi", powerReq: 12, stoneReward: 10, herbReward: 5, essenceReward: 1 },
-        { id: "e2", name: "Kara Demir Ayı", powerReq: 120, stoneReward: 55, herbReward: 22, essenceReward: 3 },
-        { id: "e3", name: "Kan Tarikatı Müridi", powerReq: 1100, stoneReward: 280, herbReward: 95, essenceReward: 8 },
-        { id: "e4", name: "Kadim Orman Golemi", powerReq: 9500, stoneReward: 1500, herbReward: 480, essenceReward: 22 },
-        { id: "e5", name: "Şeytani Çekirdek Ustası", powerReq: 85000, stoneReward: 8800, herbReward: 2600, essenceReward: 65 },
-        { id: "e6", name: "Gök Ejderhası Muhafızı", powerReq: 750000, stoneReward: 52000, herbReward: 15000, essenceReward: 180 },
-        { id: "e7", name: "Boşluk İblisi Lordu", powerReq: 7e6, stoneReward: 320000, herbReward: 90000, essenceReward: 520 },
-        { id: "e8", name: "Kaos Tanrısı İzdüşümü", powerReq: 6.5e7, stoneReward: 2.1e6, herbReward: 580000, essenceReward: 1600 }
+        { id: "e1", name: "Vahşi Ruh Tilkisi", powerReq: 12, stoneReward: 12, herbReward: 6, essenceReward: 1 },
+        { id: "e2", name: "Kara Demir Ayı", powerReq: 120, stoneReward: 60, herbReward: 25, essenceReward: 3 },
+        { id: "e3", name: "Kan Tarikatı Müridi", powerReq: 1100, stoneReward: 300, herbReward: 105, essenceReward: 9 },
+        { id: "e4", name: "Kadim Orman Golemi", powerReq: 9500, stoneReward: 1650, herbReward: 520, essenceReward: 24 },
+        { id: "e5", name: "Şeytani Çekirdek Ustası", powerReq: 85000, stoneReward: 9500, herbReward: 2800, essenceReward: 70 },
+        { id: "e6", name: "Gök Ejderhası Muhafızı", powerReq: 750000, stoneReward: 56000, herbReward: 16000, essenceReward: 195 },
+        { id: "e7", name: "Boşluk İblisi Lordu", powerReq: 7e6, stoneReward: 350000, herbReward: 98000, essenceReward: 560 },
+        { id: "e8", name: "Kaos Tanrısı İzdüşümü", powerReq: 6.5e7, stoneReward: 2.3e6, herbReward: 640000, essenceReward: 1750 }
+    ],
+    continents: [
+        { id: "c1", name: "Doğu Gök Kubbe Kıtası", powerReq: 500, stoneSec: 25, herbSec: 12, originSec: 0, desc: "Zengin ruh taşı damarlarına sahip verimli kıta." },
+        { id: "c2", name: "Güney Kızıl Alev Bölgesi", powerReq: 15000, stoneSec: 180, herbSec: 80, originSec: 0.2, desc: "Ateş özü ve kadim simya madenleriyle ünlüdür." },
+        { id: "c3", name: "Batı Kadim Kılıç Çölü", powerReq: 450000, stoneSec: 1400, herbSec: 550, originSec: 1.0, desc: "Kılıç ustalarının harabeleri arasından Köken Özü çıkar." },
+        { id: "c4", name: "Kuzey Buzul Uçurumu", powerReq: 1.2e7, stoneSec: 11000, herbSec: 4200, originSec: 4.5, desc: "Donmuş yıldız kristalleri ve yüksek Köken Özü rezervi." },
+        { id: "c5", name: "Merkez Ölümsüz İmparatorluk", powerReq: 3e8, stoneSec: 95000, herbSec: 36000, originSec: 20, desc: "Tüm kıtaların kalbi; muazzam haraç ve Köken Özü sağlar." }
     ],
     artifacts: [
         { id: "a1", name: "Yeşim Ruh Kılıcı", desc: "Savaş gücünü 2x katlar.", stoneCost: 400 },
         { id: "a2", name: "Dokuz Ejderha Kazanı", desc: "Simya maliyetlerini %25 düşürür ve Ruh Otu gelirini 2x yapar.", stoneCost: 2800 },
         { id: "a3", name: "Gök Kubbe Aynası", desc: "Atılım başarısızlığında kaybedilen Qi cezasını yarıya indirir.", stoneCost: 16000 },
         { id: "a4", name: "Zaman Akışı Kum Saati", desc: "Tüm pasif Qi üretimini 2.5x katlar.", stoneCost: 110000 },
-        { id: "a5", name: "Evren Yutan Kabak", desc: "Savaş ve otomatik av ödüllerini 2x katlar.", stoneCost: 750000 }
+        { id: "a5", name: "Evren Yutan Kabak", desc: "Savaş, oto av ve kıta ganimetlerini 2x katlar.", stoneCost: 750000 }
     ],
     beastStages: [
-        { name: "Yumurta (Ateş Anka Kuşu)", bonusDesc: "Pasif Qi +%10, Savaş Gücü +%10" },
-        { name: "Yavru Ateş Ankası", bonusDesc: "Pasif Qi +%30, Savaş Gücü +%30" },
-        { name: "Genç Göksel Anka", bonusDesc: "Pasif Qi +%75, Savaş Gücü +%75" },
-        { name: "Kadim Kutsal Anka", bonusDesc: "Pasif Qi +%150, Savaş Gücü +%150" },
-        { name: "Nirvana Kaos Ankası", bonusDesc: "Pasif Qi +%300, Savaş Gücü +%300" }
+        { name: "Yumurta (Ateş Anka Kuşu)", bonusDesc: "Pasif Qi +%15, Savaş Gücü +%15" },
+        { name: "Yavru Ateş Ankası", bonusDesc: "Pasif Qi +%40, Savaş Gücü +%40" },
+        { name: "Genç Göksel Anka", bonusDesc: "Pasif Qi +%90, Savaş Gücü +%90" },
+        { name: "Kadim Kutsal Anka", bonusDesc: "Pasif Qi +%180, Savaş Gücü +%180" },
+        { name: "Nirvana Kaos Ankası", bonusDesc: "Pasif Qi +%350, Savaş Gücü +%350" }
     ],
     sectUpgrades: [
         { id: "s1", name: "Dış Tarikat Müritleri", desc: "Saniyede otomatik Ruh Taşı ve Ruh Otu toplar.", baseCost: 60, costMult: 1.48, stoneSec: 3, herbSec: 1.5 },
         { id: "s2", name: "Ruh Taşı Madeni", desc: "Tarikat madenlerinden yüksek miktarda Ruh Taşı çıkarır.", baseCost: 650, costMult: 1.52, stoneSec: 18, herbSec: 3 },
         { id: "s3", name: "Şifalı Bitki Bahçesi", desc: "Nadir ruh otları yetiştirir.", baseCost: 1800, costMult: 1.52, stoneSec: 5, herbSec: 16 },
-        { id: "s4", name: "İç Tarikat Büyükleri", desc: "Tarikat hazinesini ve bitki üretimini katlar.", baseCost: 14000, costMult: 1.62, stoneSec: 110, herbSec: 55 }
+        { id: "s4", name: "İç Tarikat Büyükleri", desc: "Tarikat hazinesini ve bitki üretimini katlar.", baseCost: 14000, costMult: 1.62, stoneSec: 110, herbSec: 55 },
+        { id: "s5", name: "Soyağacı & Varis Akademisi", desc: "Yetiştirilen her varis nesli tüm tarikat üretimini %20 artırır.", baseCost: 85000, costMult: 1.75, stoneSec: 600, herbSec: 300 }
+    ],
+    innerWorldUpgrades: [
+        { id: "iw1", name: "Dünya Ağacı Filizi", desc: "İç dünyada yaşam enerjisini uyandırır; pasif Qi +%35/sv.", originCost: 10, max: 20 },
+        { id: "iw2", name: "İlkel Kaos Okyanusu", desc: "Saniyede pasif +1 Köken Özü ve +15 Yıldız Tozu üretir.", originCost: 25, max: 20 },
+        { id: "iw3", name: "Güneş ve Ay Yörüngesi", desc: "İç dünyada zaman akışını hızlandırır; tüm üretimler +%30/sv.", originCost: 60, max: 15 },
+        { id: "iw4", name: "Ölümsüz Kıta Çekirdeği", desc: "Savaş gücünü ve kıta vergi gelirlerini +%50/sv artırır.", originCost: 120, max: 15 }
     ],
     auctionItems: [
         { id: "auc1", name: "Antik Kılıç Niyeti Parşömeni", desc: "Kalıcı olarak Savaş Gücünü %25 artırır.", stoneCost: 1200, essenceCost: 10, type: "power", val: 0.25 },
         { id: "auc2", name: "Göksel Ruh Kristali", desc: "Kalıcı olarak tüm Qi üretimini %25 artırır.", stoneCost: 3500, essenceCost: 25, type: "qi", val: 0.25 },
-        { id: "auc3", name: "Yıldız Çekirdeği Parçası", desc: "Anında +150 Yıldız Tozu kazandırır.", stoneCost: 5000, essenceCost: 35, type: "stardust", val: 150 },
+        { id: "auc3", name: "Yıldız Çekirdeği Parçası", desc: "Anında +200 Yıldız Tozu kazandırır.", stoneCost: 5000, essenceCost: 35, type: "stardust", val: 200 },
         { id: "auc4", name: "Kadim Bilge Mührü", desc: "Atılım başarı şansını kalıcı olarak +%3 artırır.", stoneCost: 15000, essenceCost: 80, type: "bt", val: 0.03 }
     ],
     constellations: [
@@ -91,8 +124,9 @@ const GAME_DATA = {
     laws: [
         { id: "l1", name: "Ateş Yasası", desc: "Savaş gücünü kademe başına %40 artırır.", daoCost: 2 },
         { id: "l2", name: "Su Yasası", desc: "Pasif Qi üretimini kademe başına %35 artırır.", daoCost: 2 },
-        { id: "l3", name: "Zaman Yasası", desc: "Ruh Taşı, Ot ve Yıldız Tozu üretimini kademe başına %35 artırır.", daoCost: 3 },
-        { id: "l4", name: "Kader Yasası", desc: "Atılım başarı şansını kademe başına +%2.5 artırır.", daoCost: 5 }
+        { id: "l3", name: "Zaman Yasası", desc: "Ruh Taşı, Ot, Yıldız Tozu ve Köken Özünü +%35/sv artırır.", daoCost: 3 },
+        { id: "l4", name: "Kader Yasası", desc: "Atılım başarı şansını kademe başına +%2.5 artırır.", daoCost: 5 },
+        { id: "l5", name: "Yaradılış Dao Yasası", desc: "İç Dünya ve Kan Soyu etkilerini kademe başına %30 güçlendirir.", daoCost: 8 }
     ],
     achievements: [
         { id: "ach1", name: "İlk Nefes", desc: "100 Qi biriktir.", check: s => s.totalQiEarned >= 100 },
@@ -106,6 +140,9 @@ const GAME_DATA = {
         { id: "ach9", name: "Simya Çırağı", desc: "5 iksir üret.", check: s => s.pillsBrewed >= 5 },
         { id: "ach10", name: "Eser Koleksiyoncusu", desc: "3 Kadim Eser mühürle.", check: s => Object.keys(s.artifacts).length >= 3 },
         { id: "ach11", name: "Anka Uyanışı", desc: "Ruh Canavarını seviye 2'ye çıkar.", check: s => s.beastLevel >= 2 },
-        { id: "ach12", name: "Samsara Yolcusu", desc: "En az 1 kez Reenkarne ol.", check: s => s.rebirthCount >= 1 }
+        { id: "ach12", name: "Kan Soyu Uyanışı", desc: "İlk Kan Soyunu uyandır.", check: s => Object.keys(s.bloodlines).length >= 1 },
+        { id: "ach13", name: "Kıta Fatihi", desc: "En az 1 kıtayı fethet.", check: s => Object.keys(s.conqueredContinents).length >= 1 },
+        { id: "ach14", name: "İç Dünya Mimarı", desc: "İç Dünya geliştirmesi yap.", check: s => Object.values(s.innerWorld).reduce((a,b)=>a+b,0) >= 1 },
+        { id: "ach15", name: "Samsara Yolcusu", desc: "En az 1 kez Reenkarne ol.", check: s => s.rebirthCount >= 1 }
     ]
 };

@@ -3,39 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Ölümsüzlük Yolu — Kadim Dao Idle</title>
+<meta name="theme-color" content="#07090f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<title>Ölümsüzlük Yolu V12.0 — Kadim Dao & Kozmik İmparatorluk</title>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+<div class="ambient-glow"></div>
 <div id="app">
-    <header class="top-bar">
+    <header class="top-bar glass-panel">
         <div class="header-top">
-            <div>
-                <div class="dao-subtitle">☯ KADİM DAO YOLCULUĞU</div>
+            <div class="realm-block">
+                <div class="dao-subtitle">☯ KADİM DAO YOLCULUĞU • V12.0</div>
                 <div class="realm-title">
                     <span id="realm-name">Qi Yoğunlaşması</span>
                     <span id="realm-stage" class="stage-badge">1. Aşama</span>
+                    <span id="element-badge" class="elem-badge">🔥 Ateş</span>
                 </div>
             </div>
             <div class="stats-pills">
-                <div class="pill">⚔️ Güç: <strong id="top-power">15</strong></div>
-                <div class="pill">✨ Başarım Çarpanı: <strong id="top-ach-mult">x1.00</strong></div>
-                <div class="pill">🏆 Başarım: <strong id="top-ach">0/12</strong></div>
+                <div class="pill gold-pill">⚔️ Güç: <strong id="top-power">15</strong></div>
+                <div class="pill jade-pill">🛡️ Duruş: <strong id="top-stance">Dengeli</strong></div>
+                <div class="pill purple-pill">🧬 Soy: <strong id="top-bloodline">Ölümlü</strong></div>
+                <div class="pill">🏆 Başarım: <strong id="top-ach">0/15</strong> (<span id="top-ach-mult">x1.00</span>)</div>
             </div>
         </div>
 
         <div class="qi-bar-wrap">
             <div id="qi-bar-fill" class="qi-bar-fill"></div>
-            <div id="qi-bar-text" class="qi-bar-text">0 / 100 Qi (%0)</div>
+            <div id="qi-bar-text" class="qi-bar-text">0 / 100 Qi (%0.0)</div>
         </div>
 
         <div class="action-row">
             <button id="btn-cultivate" class="btn btn-jade">
-                <span class="btn-title">🧘 Meditasyon Yap</span>
-                <span class="btn-sub">+<span id="click-qi-val">1</span> Qi</span>
+                <span class="btn-title">🧘 Meditasyon & Qi Çekimi</span>
+                <span class="btn-sub">+<span id="click-qi-val">1</span> Qi / Nefes</span>
             </button>
             <button id="btn-breakthrough" class="btn btn-gold" disabled>
-                <span class="btn-title">⚡ Göksel Atılım</span>
+                <span class="btn-title">⚡ Göksel Atılım Sınavı</span>
                 <span class="btn-sub">Başarı Şansı: %<span id="bt-chance">96</span></span>
             </button>
         </div>
@@ -59,12 +66,17 @@
             <div class="res-box essence">
                 <span class="res-name">🔮 Canavar Özü</span>
                 <span id="res-essence" class="res-val">0</span>
-                <span class="res-rate">Savaş Ganimeti</span>
+                <span id="rate-essence" class="res-rate">Av Ganimeti</span>
             </div>
             <div class="res-box star">
                 <span class="res-name">✨ Yıldız Tozu</span>
                 <span id="res-stardust" class="res-val">0</span>
                 <span id="rate-stardust" class="res-rate">+0/sn</span>
+            </div>
+            <div class="res-box origin">
+                <span class="res-name">🌌 Köken Özü</span>
+                <span id="res-origin" class="res-val">0</span>
+                <span id="rate-origin" class="res-rate">+0/sn</span>
             </div>
             <div class="res-box dao">
                 <span class="res-name">☯ Dao İdraki</span>
@@ -74,29 +86,32 @@
         </div>
     </header>
 
-    <nav class="tab-nav" id="tab-nav">
+    <nav class="tab-nav glass-panel" id="tab-nav">
         <button class="tab-btn active" data-tab="techniques">📜 Teknikler</button>
         <button class="tab-btn" data-tab="meridians">🧬 Meridyenler</button>
+        <button class="tab-btn" data-tab="bloodline">🩸 Kan Soyu</button>
         <button class="tab-btn" data-tab="abode">🏯 Mağara Konutu</button>
         <button class="tab-btn" data-tab="alchemy">⚗️ Simya</button>
-        <button class="tab-btn" data-tab="combat">⚔️ Savaş & Keşif</button>
+        <button class="tab-btn" data-tab="combat">⚔️ Savaş & Duruş</button>
+        <button class="tab-btn" data-tab="continental">🗺️ Kıta Savaşları</button>
         <button class="tab-btn" data-tab="artifacts">🗡️ Eserler</button>
         <button class="tab-btn" data-tab="beast">🐉 Ruh Canavarı</button>
-        <button class="tab-btn" data-tab="sect">🏛️ Tarikat</button>
+        <button class="tab-btn" data-tab="sect">🏛️ Tarikat & Soy</button>
+        <button class="tab-btn" data-tab="innerworld">🌍 İç Dünya</button>
         <button class="tab-btn" data-tab="auction">⚖️ Müzayede</button>
         <button class="tab-btn" data-tab="stars">🌌 Yıldız Haritası</button>
-        <button class="tab-btn" data-tab="laws">🔥 Evren Yasaları</button>
+        <button class="tab-btn" data-tab="laws">🔥 Dao Yasaları</button>
         <button class="tab-btn" data-tab="achievements">🏆 Başarımlar</button>
         <button class="tab-btn" data-tab="rebirth">♻️ Reenkarnasyon</button>
         <button class="tab-btn" data-tab="settings">💾 Kayıt</button>
     </nav>
 
-    <main id="tab-content" class="main-panel"></main>
+    <main id="tab-content" class="main-panel glass-panel"></main>
 
-    <footer class="log-box">
+    <footer class="log-box glass-panel">
         <div class="log-head">
-            <span>📜 Kader ve Aydınlanma Kayıtları</span>
-            <button id="btn-clear-log" class="btn-ghost">Temizle</button>
+            <span>📜 Gök Kubbe ve Kader Kayıtları</span>
+            <button id="btn-clear-log" class="btn-ghost">Günlüğü Temizle</button>
         </div>
         <div id="event-log" class="log-list"></div>
     </footer>
