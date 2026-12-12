@@ -3,72 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ölümsüzlük Yolu — Kadim Dao Idle</title>
+    <title>Ölümsüzlük Yolu — Kadim Dao Idle (V7.5)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="app">
-        <!-- Üst Kaynak ve Alem Paneli -->
+        <!-- Üst Kaynak, Alem ve Hızlı Erişim Paneli -->
         <header class="top-bar">
-            <div class="realm-panel">
-                <div class="realm-title">
-                    <span id="realm-name">Qi Yoğunlaşması</span>
-                    <span id="realm-stage" class="badge">1. Aşama</span>
+            <div class="top-header-row">
+                <div class="realm-info">
+                    <span class="dao-title-tag">☯ KADİM DAO YOLCULUĞU</span>
+                    <div class="realm-title">
+                        <span id="realm-name">Qi Yoğunlaşması</span>
+                        <span id="realm-stage" class="badge">1. Aşama</span>
+                    </div>
                 </div>
-                <div class="qi-bar-container">
-                    <div id="qi-bar-fill" class="qi-bar-fill"></div>
-                    <span id="qi-bar-text" class="qi-bar-text">0 / 100 Qi</span>
-                </div>
-                <div class="realm-actions">
-                    <button id="btn-cultivate" class="btn btn-jade">Meditasyon Yap (+<span id="click-qi-val">1</span> Qi)</button>
-                    <button id="btn-breakthrough" class="btn btn-gold" disabled>Atılım Yap (<span id="bt-chance">100</span>%)</button>
+                <div class="top-stats-mini">
+                    <div class="mini-pill">⚔️ Güç: <strong id="top-power">15</strong></div>
+                    <div class="mini-pill">🔥 Dövüş Çarpanı: <strong id="top-combo">x1.0</strong></div>
+                    <div class="mini-pill">🏆 Başarım: <strong id="top-ach">0/16</strong></div>
                 </div>
             </div>
 
+            <div class="qi-bar-container">
+                <div id="qi-bar-fill" class="qi-bar-fill"></div>
+                <span id="qi-bar-text" class="qi-bar-text">0 / 100 Qi (%0)</span>
+            </div>
+
+            <div class="realm-actions">
+                <button id="btn-cultivate" class="btn btn-jade">
+                    <span class="btn-main-txt">🧘 Meditasyon Yap</span>
+                    <span class="btn-sub-txt">+<span id="click-qi-val">1</span> Qi</span>
+                </button>
+                <button id="btn-breakthrough" class="btn btn-gold" disabled>
+                    <span class="btn-main-txt">⚡ Göksel Atılım</span>
+                    <span class="btn-sub-txt">Şans: %<span id="bt-chance">95</span></span>
+                </button>
+            </div>
+
             <div class="resources-grid">
-                <div class="res-card" title="Ruhsal Enerji">
-                    <span class="res-label">Qi</span>
+                <div class="res-card res-qi">
+                    <span class="res-label">💧 Ruhsal Qi</span>
                     <span id="res-qi" class="res-val">0</span>
                     <span id="rate-qi" class="res-rate">+0/sn</span>
                 </div>
-                <div class="res-card" title="Temel Para Birimi">
-                    <span class="res-label">Ruh Taşı</span>
-                    <span id="res-stones" class="res-val">0</span>
+                <div class="res-card res-stone">
+                    <span class="res-label">💎 Ruh Taşı</span>
+                    <span id="res-stones" class="res-val">25</span>
                     <span id="rate-stones" class="res-rate">+0/sn</span>
                 </div>
-                <div class="res-card" title="İksir Üretimi İçin">
-                    <span class="res-label">Ruh Otu</span>
-                    <span id="res-herbs" class="res-val">0</span>
+                <div class="res-card res-herb">
+                    <span class="res-label">🌿 Ruh Otu</span>
+                    <span id="res-herbs" class="res-val">10</span>
                     <span id="rate-herbs" class="res-rate">+0/sn</span>
                 </div>
-                <div class="res-card" title="Reenkarnasyon Çarpanı">
-                    <span class="res-label">Dao İdraki</span>
+                <div class="res-card res-essence">
+                    <span class="res-label">🔮 Canavar Özü</span>
+                    <span id="res-essence" class="res-val">0</span>
+                    <span id="rate-essence" class="res-rate">Savaş Ganimeti</span>
+                </div>
+                <div class="res-card res-star">
+                    <span class="res-label">✨ Yıldız Tozu</span>
+                    <span id="res-stardust" class="res-val">0</span>
+                    <span id="rate-stardust" class="res-rate">+0/sn</span>
+                </div>
+                <div class="res-card res-dao">
+                    <span class="res-label">☯ Dao İdraki</span>
                     <span id="res-dao" class="res-val">0</span>
                     <span id="rate-dao" class="res-rate">x1.00</span>
                 </div>
             </div>
         </header>
 
-        <!-- Ana Sekme Menüsü -->
-        <nav class="tab-nav">
-            <button class="tab-btn active" data-tab="techniques">Teknikler</button>
-            <button class="tab-btn" data-tab="meridians">Meridyenler</button>
-            <button class="tab-btn" data-tab="alchemy">Simya</button>
-            <button class="tab-btn" data-tab="combat">Savaş & Keşif</button>
-            <button class="tab-btn" data-tab="artifacts">Eserler</button>
-            <button class="tab-btn" data-tab="sect">Tarikat</button>
-            <button class="tab-btn" data-tab="cosmos">Yıldız & Yasalar</button>
-            <button class="tab-btn" data-tab="rebirth">Reenkarnasyon</button>
-            <button class="tab-btn" data-tab="settings">Kayıt</button>
+        <!-- 14 Sekmeli Tam Xianxia Menüsü -->
+        <nav class="tab-nav" id="tab-nav">
+            <button class="tab-btn active" data-tab="techniques">📜 Teknikler</button>
+            <button class="tab-btn" data-tab="meridians">🧬 Meridyenler</button>
+            <button class="tab-btn" data-tab="abode">🏯 Mağara Konutu</button>
+            <button class="tab-btn" data-tab="alchemy">⚗️ Simya</button>
+            <button class="tab-btn" data-tab="combat">⚔️ Savaş & Keşif</button>
+            <button class="tab-btn" data-tab="artifacts">🗡️ Eserler</button>
+            <button class="tab-btn" data-tab="beast">🐉 Ruh Canavarı</button>
+            <button class="tab-btn" data-tab="sect">🏛️ Tarikat</button>
+            <button class="tab-btn" data-tab="auction">⚖️ Müzayede</button>
+            <button class="tab-btn" data-tab="stars">🌌 Yıldız Haritası</button>
+            <button class="tab-btn" data-tab="laws">🔥 Evren Yasaları</button>
+            <button class="tab-btn" data-tab="achievements">🏆 Başarımlar</button>
+            <button class="tab-btn" data-tab="rebirth">♻️ Reenkarnasyon</button>
+            <button class="tab-btn" data-tab="settings">💾 Kayıt</button>
         </nav>
 
         <!-- Dinamik İçerik Alanı -->
         <main id="tab-content" class="tab-content"></main>
 
-        <!-- Olay Günlüğü -->
+        <!-- Kader Günlüğü -->
         <footer class="log-panel">
             <div class="log-header">
-                <span>Kader Kayıtları</span>
+                <span>📜 Kader ve Aydınlanma Kayıtları</span>
                 <button id="btn-clear-log" class="btn-mini">Temizle</button>
             </div>
             <div id="event-log" class="event-log"></div>
