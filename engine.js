@@ -235,10 +235,6 @@ function getGlobalQiMultiplier() {
     const originScriptureMult = 1 + (state.techniques.origin_scripture || 0) * 2.50;
     const multiverseCanonMult = 1 + (state.techniques.multiverse_canon || 0) * 5.00;
     const transcendenceMult = 1 + (state.techniques.transcendence_sutra || 0) * 12.0;
-    const voidRiftCombatMult = 1 + (state.voidRiftWave || 0) * 0.08;
-    const imprintWarMult = 1 + (state.soulImprints?.imprint_war_sovereign || 0) * 0.85;
-    const multiverseCanonMult = 1 + (state.techniques.multiverse_canon || 0) * 5.00;
-    const transcendenceMult = 1 + (state.techniques.transcendence_sutra || 0) * 12.0;
     const voidRiftMult = 1 + (state.voidRiftWave || 0) * 0.08;
     const imprintQiMult = 1 + (state.soulImprints?.imprint_qi_ocean || 0) * 0.85;
     const primordialArtMult = state.fusions.primordial_chaos_art ? 2.0 : 1.0;
@@ -254,7 +250,6 @@ function getGlobalQiMultiplier() {
     const ringMult = 1 + (state.divineForge.spacetime_ring || 0) * 0.75;
     const starOriginMult = state.constellations.star_origin ? 2.2 : 1.0;
     const starCreationMult = state.constellations.star_creation ? 3.0 : 1.0;
-    const imprintCrystalMult = 1 + (state.soulImprints?.imprint_crystal_core || 0) * 0.75;
     const starBodyMult = 1 + (state.bloodlines.eternal_star_body || 0) * 0.5;
     const dantianMult = state.meridians.dantian ? 1.25 : 1.0;
     const niwanMult = state.meridians.niwan ? 1.40 : 1.0;
@@ -271,7 +266,7 @@ function getGlobalQiMultiplier() {
     const throneSov = state.throneNodes?.throne_sovereign ? 3.5 : 1.0;
     const achQiMult = getAchievementBonuses().qi;
 
-    return effectiveRootQi * meridianTechMult * chaosSutraMult * eternalCanonMult * originScriptureMult * multiverseCanonMult * transcendenceMult * voidRiftCombatMult * imprintWarMult * multiverseCanonMult * transcendenceMult * voidRiftMult * imprintQiMult * primordialArtMult * originArtMult * daoMult * potionMult * heavenBlessMult * realmBonus * sealMult * ascendMult * pagodaMult * ringMult * starOriginMult * starCreationMult * starBodyMult * getPlanetQiMult() * dantianMult * niwanMult * shenqueMult * dualMult * relicMult * veinMult * bloodlineMult * debateMult * domainMult * warEmpireMult * warChaosMult * lotusElixirMult * throneSov * achQiMult;
+    return effectiveRootQi * meridianTechMult * chaosSutraMult * eternalCanonMult * originScriptureMult * multiverseCanonMult * transcendenceMult * voidRiftMult * imprintQiMult * primordialArtMult * originArtMult * daoMult * potionMult * heavenBlessMult * realmBonus * sealMult * ascendMult * pagodaMult * ringMult * starOriginMult * starCreationMult * starBodyMult * getPlanetQiMult() * dantianMult * niwanMult * shenqueMult * dualMult * relicMult * veinMult * bloodlineMult * debateMult * domainMult * warEmpireMult * warChaosMult * lotusElixirMult * throneSov * achQiMult;
 }
 
 function getQiPerSecond() {
@@ -320,10 +315,6 @@ function getPlayerStats() {
     const transcendenceMult = 1 + (state.techniques.transcendence_sutra || 0) * 12.0;
     const voidRiftCombatMult = 1 + (state.voidRiftWave || 0) * 0.08;
     const imprintWarMult = 1 + (state.soulImprints?.imprint_war_sovereign || 0) * 0.85;
-    const multiverseCanonMult = 1 + (state.techniques.multiverse_canon || 0) * 5.00;
-    const transcendenceMult = 1 + (state.techniques.transcendence_sutra || 0) * 12.0;
-    const voidRiftMult = 1 + (state.voidRiftWave || 0) * 0.08;
-    const imprintQiMult = 1 + (state.soulImprints?.imprint_qi_ocean || 0) * 0.85;
     const arenaMult = 1 + (state.arenaRank || 0) * 0.20;
     const pagodaMult = 1 + (state.pagodaFloor || 0) * 0.05;
     const primordialArtMult = state.fusions.primordial_chaos_art ? 2.0 : 1.0;
@@ -353,7 +344,6 @@ function getPlayerStats() {
     const starTortoiseMult = state.constellations.star_tortoise ? 1.80 : 1.0;
     const starOriginMult = state.constellations.star_origin ? 2.20 : 1.0;
     const starCreationMult = state.constellations.star_creation ? 3.0 : 1.0;
-    const imprintCrystalMult = 1 + (state.soulImprints?.imprint_crystal_core || 0) * 0.75;
 
     const laogongMult = state.meridians.laogong ? 1.20 : 1.0;
     const mingmenMult = state.meridians.mingmen ? 1.30 : 1.0;
@@ -364,7 +354,7 @@ function getPlayerStats() {
 
     const swordTierMult = Math.pow(1.6, state.artifactTiers.spirit_sword || 0);
     const pendantTierMult = Math.pow(1.6, state.artifactTiers.jade_pendant || 0);
-    const commonMult = ascendMult * daoCombatMult * sealMult * pagodaMult * primordialArtMult * originArtMult * eternalCanonMult * originScriptureMult * multiverseCanonMult * transcendenceMult * voidRiftCombatMult * imprintWarMult * multiverseCanonMult * transcendenceMult * voidRiftMult * imprintQiMult * starOriginMult * starCreationMult * starBodyMult * achCombatMult * niwanMult * shenqueMult * warChaosMult * warGodDecree * throneSov;
+    const commonMult = ascendMult * daoCombatMult * sealMult * pagodaMult * primordialArtMult * originArtMult * eternalCanonMult * originScriptureMult * multiverseCanonMult * transcendenceMult * voidRiftCombatMult * imprintWarMult * starOriginMult * starCreationMult * starBodyMult * achCombatMult * niwanMult * shenqueMult * warChaosMult * warGodDecree * throneSov;
 
     const maxHp = Math.floor((100 * realmMult + (state.techniques.body_tempering || 0) * 40) * commonMult * effectiveDefRoot * astralArmorMult * starPhoenixMult * mingmenMult * relicBloodMult * nirvanaMult);
     const atk = Math.floor((10 * realmMult + (state.artifacts.spirit_sword || 0) * 8 * swordTierMult) * commonMult * effectiveAtkRoot * stance.atkMult * warCrimsonMult * bloodSacrificeMult * bloodAltarMult * chaosBladeMult * swordPlanetMult * starDragonMult * annihRuneAtk * sectAtkMult * laogongMult * relicBloodMult * swordLawMult * dragonBloodMult * arenaMult * ginsengMult * crimsonSetAtk);
