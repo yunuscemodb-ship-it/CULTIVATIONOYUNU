@@ -1309,7 +1309,7 @@ function processCombatTick() {
     const isCrit = Math.random() * 100 < pStats.critChance;
     const critMult = isCrit ? pStats.critDmg : 1.0;
 
-    const intentGain = 12 + (stance === "offensive" && isCrit ? 8 : 0);
+    const intentGain = 12 + (stance === "offensive" && isCrit ? 8 : 0) + (state.artifactAwakened?.spirit_sword ? 10 : 0);
     state.swordIntent = Math.min(100, (state.swordIntent || 0) + intentGain);
 
     // Denge (Stagger) birikimi
@@ -1520,7 +1520,7 @@ function triggerRandomEvent() {
     setTimeout(() => { toast.style.display = "none"; }, 25000);
 }
 
-const SAVE_KEY = "xianxia_cultivation_save_v12";
+const SAVE_KEY = "xianxia_cultivation_save_v14";
 
 function saveGame(manual = false) {
     state.lastSaveTime = Date.now();
@@ -1551,7 +1551,7 @@ function openStatsModal() {
 function closeStatsModal() { document.getElementById("stats-modal").classList.remove("open"); }
 
 function loadGame() {
-    const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem("xianxia_cultivation_save_v11") || localStorage.getItem("xianxia_cultivation_save_v10") || localStorage.getItem("xianxia_cultivation_save_v9");
+    const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem("xianxia_cultivation_save_v12") || localStorage.getItem("xianxia_cultivation_save_v11") || localStorage.getItem("xianxia_cultivation_save_v10") || localStorage.getItem("xianxia_cultivation_save_v9");
     if (!raw) {
         addLog("🌌 Ölümsüzlük yolundaki ilk adımını attın. Meditasyon yaparak evrendeki Qi'yi hisset.", "log-qi");
         return;
@@ -1636,7 +1636,7 @@ function importSaveCode() {
 }
 function hardReset() {
     if (confirm("Tüm ruhani ilerlemen silinecek. Emin misin?")) {
-        localStorage.removeItem(SAVE_KEY); localStorage.removeItem("xianxia_cultivation_save_v11"); localStorage.removeItem("xianxia_cultivation_save_v10");
+        localStorage.removeItem(SAVE_KEY); localStorage.removeItem("xianxia_cultivation_save_v12"); localStorage.removeItem("xianxia_cultivation_save_v11"); localStorage.removeItem("xianxia_cultivation_save_v10");
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
         clearLog(); addLog("🔄 Evren yeniden yaratıldı. Yolculuğuna sıfırdan başlıyorsun.", "log-danger");
         triggerFullRender(); updateUI();
