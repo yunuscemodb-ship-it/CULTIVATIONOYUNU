@@ -1,113 +1,109 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ölümsüzlük Yolu — Kadim Dao Idle (V7.5)</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ölümsüzlük Yolu — Kadim Dao Idle</title>
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div id="app">
-        <!-- Üst Kaynak, Alem ve Hızlı Erişim Paneli -->
-        <header class="top-bar">
-            <div class="top-header-row">
-                <div class="realm-info">
-                    <span class="dao-title-tag">☯ KADİM DAO YOLCULUĞU</span>
-                    <div class="realm-title">
-                        <span id="realm-name">Qi Yoğunlaşması</span>
-                        <span id="realm-stage" class="badge">1. Aşama</span>
-                    </div>
-                </div>
-                <div class="top-stats-mini">
-                    <div class="mini-pill">⚔️ Güç: <strong id="top-power">15</strong></div>
-                    <div class="mini-pill">🔥 Dövüş Çarpanı: <strong id="top-combo">x1.0</strong></div>
-                    <div class="mini-pill">🏆 Başarım: <strong id="top-ach">0/16</strong></div>
+<div id="app">
+    <header class="top-bar">
+        <div class="header-top">
+            <div>
+                <div class="dao-subtitle">☯ KADİM DAO YOLCULUĞU</div>
+                <div class="realm-title">
+                    <span id="realm-name">Qi Yoğunlaşması</span>
+                    <span id="realm-stage" class="stage-badge">1. Aşama</span>
                 </div>
             </div>
-
-            <div class="qi-bar-container">
-                <div id="qi-bar-fill" class="qi-bar-fill"></div>
-                <span id="qi-bar-text" class="qi-bar-text">0 / 100 Qi (%0)</span>
+            <div class="stats-pills">
+                <div class="pill">⚔️ Güç: <strong id="top-power">15</strong></div>
+                <div class="pill">✨ Başarım Çarpanı: <strong id="top-ach-mult">x1.00</strong></div>
+                <div class="pill">🏆 Başarım: <strong id="top-ach">0/12</strong></div>
             </div>
+        </div>
 
-            <div class="realm-actions">
-                <button id="btn-cultivate" class="btn btn-jade">
-                    <span class="btn-main-txt">🧘 Meditasyon Yap</span>
-                    <span class="btn-sub-txt">+<span id="click-qi-val">1</span> Qi</span>
-                </button>
-                <button id="btn-breakthrough" class="btn btn-gold" disabled>
-                    <span class="btn-main-txt">⚡ Göksel Atılım</span>
-                    <span class="btn-sub-txt">Şans: %<span id="bt-chance">95</span></span>
-                </button>
+        <div class="qi-bar-wrap">
+            <div id="qi-bar-fill" class="qi-bar-fill"></div>
+            <div id="qi-bar-text" class="qi-bar-text">0 / 100 Qi (%0)</div>
+        </div>
+
+        <div class="action-row">
+            <button id="btn-cultivate" class="btn btn-jade">
+                <span class="btn-title">🧘 Meditasyon Yap</span>
+                <span class="btn-sub">+<span id="click-qi-val">1</span> Qi</span>
+            </button>
+            <button id="btn-breakthrough" class="btn btn-gold" disabled>
+                <span class="btn-title">⚡ Göksel Atılım</span>
+                <span class="btn-sub">Başarı Şansı: %<span id="bt-chance">96</span></span>
+            </button>
+        </div>
+
+        <div class="resources-grid">
+            <div class="res-box qi">
+                <span class="res-name">💧 Ruhsal Qi</span>
+                <span id="res-qi" class="res-val">0</span>
+                <span id="rate-qi" class="res-rate">+0/sn</span>
             </div>
-
-            <div class="resources-grid">
-                <div class="res-card res-qi">
-                    <span class="res-label">💧 Ruhsal Qi</span>
-                    <span id="res-qi" class="res-val">0</span>
-                    <span id="rate-qi" class="res-rate">+0/sn</span>
-                </div>
-                <div class="res-card res-stone">
-                    <span class="res-label">💎 Ruh Taşı</span>
-                    <span id="res-stones" class="res-val">25</span>
-                    <span id="rate-stones" class="res-rate">+0/sn</span>
-                </div>
-                <div class="res-card res-herb">
-                    <span class="res-label">🌿 Ruh Otu</span>
-                    <span id="res-herbs" class="res-val">10</span>
-                    <span id="rate-herbs" class="res-rate">+0/sn</span>
-                </div>
-                <div class="res-card res-essence">
-                    <span class="res-label">🔮 Canavar Özü</span>
-                    <span id="res-essence" class="res-val">0</span>
-                    <span id="rate-essence" class="res-rate">Savaş Ganimeti</span>
-                </div>
-                <div class="res-card res-star">
-                    <span class="res-label">✨ Yıldız Tozu</span>
-                    <span id="res-stardust" class="res-val">0</span>
-                    <span id="rate-stardust" class="res-rate">+0/sn</span>
-                </div>
-                <div class="res-card res-dao">
-                    <span class="res-label">☯ Dao İdraki</span>
-                    <span id="res-dao" class="res-val">0</span>
-                    <span id="rate-dao" class="res-rate">x1.00</span>
-                </div>
+            <div class="res-box stone">
+                <span class="res-name">💎 Ruh Taşı</span>
+                <span id="res-stones" class="res-val">25</span>
+                <span id="rate-stones" class="res-rate">+0/sn</span>
             </div>
-        </header>
-
-        <!-- 14 Sekmeli Tam Xianxia Menüsü -->
-        <nav class="tab-nav" id="tab-nav">
-            <button class="tab-btn active" data-tab="techniques">📜 Teknikler</button>
-            <button class="tab-btn" data-tab="meridians">🧬 Meridyenler</button>
-            <button class="tab-btn" data-tab="abode">🏯 Mağara Konutu</button>
-            <button class="tab-btn" data-tab="alchemy">⚗️ Simya</button>
-            <button class="tab-btn" data-tab="combat">⚔️ Savaş & Keşif</button>
-            <button class="tab-btn" data-tab="artifacts">🗡️ Eserler</button>
-            <button class="tab-btn" data-tab="beast">🐉 Ruh Canavarı</button>
-            <button class="tab-btn" data-tab="sect">🏛️ Tarikat</button>
-            <button class="tab-btn" data-tab="auction">⚖️ Müzayede</button>
-            <button class="tab-btn" data-tab="stars">🌌 Yıldız Haritası</button>
-            <button class="tab-btn" data-tab="laws">🔥 Evren Yasaları</button>
-            <button class="tab-btn" data-tab="achievements">🏆 Başarımlar</button>
-            <button class="tab-btn" data-tab="rebirth">♻️ Reenkarnasyon</button>
-            <button class="tab-btn" data-tab="settings">💾 Kayıt</button>
-        </nav>
-
-        <!-- Dinamik İçerik Alanı -->
-        <main id="tab-content" class="tab-content"></main>
-
-        <!-- Kader Günlüğü -->
-        <footer class="log-panel">
-            <div class="log-header">
-                <span>📜 Kader ve Aydınlanma Kayıtları</span>
-                <button id="btn-clear-log" class="btn-mini">Temizle</button>
+            <div class="res-box herb">
+                <span class="res-name">🌿 Ruh Otu</span>
+                <span id="res-herbs" class="res-val">10</span>
+                <span id="rate-herbs" class="res-rate">+0/sn</span>
             </div>
-            <div id="event-log" class="event-log"></div>
-        </footer>
-    </div>
+            <div class="res-box essence">
+                <span class="res-name">🔮 Canavar Özü</span>
+                <span id="res-essence" class="res-val">0</span>
+                <span class="res-rate">Savaş Ganimeti</span>
+            </div>
+            <div class="res-box star">
+                <span class="res-name">✨ Yıldız Tozu</span>
+                <span id="res-stardust" class="res-val">0</span>
+                <span id="rate-stardust" class="res-rate">+0/sn</span>
+            </div>
+            <div class="res-box dao">
+                <span class="res-name">☯ Dao İdraki</span>
+                <span id="res-dao" class="res-val">0</span>
+                <span id="rate-dao" class="res-rate">x1.00</span>
+            </div>
+        </div>
+    </header>
 
-    <script src="data.js"></script>
-    <script src="engine.js"></script>
-    <script src="ui.js"></script>
+    <nav class="tab-nav" id="tab-nav">
+        <button class="tab-btn active" data-tab="techniques">📜 Teknikler</button>
+        <button class="tab-btn" data-tab="meridians">🧬 Meridyenler</button>
+        <button class="tab-btn" data-tab="abode">🏯 Mağara Konutu</button>
+        <button class="tab-btn" data-tab="alchemy">⚗️ Simya</button>
+        <button class="tab-btn" data-tab="combat">⚔️ Savaş & Keşif</button>
+        <button class="tab-btn" data-tab="artifacts">🗡️ Eserler</button>
+        <button class="tab-btn" data-tab="beast">🐉 Ruh Canavarı</button>
+        <button class="tab-btn" data-tab="sect">🏛️ Tarikat</button>
+        <button class="tab-btn" data-tab="auction">⚖️ Müzayede</button>
+        <button class="tab-btn" data-tab="stars">🌌 Yıldız Haritası</button>
+        <button class="tab-btn" data-tab="laws">🔥 Evren Yasaları</button>
+        <button class="tab-btn" data-tab="achievements">🏆 Başarımlar</button>
+        <button class="tab-btn" data-tab="rebirth">♻️ Reenkarnasyon</button>
+        <button class="tab-btn" data-tab="settings">💾 Kayıt</button>
+    </nav>
+
+    <main id="tab-content" class="main-panel"></main>
+
+    <footer class="log-box">
+        <div class="log-head">
+            <span>📜 Kader ve Aydınlanma Kayıtları</span>
+            <button id="btn-clear-log" class="btn-ghost">Temizle</button>
+        </div>
+        <div id="event-log" class="log-list"></div>
+    </footer>
+</div>
+
+<script src="./data.js"></script>
+<script src="./engine.js"></script>
+<script src="./ui.js"></script>
 </body>
 </html>
